@@ -9,6 +9,6 @@ Biidznillah, I built **[Undang XYZ](https://undang.xyz)**, an instant digital in
 
 It is integrated with a **payment gateway** for automated instant activation (Virtual Account and E-Wallet, alongside manual bank transfer) and a **WYSIWYG editor** so users can edit invitation covers, stories, galleries, and layout details directly in place—paired with guest management, WhatsApp broadcast templates, real-time RSVP tracking, and QR code check-in.
 
-Read the full overview and tutorial at [Undang XYZ Tutorial](/docs/category/undang-xyz)
+Read the full tutorial at [docs.undang.xyz](https://docs.undang.xyz)
 
 ---

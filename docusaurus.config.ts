@@ -51,6 +51,19 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'labs',
+        path: 'labs',
+        routeBasePath: 'labs',
+        sidebarPath: './sidebarsLabs.ts',
+        editUrl: `https://github.com/${organizationName}/${projectName}/tree/main/`,
+      },
+    ],
+  ],
+
  
   themeConfig: {
     // Replace with your project's social card
@@ -67,6 +80,13 @@ const config: Config = {
           sidebarId: 'tutorialSidebar',
           position: 'left',
           label: 'Tutorial',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'labSidebar',
+          docsPluginId: 'labs',
+          position: 'left',
+          label: 'Lab',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
         {to: '/projects', label: 'Projects', position: 'left'},

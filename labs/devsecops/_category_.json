@@ -1,0 +1,8 @@
+{
+  "label": "DevSecOps",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Hands-on DevSecOps infrastructure and GitOps workflow using Multipass, Ansible IaC, Infisical, Harbor, GitLab CI, and K3s HA."
+  }
+}

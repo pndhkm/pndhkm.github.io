@@ -1,0 +1,106 @@
+---
+sidebar_position: 4
+---
+
+# Harbor Registry & GitLab Runner
+
+Deploy Harbor (`harbor-01`) with credentials from Infisical, mirror required images to `harbor.lab.local`, then register the containerized GitLab Runner (`runner-01`).
+
+---
+
+## 1. Deploy Harbor v2.16.0 (`deploy_harbor.yml`)
+
+Installs Harbor + Trivy on `127.0.0.1:8080`, puts Nginx TLS (`:443`) in front, and creates projects (`demo-app`, `dockerhub`, `dso-tools`, `golden-images`) + `robot$demo-ci`.
+
+Input:
+
+```bash
+cd iac/ansible
+ansible-playbook -i inventory/shared -i inventory/nonprod plays/deploy_harbor.yml
+```
+
+Output:
+
+```text
+TASK [Harbor | Run deploy.sh (v2.16.0 + Trivy + Nginx TLS)] ********************
+changed: [harbor-01]
+
+TASK [Harbor | Bootstrap projects and robot account from Infisical] ************
+changed: [harbor-01]
+
+TASK [Harbor | Summary] ********************************************************
+ok: [harbor-01] => {
+    "msg": "Harbor ready at https://harbor.lab.local (HTTP 200)"
+}
+
+PLAY RECAP *********************************************************************
+harbor-01                  : ok=17   changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
+```
+
+---
+
+## 2. Mirror Cluster & CI Images (`mirror_harbor_images.yml`)
+
+Pulls and pushes the 14 required cluster/CI images plus builds `golden-images/ci-helper:3.22.8`.
+
+Input:
+
+```bash
+ansible-playbook -i inventory/shared -i inventory/nonprod plays/mirror_harbor_images.yml
+```
+
+Output:
+
+```text
+TASK [Mirror | Login to Harbor as admin] ***************************************
+ok: [harbor-01]
+
+TASK [Mirror | Pull, tag, and push images to harbor.lab.local] *****************
+changed: [harbor-01] => (item=dso-tools/argocd:v3.5.5)
+changed: [harbor-01] => (item=dso-tools/dex:v2.46.0)
+changed: [harbor-01] => (item=dso-tools/argocd-image-updater:v0.12.2)
+changed: [harbor-01] => (item=golden-images/redis:8.0.4)
+changed: [harbor-01] => (item=golden-images/metallb-controller:0.14.9)
+changed: [harbor-01] => (item=golden-images/metallb-speaker:0.14.9)
+changed: [harbor-01] => (item=dockerhub/docker:29.10.0-cli)
+changed: [harbor-01] => (item=dockerhub/zricethezav/gitleaks:v8.30.1)
+changed: [harbor-01] => (item=dockerhub/semgrep/semgrep:1.187.0)
+changed: [harbor-01] => (item=dockerhub/aquasec/trivy:0.76.2)
+changed: [harbor-01] => (item=dockerhub/alpine:3.22.6)
+changed: [harbor-01] => (item=dockerhub/node:24.22.1-alpine)
+changed: [harbor-01] => (item=dockerhub/nginx:1.27-alpine)
+
+TASK [Mirror | Build and push golden-images/ci-helper:3.22.8] ******************
+changed: [harbor-01]
+
+PLAY RECAP *********************************************************************
+harbor-01                  : ok=10   changed=3    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0
+```
+
+---
+
+## 3. Deploy GitLab Runner Container (`deploy_runner.yml`)
+
+Starts `gitlab/gitlab-runner:v19.5.5` with Docker socket access, `lab-ca.crt` mounted, `extra_hosts` for `harbor.lab.local`, and verifies registration (`deploy-lab`).
+
+Input:
+
+```bash
+ansible-playbook -i inventory/shared -i inventory/nonprod plays/deploy_runner.yml
+```
+
+Output:
+
+```text
+TASK [Runner | Show verification result] ***************************************
+ok: [runner-01] => {
+    "msg": [
+        "Runtime platform  arch=amd64 os=linux pid=42 revision=ac67aaa2 version=19.5.5",
+        "Running in system-mode.",
+        "Verifying runner... is valid  correlation_id=a68d786a8983fa6d-SIN runner=xZLg637cW runner_name=multipass-runner-01"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+runner-01                  : ok=20   changed=11   unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
+```

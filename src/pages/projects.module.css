@@ -1,0 +1,185 @@
+.pageContainer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+.pageHeader {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.pageTitle {
+  margin-bottom: 0.4rem;
+}
+
+.pageLead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ifm-font-color-base);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.45rem;
+  border-radius: 8px;
+  background: var(--ifm-background-surface);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: #007190;
+  transform: translateY(-2px);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.dateText {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #4C566A;
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  margin-bottom: 0.55rem;
+  line-height: 1.35;
+}
+
+.cardTitleLink {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.cardTitleLink:hover {
+  color: #007190;
+  text-decoration: underline;
+}
+
+.cardDescription {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+  color: var(--ifm-font-color-base);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: #ECEFF4;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  color: #2E3440;
+  text-decoration: none;
+}
+
+.tag:hover {
+  border-color: #007190;
+  color: #007190;
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.actionBtn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitleLink:focus-visible,
+.tag:focus-visible,
+.actionBtn:focus-visible {
+  outline: 2px solid #007190;
+  outline-offset: 2px;
+}
+
+.emptyState {
+  padding: 2rem;
+  border-radius: 8px;
+  background: var(--ifm-background-surface);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  text-align: center;
+}
+
+:global(html[data-theme='dark']) .card:hover {
+  border-color: #4CD7D0;
+}
+
+:global(html[data-theme='dark']) .dateText {
+  color: #B3B3B3;
+}
+
+:global(html[data-theme='dark']) .cardTitleLink:hover {
+  color: #4CD7D0;
+}
+
+:global(html[data-theme='dark']) .tag {
+  background: #1A1A1A;
+  color: #E5E5E5;
+}
+
+:global(html[data-theme='dark']) .tag:hover {
+  border-color: #4CD7D0;
+  color: #4CD7D0;
+}
+
+:global(html[data-theme='dark']) .cardTitleLink:focus-visible,
+:global(html[data-theme='dark']) .tag:focus-visible,
+:global(html[data-theme='dark']) .actionBtn:focus-visible {
+  outline-color: #4CD7D0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .pageContainer {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

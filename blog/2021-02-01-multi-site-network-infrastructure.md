@@ -3,9 +3,8 @@ slug: multi-site-network-infrastructure
 title: Multi-Site Network Infrastructure Upgrade
 authors: [pandu]
 tags: [project, network, palo-alto, extreme-networks, vpn]
+# // Tanggal post (Feb 2021) disesuaikan dengan waktu pelaksanaan proyek (Feb-Mar 2021), tidak sama dengan tanggal aktual penulisan/publikasi artikel ini.
 ---
-
-{/* // Tanggal post (Feb 2021) disesuaikan dengan waktu pelaksanaan proyek (Feb–Mar 2021), tidak sama dengan tanggal aktual penulisan/publikasi artikel ini. */}
 
 Biidznillah, between **February 2021 and March 2021**, I worked as a **Freelance Network Engineer** traveling from **Jakarta** to **Maluku** and other operational sites to execute a multi-site network infrastructure upgrade across **6 sites** (**Papua New Guinea**, **Maluku**, and **Surabaya**) and establish secure **site-to-site VPN connectivity to HQ**.
 

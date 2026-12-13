@@ -7,8 +7,8 @@ const projectName = "pndhkm.github.io";
 
 const config: Config = {
   title: 'Pandu Hakam',
-  tagline: 'IT Enthusiast',
-  favicon: 'img/favicon.ico',
+  tagline: 'Site Reliability Engineer (SRE) - DevSecOps',
+  favicon: 'img/my-1x1-converted.jpg',
 
   future: {
     v4: true, 
@@ -66,14 +66,9 @@ const config: Config = {
 
  
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/my-1x1-converted.jpg',
     navbar: {
       title: 'Pandu Hakam',
-      // logo: {
-      //   alt: 'My Site Logo',
-      //   src: 'img/my-1x1.jpg',
-      // },
       items: [
         {
           type: 'docSidebar',
@@ -92,8 +87,15 @@ const config: Config = {
         {to: '/projects', label: 'Projects', position: 'left'},
         {
           href: 'https://github.com/pndhkm',
-          label: 'GitHub',
           position: 'right',
+          className: 'header-github-link',
+          'aria-label': 'GitHub profile',
+        },
+        {
+          href: 'https://www.linkedin.com/in/pandu-hakam/',
+          position: 'right',
+          className: 'header-linkedin-link',
+          'aria-label': 'LinkedIn profile',
         },
       ],
     },
@@ -101,33 +103,50 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Documentation',
           items: [
             {
-              label: 'Tutorial',
+              label: 'Tutorials',
               to: '/docs/intro',
             },
             {
-              label: 'GitHub',
-              href: 'https://github.com/pndhkm',
+              label: 'DevSecOps Labs',
+              to: '/labs/intro',
             },
           ],
         },
         {
-          title: 'More',
+          title: 'Work & Writing',
           items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
             {
               label: 'Projects',
               to: '/projects',
             },
+            {
+              label: 'Blog',
+              to: '/blog',
+            },
+          ],
+        },
+        {
+          title: 'Connect',
+          items: [
+            {
+              label: 'GitHub',
+              href: 'https://github.com/pndhkm',
+            },
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/pandu-hakam/',
+            },
+            {
+              label: 'Email',
+              href: 'mailto:panduhakam25@gmail.com',
+            },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Pandu Hakam.`,
     },
     
     prism: {
@@ -140,7 +159,24 @@ const config: Config = {
   markdown: {
     mermaid: true,
   },
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: true,
+        docsRouteBasePath: ['docs', 'labs'],
+        docsDir: ['docs', 'labs'],
+        language: ['en'],
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchBarPosition: 'right',
+      },
+    ],
+  ],
   
 };
 

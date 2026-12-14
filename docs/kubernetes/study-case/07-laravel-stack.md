@@ -141,7 +141,7 @@ We use a StatefulSet (not Deployment) for MariaDB because:
 - Stable PVC per replica
 
 :::info Storage prerequisite
-This phase requires the `nfs-storage` StorageClass from [Phase 06 — Persistent Storage](/docs/kubernetes/study-case/06-persistent-storage). Verify it is ready before continuing:
+This phase requires the `nfs-storage` StorageClass from [Phase 06 — Persistent Storage](/docs/kubernetes/study-case/persistent-storage). Verify it is ready before continuing:
 
 ```bash
 kubectl get storageclass
@@ -748,7 +748,7 @@ kubectl get pods -n kube-system | grep nfs
 kubectl logs -n kube-system deployment/nfs-provisioner-nfs-subdir-external-provisioner
 ```
 
-If the provisioner is not running, reinstall it (see [Phase 06 — Persistent Storage](/docs/kubernetes/study-case/06-persistent-storage)).
+If the provisioner is not running, reinstall it (see [Phase 06 — Persistent Storage](/docs/kubernetes/study-case/persistent-storage)).
 
 If the provisioner is running but the PVC is still `Pending`, describe the PVC for the exact reason:
 

@@ -34,7 +34,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: `https://github.com/${organizationName}/${projectName}/tree/main/`,
         },
         blog: {
           showReadingTime: true,
@@ -42,7 +41,6 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          editUrl: `https://github.com/${organizationName}/${projectName}/tree/main/`,
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -59,7 +57,6 @@ const config: Config = {
         path: 'labs',
         routeBasePath: 'labs',
         sidebarPath: './sidebarsLabs.ts',
-        editUrl: `https://github.com/${organizationName}/${projectName}/tree/main/`,
       },
     ],
   ],

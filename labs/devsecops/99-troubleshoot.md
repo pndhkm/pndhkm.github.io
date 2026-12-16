@@ -389,3 +389,57 @@ Output after rescheduling:
 ```text
 Reconciliation completed ... application=demo-app-dev ... time_ms=209
 ```
+
+---
+
+## 10. Dual `(default)` StorageClass and Longhorn Volume `degraded`
+
+### Condition
+
+`kubectl get sc` shows both `local-path (default)` and `longhorn (default)`, and Prometheus PVC (`pvc-fb29a42e-...`) remains `ROBUSTNESS: degraded` with only one running replica.
+
+### Debug
+
+Check Longhorn replicas and node disk scheduling conditions:
+
+Input:
+
+```bash
+kubectl get sc
+kubectl get replicas.longhorn.io -n longhorn-system
+kubectl get nodes.longhorn.io -n longhorn-system -o jsonpath='{range .items[*]}{.metadata.name}: {.status.diskStatus.*.conditions[?(@.type=="Schedulable")].message}{"\n"}{end}'
+```
+
+Output:
+
+```text
+storageclass.storage.k8s.io/local-path (default)   rancher.io/local-path
+storageclass.storage.k8s.io/longhorn (default)     driver.longhorn.io
+
+pvc-fb29a42e-6588-472a-b906-4208e0231173-r-b37997e2   v1   running   k3s-worker-03
+
+k3s-worker-01: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2516582400 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
+k3s-worker-02: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2306867200 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
+```
+
+### Solve
+
+1. Unset K3s `local-path` as default so only `longhorn` stays `(default)` (persisted in `iac/ansible/roles/longhorn/tasks/main.yml`):
+
+```bash
+kubectl patch storageclass local-path \
+  -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
+```
+
+2. On production/on-prem nodes, mount dedicated storage disks or expand worker disks so free space stays above 25%. For constrained 15 GiB lab disks, set `storage-minimal-available-percentage` to `10` (persisted via `defaultSettings.storageMinimalAvailablePercentage: '10'` in `helm/argocd/base/infrastructure/longhorn.yaml`):
+
+```bash
+kubectl patch settings.longhorn.io storage-minimal-available-percentage -n longhorn-system \
+  --type=merge -p '{"value":"10"}'
+```
+
+:::tip Verify Rebuild Completion
+
+Monitor `kubectl get engines.longhorn.io -n longhorn-system` and `kubectl get volumes.longhorn.io -n longhorn-system` until all 3 worker replicas finish syncing and `ROBUSTNESS` changes from `degraded` to `healthy`.
+
+:::

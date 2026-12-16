@@ -337,28 +337,41 @@ NAME      TYPE           CLUSTER-IP     EXTERNAL-IP     PORT(S)                 
 traefik   LoadBalancer   10.43.46.151   10.200.50.220   80:30423/TCP,443:30529/TCP   3d19h
 ```
 
-Inspect `StorageClass`, bound `PersistentVolumeClaim`, and Longhorn volume attachment/robustness (`degraded` means Longhorn is rebuilding or operating with reduced replica count):
+Inspect `StorageClass`, bound `PersistentVolumeClaim`, Longhorn volume robustness, and replicas across worker nodes (confirm only `longhorn` is marked `(default)` and `ROBUSTNESS` is `healthy`):
 
 Input:
 
 ```bash
 kubectl get sc,pvc -A
 kubectl get volumes.longhorn.io -n longhorn-system
+kubectl get replicas.longhorn.io -n longhorn-system
 ```
 
 Output:
 
 ```text
-NAME                                               PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
-storageclass.storage.k8s.io/local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  3d19h
-storageclass.storage.k8s.io/longhorn (default)     driver.longhorn.io      Delete          Immediate              true                   3d18h
+NAME                                             PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+storageclass.storage.k8s.io/local-path           rancher.io/local-path   Delete          WaitForFirstConsumer   false                  3d20h
+storageclass.storage.k8s.io/longhorn (default)   driver.longhorn.io      Delete          Immediate              true                   3d19h
+storageclass.storage.k8s.io/longhorn-static      driver.longhorn.io      Delete          Immediate              true                   3d19h
 
 NAMESPACE    NAME                                                                                                                 STATUS   VOLUME                                     CAPACITY   STORAGECLASS
 monitoring   persistentvolumeclaim/prometheus-kube-prometheus-stack-prometheus-db-prometheus-kube-prometheus-stack-prometheus-0   Bound    pvc-fb29a42e-6588-472a-b906-4208e0231173   5Gi        longhorn
 
 NAME                                       DATA ENGINE   STATE      ROBUSTNESS   SIZE         NODE
-pvc-fb29a42e-6588-472a-b906-4208e0231173   v1            attached   degraded     5368709120   k3s-worker-03
+pvc-fb29a42e-6588-472a-b906-4208e0231173   v1            attached   healthy      5368709120   k3s-worker-03
+
+NAME                                                  DATA ENGINE   STATE     NODE            DISK
+pvc-fb29a42e-6588-472a-b906-4208e0231173-r-2a7bbbb8   v1            running   k3s-worker-02   76360df1-b829-4165-96ed-5c65d6453e1f
+pvc-fb29a42e-6588-472a-b906-4208e0231173-r-6dcd49db   v1            running   k3s-worker-01   42941a42-13b6-4521-a8b2-5aaf909b83b7
+pvc-fb29a42e-6588-472a-b906-4208e0231173-r-b37997e2   v1            running   k3s-worker-03   947a3637-fa85-4971-8f32-89971b16eaa4
 ```
+
+:::note Troubleshooting Dual `(default)` or `degraded` Volumes
+
+If `local-path` and `longhorn` both appear as `(default)` or a Longhorn volume stays `degraded`, see [Troubleshoot #10](./99-troubleshoot.md#10-dual-default-storageclass-and-longhorn-volume-degraded).
+
+:::
 
 ---
 

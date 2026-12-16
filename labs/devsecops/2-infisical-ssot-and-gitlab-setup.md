@@ -27,6 +27,8 @@ VAULT_ARGOCD_GITOPS_REPO_USERNAME=<DEPLOY_TOKEN_USER>
 VAULT_ARGOCD_GITOPS_REPO_PASSWORD=<DEPLOY_TOKEN_PASS>
 VAULT_INFISICAL_OPERATOR_CLIENT_ID=<UNIVERSAL_AUTH_CLIENT_ID>
 VAULT_INFISICAL_OPERATOR_CLIENT_SECRET=<UNIVERSAL_AUTH_CLIENT_SECRET>
+VAULT_INFISICAL_DEMO_APP_CLIENT_ID=<DEMO_APP_CLIENT_ID>
+VAULT_INFISICAL_DEMO_APP_CLIENT_SECRET=<DEMO_APP_CLIENT_SECRET>
 ```
 
 ### `helm` environment
@@ -74,7 +76,7 @@ Keeping infrastructure secrets (`devsecops-lab`) separate from application secre
 
 ![Create Client Secret dialog](/img/labs/devsecops/infisical-demo-app-create-secret-modal.png)
 
-6. Copy the generated **Client Secret** immediately (shown only once) and store it inside local encrypted `vault.yml` mapped to `infisical_operator_project_identities`.
+6. Copy the generated **Client Secret** immediately (shown only once), store `VAULT_INFISICAL_DEMO_APP_CLIENT_ID` and `VAULT_INFISICAL_DEMO_APP_CLIENT_SECRET` in the infrastructure Infisical environment (`iac`), and map the variable in `iac` repo (`vars.yml`) so Ansible fetches them via `infisical_fetch`.
 
 ![Client Secret generated once dialog](/img/labs/devsecops/infisical-demo-app-client-secret-once.png)
 
@@ -83,8 +85,8 @@ Input (`iac/ansible/inventory/shared/group_vars/all/vars.yml`):
 ```yaml
 infisical_operator_project_identities:
   - project_id: "e9b4c5ad-26a9-4051-9b52-afd0fe5cdbce"
-    client_id: "{{ vault_infisical_demo_app_client_id }}"
-    client_secret: "{{ vault_infisical_demo_app_client_secret }}"
+    client_id: "{{ (infisical_secrets | default({}))['VAULT_INFISICAL_DEMO_APP_CLIENT_ID'] | default('') }}"
+    client_secret: "{{ (infisical_secrets | default({}))['VAULT_INFISICAL_DEMO_APP_CLIENT_SECRET'] | default('') }}"
 ```
 
 ---

@@ -117,3 +117,15 @@ ok: [runner-01] => {
 PLAY RECAP *********************************************************************
 runner-01                  : ok=20   changed=11   unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
 ```
+
+---
+
+## 4. Separate Developer Group Setup (`demo-app`)
+
+Keep infrastructure automation (`devsecops-paha`) isolated from application developer repositories (`demo-backend`, `demo-frontend` in a separate GitLab group):
+
+1. Invite the app group as `Reporter` on `devsecops-paha/ci-templates` so pipelines can include `project/example-tribe/demo-app/demo-app.yml@devsecops-paha/ci-templates`.
+2. Create a Group Runner (`deploy-lab`) in the app group and save its `glrt-...` token as `VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN` in Infisical env `iac`; `deploy_runner.yml` registers a second `[[runners]]` entry (`multipass-runner-demo-app`) inside `gitlab-runner-lab`.
+3. Configure **Group CI/CD Variables** on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags). Uncheck **Protect variable** so `dev` branch and Merge Request pipelines also receive them.
+
+![GitLab demo-app group CI/CD variables](/img/labs/devsecops/gitlab-demo-app-cicd-vars.png)

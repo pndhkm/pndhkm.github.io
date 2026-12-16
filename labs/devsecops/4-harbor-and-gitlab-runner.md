@@ -128,7 +128,11 @@ Keep infrastructure automation (`devsecops-paha`) isolated from application deve
 
 ![External CI/CD configuration file in demo-backend](/img/labs/devsecops/gitlab-demo-app-ci-config.jpg)
 
-2. Under the app group's **Build -> Runners -> Create group runner** (available on GitLab Free — unlike *Group Access Tokens* under *Settings -> Access tokens*, which requires Premium), create a runner tagged `deploy-lab` and save its `glrt-...` token as `VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN` in Infisical env `iac`; `deploy_runner.yml` registers a second `[[runners]]` entry (`multipass-runner-demo-app`) inside `gitlab-runner-lab`.
+2. Under the app group's **Build -> Runners -> Create group runner** (available on GitLab Free — unlike *Group Access Tokens* under *Settings -> Access tokens*, which requires Premium), create a runner tagged `deploy-lab` (leave *Protected* unchecked) and save its `glrt-...` token as `VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN` in Infisical env `iac`; `deploy_runner.yml` registers a second `[[runners]]` entry (`multipass-runner-demo-app`) inside `gitlab-runner-lab`.
+
+![Create GitLab Free group runner with deploy-lab tag](/img/labs/devsecops/gitlab-demo-app-create-runner.png)
+
+![Store VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN in Infisical iac env](/img/labs/devsecops/infisical-demo-app-runner-token.jpg)
 3. Configure **Group CI/CD Variables** on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags). Leave **Protect variable** unchecked so `dev` branch and Merge Request pipelines also receive them.
 
 ![GitLab demo-app group CI/CD variables](/img/labs/devsecops/gitlab-demo-app-cicd-vars.png)

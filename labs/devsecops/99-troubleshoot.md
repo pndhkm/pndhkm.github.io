@@ -61,7 +61,7 @@ Output:
 Set both the VM interface MTU (`roles/common/tasks/mtu.yml`) and `/etc/docker/daemon.json` (`"mtu": 1300`) to `1300`:
 
 ```bash
-ip link set dev eth0 mtu 1300
+sudo ip link set dev eth0 mtu 1300
 ```
 
 ---
@@ -106,7 +106,10 @@ helm list -a -n argocd
 Output:
 
 ```text
-Mem:  18Gi total, 18Gi used, 323Mi available | Swap: 4.0Gi total, 4.0Gi used
+               total        used        free      shared  buff/cache   available
+Mem:            18Gi        17Gi       261Mi       116Mi       1.8Gi       1.6Gi
+Swap:          4.0Gi       4.0Gi        13Mi
+
 NAME    NAMESPACE  REVISION  STATUS           CHART
 argocd  argocd     1         pending-install  argo-cd-10.20.9
 ```
@@ -167,8 +170,16 @@ lab.local:53 {
 
 Then restart CoreDNS:
 
+Input:
+
 ```bash
 kubectl rollout restart deployment/coredns -n kube-system
+```
+
+Output:
+
+```text
+deployment.apps/coredns restarted
 ```
 
 ---
@@ -357,15 +368,15 @@ kubectl logs -n argocd argocd-application-controller-0 --tail=10
 Output:
 
 ```text
-=== k3s-worker-01 ===
-Mem:  1961  1074  172  5  907  886
-load average: 4.08, 2.51, 1.86
-=== k3s-worker-02 ===
-Mem:  1961   977   85  5 1088  984
-load average: 0.90, 0.61, 0.66
-=== k3s-worker-03 ===
-Mem:  1961  1914   78  9  106   47
-load average: 32.25, 36.38, 34.27
+=== 10.200.50.133 ===
+Mem:            1961        1074         172           5         907         886
+ 17:58:22 up  2:36,  2 users,  load average: 4.08, 2.51, 1.86
+=== 10.200.50.198 ===
+Mem:            1961         977          85           5        1088         984
+ 17:58:24 up  2:36,  2 users,  load average: 0.90, 0.61, 0.66
+=== 10.200.50.103 ===
+Mem:            1961        1914          78           9         106          47
+ 17:58:26 up  2:35,  2 users,  load average: 32.25, 36.38, 34.27
 
 Unable to decode an event from the watch stream: http2: client connection lost
 Reconciliation completed ... compare_app_state_ms=99902 ... time_ms=102109

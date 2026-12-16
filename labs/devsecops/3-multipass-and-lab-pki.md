@@ -55,6 +55,17 @@ Input:
 ./scripts/inventory.sh
 ```
 
+Output:
+
+```text
+Distributed lab-ca.crt to all 8 VMs.
+Updated ../iac/ansible/inventory/nonprod/hosts
+  k3s-master-01=10.200.50.111  k3s-master-02=10.200.50.25  k3s-master-03=10.200.50.168
+  k3s-worker-01=10.200.50.133  k3s-worker-02=10.200.50.198  k3s-worker-03=10.200.50.103
+  harbor-01=10.200.50.105  runner-01=10.200.50.241
+Updated persistent /etc/hosts on running VMs.
+```
+
 ---
 
 ## 3. Run Baseline Hardening & MTU `1300` (`common.yml`)

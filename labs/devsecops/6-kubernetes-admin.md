@@ -277,7 +277,7 @@ infisical-operator         Synced        Healthy
 infrastructure-manifests   Synced        Healthy
 infrastructure-root        Synced        Healthy
 kube-prometheus-stack      Synced        Healthy
-longhorn                   Synced        Progressing
+longhorn                   Synced        Healthy
 metallb                    Synced        Healthy
 metallb-config             Synced        Healthy
 
@@ -392,6 +392,7 @@ kubectl cordon k3s-worker-03
 kubectl delete pod -n argocd -l app.kubernetes.io/name=argocd-server
 kubectl delete pod -n argocd -l app.kubernetes.io/name=argocd-image-updater
 kubectl delete pod argocd-application-controller-0 -n argocd --force --grace-period=0
+kubectl rollout status statefulset/argocd-application-controller -n argocd --timeout=120s
 kubectl uncordon k3s-worker-03
 ```
 
@@ -402,5 +403,6 @@ node/k3s-worker-03 cordoned
 pod "argocd-server-749fb564cf-ldqwb" deleted from argocd namespace
 pod "argocd-image-updater-54d9996dcc-x8fdt" deleted from argocd namespace
 pod "argocd-application-controller-0" force deleted from argocd namespace
+statefulset rolling update complete 1 pods at revision argocd-application-controller-...
 node/k3s-worker-03 uncordoned
 ```

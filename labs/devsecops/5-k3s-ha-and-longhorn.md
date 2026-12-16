@@ -123,8 +123,8 @@ Output:
 
 ```text
 NAME                    NAMESPACE       REVISION  UPDATED                                   STATUS    CHART                        APP VERSION
-argocd                  argocd          1         2026-12-12 23:21:49.545553316 +0700 WIB   deployed  argo-cd-10.20.9              v3.6.6
-argocd-image-updater    argocd          1         2026-12-12 23:22:36.676703578 +0700 WIB   deployed  argocd-image-updater-0.9.7   v0.12.2
+argocd                  argocd          2         2026-12-16 16:58:34.203007631 +0700 WIB   deployed  argo-cd-10.20.12             v3.6.6
+argocd-image-updater    argocd          2         2026-12-16 17:01:56.319583656 +0700 WIB   deployed  argocd-image-updater-0.9.7   v0.12.2
 longhorn                longhorn-system 1         2026-12-12 23:24:21.021745076 +0700 WIB   deployed  longhorn-1.13.0              v1.13.0
 traefik                 kube-system     2         2026-12-12 16:08:21.134482268 +0000 UTC   deployed  traefik-40.1.4+up40.1.0      v3.7.1
 traefik-crd             kube-system     1         2026-12-12 16:06:06.207527955 +0000 UTC   deployed  traefik-crd-40.1.4+up40.1.0  v3.7.1

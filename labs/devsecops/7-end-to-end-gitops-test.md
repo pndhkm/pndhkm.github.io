@@ -60,7 +60,7 @@ Verify secrets synced by Infisical Operator in `demo-app-dev`:
 Input:
 
 ```bash
-sudo k3s kubectl get secrets -n demo-app-dev
+kubectl get secrets -n demo-app-dev
 ```
 
 Output:
@@ -80,3 +80,85 @@ infisical-auth-credentials   Opaque                           2      80s
 Push stateless application sources to the `dev` branch. `multipass-runner-demo-app` (`deploy-lab`) picks up `sast-secretleak`, `dependency_check`, `sast-semgrep-scan`, `build-image`, `image_scan`, and `push-image`.
 
 ![GitLab demo-app runner executing CI jobs on demo-backend](/img/labs/devsecops/gitlab-demo-app-runner-online-jobs.png)
+
+All 6 pipeline stages (`sast`, `sca`, `build`, `sca-image`, `notify`, `push`) pass on `dev`, pushing `dev` and `v0.1.1-dev` tags for both `demo-backend` and `demo-frontend` to `harbor.lab.local/demo-app/*`:
+
+![All pipeline stages passed on demo-backend dev branch](/img/labs/devsecops/gitlab-demo-backend-pipeline-passed.png)
+
+![Harbor demo-frontend repository receiving dev and v0.1.1-dev tags](/img/labs/devsecops/harbor-demo-frontend-tags.png)
+
+---
+
+## 4. ArgoCD Image Updater Git Write-Back (`helm`)
+
+ArgoCD Image Updater detects `v0.1.1-dev` in Harbor and commits `demo-app/.argocd-source-demo-app-dev.yaml` to `gitlab.com/devsecops-paha/helm`:
+
+Input:
+
+```bash
+git pull --ff-only origin main
+cat demo-app/.argocd-source-demo-app-dev.yaml
+```
+
+Output:
+
+```yaml
+helm:
+  parameters:
+  - name: frontend.image.repository
+    value: harbor.lab.local/demo-app/demo-frontend
+    forcestring: true
+  - name: frontend.image.tag
+    value: v0.1.1-dev
+    forcestring: true
+  - name: backend.image.repository
+    value: harbor.lab.local/demo-app/demo-backend
+    forcestring: true
+  - name: backend.image.tag
+    value: v0.1.1-dev
+    forcestring: true
+```
+
+---
+
+## 5. Verify Pods, Infisical Runtime Injection, and Ingress (`dev`)
+
+ArgoCD syncs `demo-app-dev` (`Synced` / `Healthy`) and both pods run with environment values injected by Infisical Operator:
+
+Input:
+
+```bash
+kubectl get pods,ingress -n demo-app-dev -o wide
+```
+
+Output:
+
+```text
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE            NOMINATED NODE   READINESS GATES
+pod/demo-backend-6db574b6db-29qp7    1/1     Running   0          46s   10.42.4.72   k3s-worker-02   <none>           <none>
+pod/demo-frontend-64b497cfc6-h88dg   1/1     Running   0          42s   10.42.5.68   k3s-worker-03   <none>           <none>
+
+NAME                                      CLASS     HOSTS                    ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/demo-backend    traefik   api.dev.demo.lab.local   10.200.50.220   80      103m
+ingress.networking.k8s.io/demo-frontend   traefik   dev.demo.lab.local       10.200.50.220   80      103m
+```
+
+Verify both the frontend Nginx runtime config (`/env.json`) and its reverse-proxy route to the backend (`/api/info`) through Traefik VIP `10.200.50.220`:
+
+Input:
+
+```bash
+curl -sS -H "Host: dev.demo.lab.local" http://10.200.50.220/env.json
+curl -sS -H "Host: dev.demo.lab.local" http://10.200.50.220/api/info
+```
+
+Output:
+
+```json
+{
+  "service": "demo-frontend",
+  "env": "development",
+  "greeting": "Hello from Infisical Development Environment"
+}
+{"service":"demo-backend","env":"development","greeting":"Hello from Infisical Development Environment","hostname":"demo-backend-6db574b6db-29qp7","path":"/api/info","timestamp":"2026-12-16T11:10:22.956Z"}
+```

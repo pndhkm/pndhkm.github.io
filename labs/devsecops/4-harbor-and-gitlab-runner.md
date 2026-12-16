@@ -37,6 +37,29 @@ PLAY RECAP *********************************************************************
 harbor-01                  : ok=17   changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
 ```
 
+### Nginx TLS, `external_url`, and Security Headers
+
+`deploy.sh` enables `external_url: https://harbor.lab.local` in `harbor.yml` so Harbor advertises HTTPS token realms instead of `http://`, and configures Nginx with `server_tokens off`, TLS 1.2/1.3 ciphers, HTTP `308` redirect (preserving `POST` bodies), and basic security headers (`Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+
+Input:
+
+```bash
+curl -sk -D - https://harbor.lab.local/v2/ -o /dev/null
+```
+
+Output:
+
+```text
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Www-Authenticate: Bearer realm="https://harbor.lab.local/service/token",service="harbor-registry"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+```
+
 ### `robot$demo-ci` Permissions per Project
 
 `bootstrap_projects.sh` creates a least-privilege system robot account (`robot$demo-ci`, secret synced from Infisical `VAULT_HARBOR_PASSWORD`, duration `365` days) so CI pipelines and K3s nodes never pull or push as `admin`:
@@ -133,6 +156,15 @@ Keep infrastructure automation (`devsecops-paha`) isolated from application deve
 ![Create GitLab Free group runner with deploy-lab tag](/img/labs/devsecops/gitlab-demo-app-create-runner.png)
 
 ![Store VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN in Infisical iac env](/img/labs/devsecops/infisical-demo-app-runner-token.jpg)
-3. Configure **Group CI/CD Variables** on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags). Leave **Protect variable** unchecked so `dev` branch and Merge Request pipelines also receive them.
+3. Configure **Group CI/CD Variables** on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags).
+
+:::warning Group CI/CD Variable Flags
+
+- Uncheck **Protect variable** if feature/dev branches (`dev`) or Merge Request pipelines need access to push dev images (`v*-dev`).
+- Uncheck **Expand variable reference** on `HARBOR_USERNAME` (`robot$demo-ci`) and `HARBOR_PASSWORD` so literal `$` characters are not expanded into empty strings (for example `$demo` turning `robot$demo-ci` into `robot-ci`).
+
+If `build-image` still fails with `unauthorized:`, follow [Troubleshoot #7](./99-troubleshoot.md#7-harbor-robot-unauthorized-in-docker-login-and-k3s-pull).
+
+:::
 
 ![GitLab demo-app group CI/CD variables](/img/labs/devsecops/gitlab-demo-app-cicd-vars.png)

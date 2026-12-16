@@ -78,6 +78,12 @@ Keeping infrastructure secrets (`devsecops-lab`) separate from application secre
 
 ![Create Client Secret dialog](/img/labs/devsecops/infisical-demo-app-create-secret-modal.png)
 
+:::warning Copy Client Secret Immediately
+
+Infisical displays the generated Universal Auth **Client Secret** only once. Store `VAULT_INFISICAL_DEMO_APP_CLIENT_ID` and `VAULT_INFISICAL_DEMO_APP_CLIENT_SECRET` directly inside the `devsecops-lab` (`iac`) Infisical environment rather than committing them to Git.
+
+:::
+
 6. Copy the generated **Client Secret** immediately (shown only once), store `VAULT_INFISICAL_DEMO_APP_CLIENT_ID` and `VAULT_INFISICAL_DEMO_APP_CLIENT_SECRET` in the infrastructure Infisical environment (`iac`), and map the variable in `iac` repo (`vars.yml`) so Ansible fetches them via `infisical_fetch`.
 
 ![Client Secret generated once dialog](/img/labs/devsecops/infisical-demo-app-client-secret-once.png)
@@ -96,6 +102,12 @@ infisical_operator_project_identities:
 ## Encrypt Local Bootstrap Secrets (`vault.yml`)
 
 Create `iac/ansible/inventory/nonprod/group_vars/all/vault.yml` (gitignored) with only the Infisical connection info and SSH public key.
+
+:::note Encrypt Before Committing
+
+If you ever commit `vault.yml`, encrypt it with `ansible-vault encrypt`. Keep runtime application and registry credentials in Infisical rather than in `vault.yml`.
+
+:::
 
 Input:
 

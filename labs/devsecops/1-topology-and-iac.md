@@ -4,7 +4,13 @@ sidebar_position: 1
 
 # Topology & Stack
 
-Local DevSecOps lab built with **8 Multipass VMs** (Ubuntu 24.04), **Ansible IaC**, **Infisical** (existing instance as secret SSOT), **Harbor**, **GitLab Runner**, **K3s HA**, **ArgoCD**, and **Longhorn**.
+End-to-end DevSecOps GitOps platform across **8 Ubuntu 24.04 nodes**, **Ansible IaC**, **Infisical** (secret SSOT), **Harbor**, **GitLab Runner**, **K3s HA**, **ArgoCD**, and **Longhorn**.
+
+:::info Environment Agnostic
+
+All infrastructure playbooks (`iac/ansible`) operate purely over SSH against **8 Ubuntu 24.04 nodes**. Multipass is used in this guide only as a lightweight local VM driver (`multipass/scripts/up.sh`); the same topology works on **bare-metal on-prem servers, Proxmox, VMware vSphere, VirtualBox, KVM, or cloud VMs**.
+
+:::
 
 ## Topology
 
@@ -13,10 +19,10 @@ flowchart TB
     subgraph L1 ["1. Secret SSOT & Git"]
         direction LR
         INF["Infisical (Existing)<br />env: iac, helm"]
-        GL["GitLab Group<br />ci-templates, helm, iac, multipass"]
+        GL["GitLab Group<br />ci-templates, helm, iac"]
     end
 
-    subgraph L2 ["2. Platform VMs"]
+    subgraph L2 ["2. Platform Nodes"]
         direction LR
         HAR["harbor-01 (10.200.50.105)<br />Harbor v2.16.0 + Trivy + Nginx TLS"]
         RUN["runner-01 (10.200.50.241)<br />GitLab Runner (Docker)"]
@@ -33,9 +39,9 @@ flowchart TB
 
 ---
 
-## VM Addressing
+## Node Inventory (SSH Targets)
 
-| VM | Role | Spec | IP |
+| Host | Role | Spec | IP |
 | --- | --- | --- | --- |
 | `k3s-master-01` | etcd + control plane | 2 vCPU, 2G RAM, 15G disk | `10.200.50.111` |
 | `k3s-master-02` | etcd + control plane | 2 vCPU, 1.5G RAM, 12G disk | `10.200.50.25` |

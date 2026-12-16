@@ -2,20 +2,22 @@
 sidebar_position: 3
 ---
 
-# Multipass VMs, PKI & Baseline Hardening
+# Node Provisioning, Lab PKI & Baseline Hardening
 
-Provision the 8 Ubuntu 24.04 VMs, generate a local Root CA + SAN certificate for `harbor.lab.local`, generate the Ansible inventory, and apply baseline hardening + MTU `1300`.
+Provision **8 Ubuntu 24.04 nodes** (on-prem bare-metal, Proxmox, VirtualBox, VMware, KVM, cloud VMs, or Multipass), generate a local Root CA + SAN certificate for `harbor.lab.local`, map the Ansible SSH inventory, and run baseline hardening + MTU `1300`.
 
 ---
 
-## 1. Launch the 8 Multipass VMs
+## 1. Provision 8 Ubuntu 24.04 Nodes
 
-Stop unused VMs to free host RAM, then run `up.sh` to create SSH keys, `2G` swapfiles, and the 8 instances sequentially.
+Any virtualization platform or bare-metal setup works as long as all 8 hosts run Ubuntu 24.04 with SSH key access and sudo privileges (and at least `2G` swap when fitting into constrained RAM).
 
-Input:
+- **On-prem / Proxmox / VirtualBox / KVM**: install Ubuntu 24.04 on 8 VMs or physical hosts, configure static IPs (`10.200.50.*` or your LAN subnet), and populate `iac/ansible/inventory/nonprod/hosts` directly with those IPs and your SSH key.
+- **Local Multipass option (used in this walkthrough)**: `multipass/scripts/up.sh` automates creating SSH keys, `2G` swapfiles, and the 8 local instances sequentially. (Stop other idle local VMs first if host RAM is under 18 GiB.)
+
+Input (Multipass local helper example):
 
 ```bash
-multipass stop <unused-vms>
 cd multipass
 ./scripts/up.sh
 ```
@@ -34,7 +36,11 @@ k3s-worker-03           Running           10.200.50.103    Ubuntu 24.04 LTS
 runner-01               Running           10.200.50.241    Ubuntu 24.04 LTS
 ```
 
-> Cloud-init templates are rendered inside `multipass/.cloud-init/` instead of `/tmp/` because Snap-confined Multipass cannot read `/tmp/`.
+:::note Snap Private `/tmp` Confinement
+
+Cloud-init templates are rendered inside `multipass/.cloud-init/` instead of `/tmp/` because Snap-confined Multipass cannot read `/tmp/`. See [Troubleshoot #1](./99-troubleshoot.md#1-multipass-snap-confinement--multipassd-crash).
+
+:::
 
 ---
 

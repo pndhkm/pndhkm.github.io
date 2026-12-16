@@ -51,7 +51,11 @@ TASK [Tunggu instalasi Traefik utama selesai] **********************************
 ok: [k3s-master-01]
 ```
 
-> During `argocd` install on a 18 GiB host, stopping unused VMs (`multipass stop runner-01`) avoids swap thrashing across 9 concurrent QEMU guests.
+:::tip Memory-Constrained Single Host
+
+During `argocd` install on a single host with limited RAM (e.g. 18 GiB running all 8 VMs), stopping unused non-cluster VMs avoids swap thrashing across concurrent guests.
+
+:::
 
 ---
 
@@ -88,12 +92,13 @@ ok: [k3s-master-01] => {
 
 ## 4. Verify Nodes & Helm Releases
 
-Confirm all 6 nodes report `Ready` and Helm releases (`argocd`, `argocd-image-updater`, `longhorn`, `traefik`) are deployed.
+Confirm all 6 nodes report `Ready` and Helm releases (`argocd`, `argocd-image-updater`, `longhorn`, `traefik`) are deployed. On master nodes, `k3s_install.yml` configures `/etc/profile.d/k3s.sh` and `~/.kube/config` (`devsecops` user), so `kubectl` and `helm` run directly over SSH:
 
 Input:
 
 ```bash
-sudo k3s kubectl get nodes
+ssh devsecops@10.200.50.111
+kubectl get nodes
 ```
 
 Output:
@@ -111,7 +116,7 @@ k3s-worker-03   Ready    <none>               25m   v1.36.4+k3s1
 Input:
 
 ```bash
-sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml /usr/local/bin/helm list -A
+helm list -A
 ```
 
 Output:
@@ -124,3 +129,5 @@ longhorn                longhorn-system 1         2026-12-12 23:24:21.021745076 
 traefik                 kube-system     2         2026-12-12 16:08:21.134482268 +0000 UTC   deployed  traefik-40.1.4+up40.1.0      v3.7.1
 traefik-crd             kube-system     1         2026-12-12 16:06:06.207527955 +0000 UTC   deployed  traefik-crd-40.1.4+up40.1.0  v3.7.1
 ```
+
+Next: run day-2 validation and trace how configs correlate to live objects in [Kubernetes Admin: Validation & Config Correlation](./6-kubernetes-admin.md).

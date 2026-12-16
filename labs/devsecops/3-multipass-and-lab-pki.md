@@ -46,19 +46,31 @@ Cloud-init templates are rendered inside `multipass/.cloud-init/` instead of `/t
 
 ## 2. Generate Lab PKI, `/etc/hosts`, and Ansible Inventory
 
-Generate `lab-ca.crt` + `harbor.crt` (`SAN: harbor.lab.local, 10.200.50.105`), distribute trust certs and `/etc/hosts` via direct SSH, then write `iac/ansible/inventory/nonprod/hosts`.
+Generate `lab-ca.crt` and `harbor.crt` (`SAN: harbor.lab.local, 10.200.50.105`) and distribute trust certs across all 8 nodes:
 
 Input:
 
 ```bash
 ./scripts/pki.sh
-./scripts/inventory.sh
 ```
 
 Output:
 
 ```text
 Distributed lab-ca.crt to all 8 VMs.
+```
+
+Generate `iac/ansible/inventory/nonprod/hosts` and update persistent `/etc/hosts` on all nodes:
+
+Input:
+
+```bash
+./scripts/inventory.sh
+```
+
+Output:
+
+```text
 Updated ../iac/ansible/inventory/nonprod/hosts
   k3s-master-01=10.200.50.111  k3s-master-02=10.200.50.25  k3s-master-03=10.200.50.168
   k3s-worker-01=10.200.50.133  k3s-worker-02=10.200.50.198  k3s-worker-03=10.200.50.103
@@ -75,8 +87,7 @@ Apply timezone, SSH hardening, Fail2Ban, logrotate, and set interface MTU to `13
 Input:
 
 ```bash
-cd ../iac/ansible
-ansible-playbook -i inventory/shared -i inventory/nonprod plays/common.yml
+ansible-playbook -i iac/ansible/inventory/shared -i iac/ansible/inventory/nonprod iac/ansible/plays/common.yml
 ```
 
 Output:

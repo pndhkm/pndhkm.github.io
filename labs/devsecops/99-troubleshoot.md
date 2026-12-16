@@ -43,10 +43,25 @@ multipassd: Cannot open cloud-init file in /tmp/ (Snap private /tmp isolation)
 
 ### Debug
 
+Check interface MTU first:
+
 Input:
 
 ```bash
 ip link show eth0
+```
+
+Output:
+
+```text
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+```
+
+Test TLS connectivity against Docker Hub:
+
+Input:
+
+```bash
 curl -v https://registry-1.docker.io/v2/
 ```
 
@@ -96,11 +111,12 @@ Running 9 Multipass VMs simultaneously on an 18 GiB host exhausts RAM + swap, ca
 
 ### Debug
 
+Check host memory and swap pressure:
+
 Input:
 
 ```bash
 free -h
-helm list -a -n argocd
 ```
 
 Output:
@@ -109,19 +125,52 @@ Output:
                total        used        free      shared  buff/cache   available
 Mem:            18Gi        17Gi       261Mi       116Mi       1.8Gi       1.6Gi
 Swap:          4.0Gi       4.0Gi        13Mi
+```
 
+List pending Helm releases in `argocd`:
+
+Input:
+
+```bash
+helm list -a -n argocd
+```
+
+Output:
+
+```text
 NAME    NAMESPACE  REVISION  STATUS           CHART
 argocd  argocd     1         pending-install  argo-cd-10.20.9
 ```
 
 ### Solve
 
-Stop unused local VMs (if running all nodes on one constrained host), remove the stuck release, and re-run the `argocd` tag:
+Stop unused non-cluster VMs first on single-host hypervisors, then uninstall the stuck release:
+
+Input:
 
 ```bash
-# On single-host lab hypervisors, free RAM/swap on non-cluster VMs first
 helm uninstall argocd -n argocd
-ansible-playbook -i inventory/shared -i inventory/nonprod plays/k3s_install.yml --tags argocd
+```
+
+Output:
+
+```text
+release "argocd" uninstalled
+```
+
+Re-run the `argocd` tag via Ansible:
+
+Input:
+
+```bash
+ansible-playbook -i iac/ansible/inventory/shared -i iac/ansible/inventory/nonprod iac/ansible/plays/k3s_install.yml --tags argocd
+```
+
+Output:
+
+```text
+PLAY RECAP *********************************************************************
+k3s-master-01              : ok=35   changed=8    unreachable=0    failed=0
 ```
 
 ---
@@ -134,17 +183,31 @@ Longhorn pods stall (`longhorn-ui` exits `host not found in upstream "longhorn-b
 
 ### Debug
 
+Inspect CoreDNS pod state in `kube-system`:
+
 Input:
 
 ```bash
-kubectl get pods -n kube-system
-kubectl logs -n kube-system coredns-7dfb7cdcb4-4l2qh --tail=10
+kubectl get pods -n kube-system -l k8s-app=kube-dns
 ```
 
 Output:
 
 ```text
 coredns-7dfb7cdcb4-4l2qh   0/1   CrashLoopBackOff
+```
+
+Inspect failing CoreDNS container logs:
+
+Input:
+
+```bash
+kubectl logs -n kube-system -l k8s-app=kube-dns --tail=10
+```
+
+Output:
+
+```text
 plugin/hosts: this plugin can only be used once per Server Block
 ```
 
@@ -303,19 +366,31 @@ After `Login Succeeded`, `docker build` (`DOCKER_BUILDKIT=1`) fails while fetchi
 
 ### Debug
 
-Check Harbor's `Www-Authenticate` header and host Nginx access logs on `harbor-01`:
+Check Harbor's `Www-Authenticate` response header first:
 
 Input:
 
 ```bash
 curl -sk -D - https://harbor.lab.local/v2/ -o /dev/null | grep -i www-authenticate
-sudo tail -n 5 /var/log/nginx/access.log
 ```
 
 Output:
 
 ```text
 Www-Authenticate: Bearer realm="http://harbor.lab.local/service/token",service="harbor-registry"
+```
+
+Check host Nginx access logs on `harbor-01`:
+
+Input:
+
+```bash
+sudo tail -n 5 /var/log/nginx/access.log
+```
+
+Output:
+
+```text
 10.200.50.103 - - [16/Dec/2026:17:29:11 +0700] "POST /service/token HTTP/1.1" 301 178 "-" "containerd/v2.3.4-k3s1.36"
 10.200.50.103 - - [16/Dec/2026:17:29:11 +0700] "GET /service/token HTTP/1.1" 400 26 "http://harbor.lab.local/service/token" "containerd/v2.3.4-k3s1.36"
 ```
@@ -353,52 +428,78 @@ X-Frame-Options: SAMEORIGIN
 
 ### Debug
 
-Compare memory and CPU load across all three worker VMs, then inspect `argocd-application-controller-0` logs:
+Check memory and CPU load on the overloaded worker (`10.200.50.103`):
 
 Input:
 
 ```bash
-for ip in 10.200.50.133 10.200.50.198 10.200.50.103; do
-  echo "=== $ip ==="
-  ssh devsecops@$ip 'free -m | sed -n "2p"; uptime'
-done
+ssh devsecops@10.200.50.103 'free -m | sed -n "2p"; uptime'
+```
+
+Output:
+
+```text
+Mem:            1961        1914          78           9         106          47
+ 17:58:26 up  2:35,  2 users,  load average: 32.25, 36.38, 34.27
+```
+
+Inspect `argocd-application-controller-0` logs for slow watch/reconcile timing:
+
+Input:
+
+```bash
 kubectl logs -n argocd argocd-application-controller-0 --tail=10
 ```
 
 Output:
 
 ```text
-=== 10.200.50.133 ===
-Mem:            1961        1074         172           5         907         886
- 17:58:22 up  2:36,  2 users,  load average: 4.08, 2.51, 1.86
-=== 10.200.50.198 ===
-Mem:            1961         977          85           5        1088         984
- 17:58:24 up  2:36,  2 users,  load average: 0.90, 0.61, 0.66
-=== 10.200.50.103 ===
-Mem:            1961        1914          78           9         106          47
- 17:58:26 up  2:35,  2 users,  load average: 32.25, 36.38, 34.27
-
 Unable to decode an event from the watch stream: http2: client connection lost
 Reconciliation completed ... compare_app_state_ms=99902 ... time_ms=102109
 ```
 
 ### Solve
 
-Temporarily cordon the overloaded worker, delete stateless ArgoCD / app pods (`argocd-server`, `argocd-image-updater`, `argocd-application-controller-0`) so K3s reschedules them onto `k3s-worker-01` and `k3s-worker-02`, then uncordon:
+Temporarily cordon the overloaded worker, delete stateless ArgoCD pods so K3s reschedules them onto healthy workers, then uncordon:
+
+Input:
 
 ```bash
 kubectl cordon k3s-worker-03
-kubectl delete pod -n argocd -l app.kubernetes.io/name=argocd-server
-kubectl delete pod -n argocd -l app.kubernetes.io/name=argocd-image-updater
+```
+
+Output:
+
+```text
+node/k3s-worker-03 cordoned
+```
+
+Delete the overloaded ArgoCD pods on `k3s-worker-03`:
+
+Input:
+
+```bash
 kubectl delete pod argocd-application-controller-0 -n argocd --force --grace-period=0
-# Wait until controller schedules onto worker-01/02 and becomes Ready
+```
+
+Output:
+
+```text
+pod "argocd-application-controller-0" force deleted from argocd namespace
+```
+
+Uncordon the worker once `argocd-application-controller-0` settles on another worker:
+
+Input:
+
+```bash
 kubectl uncordon k3s-worker-03
 ```
 
-Output after rescheduling:
+Output:
 
 ```text
-Reconciliation completed ... application=demo-app-dev ... time_ms=209
+node/k3s-worker-03 uncordoned
 ```
 
 ---
@@ -411,14 +512,12 @@ Reconciliation completed ... application=demo-app-dev ... time_ms=209
 
 ### Debug
 
-Check Longhorn replicas and node disk scheduling conditions:
+Check active StorageClasses:
 
 Input:
 
 ```bash
 kubectl get sc
-kubectl get replicas.longhorn.io -n longhorn-system
-kubectl get nodes.longhorn.io -n longhorn-system -o jsonpath='{range .items[*]}{.metadata.name}: {.status.diskStatus.*.conditions[?(@.type=="Schedulable")].message}{"\n"}{end}'
 ```
 
 Output:
@@ -426,9 +525,33 @@ Output:
 ```text
 storageclass.storage.k8s.io/local-path (default)   rancher.io/local-path
 storageclass.storage.k8s.io/longhorn (default)     driver.longhorn.io
+```
 
+Check Longhorn replica states:
+
+Input:
+
+```bash
+kubectl get replicas.longhorn.io -n longhorn-system
+```
+
+Output:
+
+```text
 pvc-fb29a42e-6588-472a-b906-4208e0231173-r-b37997e2   v1   running   k3s-worker-03
+```
 
+Check Longhorn node disk scheduling conditions:
+
+Input:
+
+```bash
+kubectl get nodes.longhorn.io -n longhorn-system -o jsonpath='{range .items[*]}{.metadata.name}: {.status.diskStatus.*.conditions[?(@.type=="Schedulable")].message}{"\n"}{end}'
+```
+
+Output:
+
+```text
 k3s-worker-01: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2516582400 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
 k3s-worker-02: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2306867200 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
 ```
@@ -454,3 +577,161 @@ kubectl patch settings.longhorn.io storage-minimal-available-percentage -n longh
 Monitor `kubectl get engines.longhorn.io -n longhorn-system` and `kubectl get volumes.longhorn.io -n longhorn-system` until all 3 worker replicas finish syncing and `ROBUSTNESS` changes from `degraded` to `healthy`.
 
 :::
+
+---
+
+## 11. Prometheus Unbounded Memory Stalls Longhorn & HPA Metrics (`FailedGetResourceMetric`)
+
+### Condition
+
+ArgoCD reports `kube-prometheus-stack` `Degraded` (alongside older PreSync timeouts from initial boot), `longhorn` stuck `Progressing` on readiness probe timeouts, and `demo-app-dev` `Degraded` on HPA `demo-frontend` (`FailedGetResourceMetric`).
+
+![ArgoCD kube-prometheus-stack Degraded status and PreSync failure](/img/labs/devsecops/argocd-prometheus-presync-degraded.jpg)
+
+![ArgoCD longhorn-manager readiness probe timeout on overloaded worker](/img/labs/devsecops/argocd-longhorn-probe-timeout.png)
+
+![ArgoCD demo-frontend HPA failing to retrieve CPU resource metrics](/img/labs/devsecops/argocd-hpa-failed-metrics.png)
+
+### Debug
+
+Check per-node CPU and memory usage first:
+
+Input:
+
+```bash
+kubectl top nodes
+```
+
+Output:
+
+```text
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+k3s-worker-01   624m         31%      1412Mi          71%
+k3s-worker-02   428m         21%      1123Mi          57%
+k3s-worker-03   1995m        99%      1675Mi          85%
+```
+
+Inspect `metrics-server` logs to confirm why HPA cannot scrape `demo-frontend` on `k3s-worker-03`:
+
+Input:
+
+```bash
+kubectl logs -n kube-system -l k8s-app=metrics-server --tail=5
+```
+
+Output:
+
+```text
+E1216 13:08:03.678779       1 scraper.go:147] "Failed to scrape node, timeout to access kubelet" err="Get \"https://10.200.50.103:10250/metrics/resource\": context deadline exceeded" node="k3s-worker-03" timeout="10s"
+```
+
+Check top memory-consuming pods across the cluster:
+
+Input:
+
+```bash
+kubectl top pods -A --no-headers | sort -k3 -hr | head -n 5
+```
+
+Output:
+
+```text
+monitoring        prometheus-kube-prometheus-stack-prometheus-0     293m   982Mi
+argocd            argocd-application-controller-0                   82m    366Mi
+longhorn-system   longhorn-manager-kw4vv                            92m    105Mi
+```
+
+Without a memory limit, Prometheus (`982Mi`) saturates `k3s-worker-03` (`1961Mi` total, `kswapd0` thrashing CPU at 99%), causing `longhorn-manager`, `prometheus-0`, and `metrics-server` kubelet scrapes on `k3s-worker-03` to time out together.
+
+### Solve
+
+1. Cap Prometheus memory and widen the scrape interval inside `helm/argocd/base/infrastructure/monitoring.yaml` (`valuesObject.prometheus.prometheusSpec`):
+
+```yaml
+valuesObject:
+  prometheus:
+    prometheusSpec:
+      scrapeInterval: 60s
+      evaluationInterval: 60s
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+        limits:
+          cpu: 500m
+          memory: 1Gi
+```
+
+2. Cordon `k3s-worker-03` before moving `demo-frontend` off the busy node:
+
+Input:
+
+```bash
+kubectl cordon k3s-worker-03
+```
+
+Output:
+
+```text
+node/k3s-worker-03 cordoned
+```
+
+3. Delete the `demo-frontend` pod so K3s reschedules it onto another worker:
+
+Input:
+
+```bash
+kubectl delete pod -n demo-app-dev -l app.kubernetes.io/name=frontend
+```
+
+Output:
+
+```text
+pod "demo-frontend-64b497cfc6-h88dg" deleted from demo-app-dev namespace
+```
+
+4. Wait for the Deployment rollout to succeed:
+
+Input:
+
+```bash
+kubectl rollout status deploy/demo-frontend -n demo-app-dev --timeout=120s
+```
+
+Output:
+
+```text
+deployment "demo-frontend" successfully rolled out
+```
+
+5. Uncordon `k3s-worker-03` once scheduling completes:
+
+Input:
+
+```bash
+kubectl uncordon k3s-worker-03
+```
+
+Output:
+
+```text
+node/k3s-worker-03 uncordoned
+```
+
+6. Verify `demo-frontend` HPA returns `ValidMetricFound`:
+
+Input:
+
+```bash
+kubectl describe hpa demo-frontend -n demo-app-dev | grep -A4 "Conditions:"
+```
+
+Output:
+
+```text
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+```

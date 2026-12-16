@@ -1,0 +1,8 @@
+{
+  "label": "Kubernetes Administration",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "Installing, validating, operating, and tracing K3s HA, ArgoCD, MetalLB, Longhorn, Infisical Operator, and kube-prometheus-stack."
+  }
+}

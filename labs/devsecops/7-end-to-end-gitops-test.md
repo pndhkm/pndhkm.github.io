@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 6
 ---
 
 # End-to-End GitOps & CI/CD Validation
@@ -38,8 +38,7 @@ Run the `argocd` tag so Ansible detects `InfisicalSecret` objects referencing `p
 Input:
 
 ```bash
-cd iac/ansible
-ansible-playbook -i inventory/shared -i inventory/nonprod plays/k3s_install.yml --tags argocd
+ansible-playbook -i iac/ansible/inventory/shared -i iac/ansible/inventory/nonprod iac/ansible/plays/k3s_install.yml --tags argocd
 ```
 
 Output:
@@ -93,10 +92,26 @@ All 6 pipeline stages (`sast`, `sca`, `build`, `sca-image`, `notify`, `push`) pa
 
 ArgoCD Image Updater detects `v0.1.1-dev` in Harbor and commits `demo-app/.argocd-source-demo-app-dev.yaml` to `gitlab.com/devsecops-paha/helm`:
 
+Pull the latest `helm` commit:
+
 Input:
 
 ```bash
 git pull --ff-only origin main
+```
+
+Output:
+
+```text
+Updating ...
+ demo-app/.argocd-source-demo-app-dev.yaml | 14 ++++++++++++++
+```
+
+Inspect the generated source override file:
+
+Input:
+
+```bash
 cat demo-app/.argocd-source-demo-app-dev.yaml
 ```
 
@@ -143,13 +158,16 @@ ingress.networking.k8s.io/demo-backend    traefik   api.dev.demo.lab.local   10.
 ingress.networking.k8s.io/demo-frontend   traefik   dev.demo.lab.local       10.200.50.220   80      103m
 ```
 
-Verify both the frontend Nginx runtime config (`/env.json`) and its reverse-proxy route to the backend (`/api/info`) through Traefik VIP `10.200.50.220`:
+![ArgoCD demo-app-dev resource tree Synced and Healthy](/img/labs/devsecops/argocd-demo-app-dev-tree.jpg)
+
+![ArgoCD live manifest view of Infisical-synced demo-backend-secret](/img/labs/devsecops/argocd-demo-backend-secret.jpg)
+
+Verify the frontend Nginx runtime config (`/env.json`) through Traefik VIP `10.200.50.220`:
 
 Input:
 
 ```bash
 curl -sS -H "Host: dev.demo.lab.local" http://10.200.50.220/env.json
-curl -sS -H "Host: dev.demo.lab.local" http://10.200.50.220/api/info
 ```
 
 Output:
@@ -160,5 +178,20 @@ Output:
   "env": "development",
   "greeting": "Hello from Infisical Development Environment"
 }
+```
+
+Verify the frontend reverse-proxy route to the backend (`/api/info`):
+
+Input:
+
+```bash
+curl -sS -H "Host: dev.demo.lab.local" http://10.200.50.220/api/info
+```
+
+Output:
+
+```json
 {"service":"demo-backend","env":"development","greeting":"Hello from Infisical Development Environment","hostname":"demo-backend-6db574b6db-29qp7","path":"/api/info","timestamp":"2026-12-16T11:10:22.956Z"}
 ```
+
+![Live browser verification of dev.demo.lab.local rendering frontend and backend JSON](/img/labs/devsecops/dev-demo-app-browser.png)

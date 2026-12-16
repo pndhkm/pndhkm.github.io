@@ -15,8 +15,7 @@ Installs Harbor + Trivy on `127.0.0.1:8080`, puts Nginx TLS (`:443`) in front, a
 Input:
 
 ```bash
-cd iac/ansible
-ansible-playbook -i inventory/shared -i inventory/nonprod plays/deploy_harbor.yml
+ansible-playbook -i iac/ansible/inventory/shared -i iac/ansible/inventory/nonprod iac/ansible/plays/deploy_harbor.yml
 ```
 
 Output:

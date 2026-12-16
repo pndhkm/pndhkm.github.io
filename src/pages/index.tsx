@@ -16,113 +16,45 @@ import {
   FaServer,
 } from 'react-icons/fa';
 
+import {
+  HOMEPAGE_COPY,
+  type CareerStep,
+  type HomepageCopy,
+  type HomepageLang,
+  type StackGroupText,
+} from '../data/homepageContent';
 import styles from './index.module.css';
 
-type StackGroup = {
-  label: string;
-  items: string[];
-  icon: ReactNode;
-  slotClass?: string;
-};
+const LANG_STORAGE_KEY = 'pndhkm_homepage_lang';
+const TOP_STACK_IDS = new Set<StackGroupText['id']>(['systems', 'containers', 'cicd']);
 
-type CareerExternalLink = {
-  label: string;
-  href: string;
-};
-
-type CareerStep = {
-  role: string;
-  company: string;
-  period: string;
-  summary: string;
-  highlights: string;
-  responsibilities: string[];
-  focusLabel?: string;
-  focusAreas?: string;
-  proofLabel?: string;
-  proofTo?: string;
-  externalLinks?: CareerExternalLink[];
-};
-
-const TOP_STACK_GROUPS: StackGroup[] = [
-  {
-    label: 'Systems, Virtualization & Storage',
-    items: [
-      'Linux System Administrator',
-      'Proxmox VE',
-      'KVM',
-      'VMware',
-      'DCIM',
-      'Ceph',
-      'RustFS',
-      'NFS',
-      'Minio',
-    ],
+const STACK_META: Record<StackGroupText['id'], {icon: ReactNode; slotClass?: string}> = {
+  systems: {
     icon: <FaServer size={15} className={styles.stackIcon} aria-hidden="true" />,
   },
-  {
-    label: 'Containers & Orchestration',
-    items: ['Kubernetes', 'Docker', 'Podman', 'MetalLB', 'Longhorn', 'Velero', 'Ceph'],
+  containers: {
     icon: <FaCubes size={15} className={styles.stackIcon} aria-hidden="true" />,
   },
-  {
-    label: 'CI/CD, GitOps & Automation',
-    items: ['GitLab CI', 'GitHub Actions', 'ArgoCD', 'Helm', 'Ansible', 'SAST', 'DAST', 'SCA', 'VA'],
+  cicd: {
     icon: <FaCodeBranch size={15} className={styles.stackIcon} aria-hidden="true" />,
   },
-];
-
-const SIDE_STACK_GROUPS: StackGroup[] = [
-  {
-    label: 'Networking & DNS',
-    items: [
-      'Palo Alto Firewall',
-      'pfSense',
-      'Extreme Networks',
-      'MikroTik',
-      'CoreDNS',
-      'PowerDNS',
-      'BIND9',
-      'Domain Management',
-      'TLS Management',
-      'Site-to-Site VPN',
-      'BGP',
-      'VLAN',
-    ],
+  networking: {
     icon: <FaNetworkWired size={15} className={styles.stackIcon} aria-hidden="true" />,
     slotClass: styles.stackMidLeftTop,
   },
-  {
-    label: 'Databases',
-    items: ['PostgreSQL', 'MySQL', 'MariaDB', 'Percona Database'],
+  databases: {
     icon: <FaDatabase size={15} className={styles.stackIcon} aria-hidden="true" />,
     slotClass: styles.stackMidLeftBottom,
   },
-  {
-    label: 'Observability',
-    items: [
-      'Prometheus',
-      'Grafana',
-      'Loki',
-      'Promtail',
-      'Fluent Bit',
-      'Alertmanager',
-      'Node/SNMP Exporter',
-      'PMM',
-      'Wazuh',
-      'auditd',
-      'k6',
-    ],
+  observability: {
     icon: <FaChartLine size={15} className={styles.stackIcon} aria-hidden="true" />,
     slotClass: styles.stackMidRightTop,
   },
-  {
-    label: 'Hosting & Mail Administration',
-    items: ['cPanel/WHM', 'aaPanel', 'EasyPanel', 'Email Server Administration'],
+  hosting: {
     icon: <FaEnvelope size={15} className={styles.stackIcon} aria-hidden="true" />,
     slotClass: styles.stackMidRightBottom,
   },
-];
+};
 
 function renderStackItems(items: string[]) {
   return (
@@ -136,118 +68,17 @@ function renderStackItems(items: string[]) {
   );
 }
 
-const CAREER_STEPS: CareerStep[] = [
-  {
-    role: 'Site Reliability Engineer - DevSecOps',
-    company: 'Government Agency',
-    period: 'Jul 2026 - Present',
-    summary:
-      'Architecting HA Kubernetes clusters, HA databases, S3-compatible object storage, Velero disaster recovery, Ansible hardening (auditd, Wazuh), ArgoCD/Helm GitOps, and GitLab CI security gates (SAST, DAST, SCA, VA, k6) alongside centralized observability and PMM.',
-    highlights: 'Added: HA Kubernetes, DevSecOps CI/CD gates, Infisical, Velero, PMM, Wazuh, k6',
-    responsibilities: [
-      'Architected, maintained, and rigorously performance-tested high-availability Kubernetes cluster infrastructure.',
-      'Automated server provisioning, Linux security hardening (auditd, Wazuh), and cross-environment configuration validation using Ansible playbooks (IaC).',
-      'Engineered high-availability database architectures, S3-compatible object storage platforms, and automated disaster recovery solutions (Velero).',
-      'Implemented modern GitOps release workflows using ArgoCD and Helm charts to automate application deployments.',
-      'Built standardized enterprise CI/CD pipelines (GitLab CI) integrated with security gates (SAST, DAST, SCA, VA, dependency/secret scanning) and automated k6 performance testing.',
-      'Managed private container registries, hardened base image catalogs, and centralized secret management infrastructure (Infisical).',
-      'Designed and deployed centralized observability platforms, log aggregation networks, and specialized database monitoring systems (PMM).',
-      'Led production network/infrastructure incident response, execution of system recovery operations, and authored comprehensive Root Cause Analysis (RCA) reports and operational runbooks.',
-    ],
-    focusLabel: 'Key Focus Areas',
-    focusAreas:
-      'Kubernetes & Container Platforms, GitOps & Infrastructure as Code (IaC), DevSecOps & Secure CI/CD Pipelines, PostgreSQL HA & Disaster Recovery (Velero), Centralized Observability & Security Auditing, Container Registries & Secret Management (Infisical), Object Storage & Backup Solutions, Incident Response & RCA',
-  },
-  {
-    role: 'DevOps Coordinator',
-    company: 'PT Apik Media Inovasi',
-    period: 'Mar 2026 - Nov 2026',
-    summary:
-      'Coordinated DevOps and IT operations, standardized technical SOPs, led Root Cause Analysis (RCA) for production outages, oversaw CI/CD and GitOps pull requests, and automated workflows across virtualization, DNS, hosting, and mail systems with Ansible and Bash.',
-    highlights: 'Added: Technical SOPs, RCA leadership, PR/GitOps governance, cross-team automation',
-    responsibilities: [
-      'Coordinated DevOps engineering teams and IT operations to guarantee infrastructure alignment and daily operational reliability.',
-      'Authored and standardized technical Standard Operating Procedures (SOP) governing infrastructure operations, deployment releases, maintenance schedules, monitoring, backups, and incident response.',
-      'Spearheaded Root Cause Analysis (RCA) processes for infrastructure outages, isolating root causes, assessing impacts, executing resolutions, and defining preventative measures.',
-      'Provided technical leadership and actionable insights to DevOps personnel to streamline troubleshooting, system enhancements, and service uptime.',
-      'Managed high-availability and redundant IT environments, overseeing physical/virtual servers, virtualization platforms, DNS, hosting systems, cloud storage, VPNs, monitoring, and enterprise backup systems.',
-      'Developed automated infrastructure workflows using Ansible and Bash, resolving complex system issues across hosting environments, mail servers, MySQL databases, and web applications.',
-      'Oversaw CI/CD release pipelines and GitOps workflows, reviewing and approving pull requests to enforce code quality, compliance, and deployment security.',
-    ],
-    focusLabel: 'Key Focus Areas',
-    focusAreas:
-      'DevOps Coordination & Operations, Technical SOP Development, Incident Management & RCA, High-Availability Infrastructure, Infrastructure Automation, System & Network Troubleshooting, Monitoring & Backup Strategy, Server & Virtualization Administration',
-  },
-  {
-    role: 'Network and System Administrator',
-    company: 'PT Apik Media Inovasi',
-    period: 'Apr 2021 - Mar 2026',
-    summary:
-      'Administered 45+ Linux servers and 15 Proxmox VE hypervisors with Ceph S3 storage, HA failover, container platforms, hosting panels (cPanel/WHM, aaPanel, EasyPanel), DNS (PowerDNS, CoreDNS, BIND9), mail servers, and full-stack Prometheus/Grafana/Loki observability.',
-    highlights: 'Added: Linux sysadmin, Proxmox VE, Ceph, hosting & mail admin, Prometheus/Grafana/Loki',
-    responsibilities: [
-      'Administered production infrastructure spanning 45+ Linux servers, managing virtualization layers, DNS, hosting systems, monitoring platforms, backup systems, enterprise VPNs, mail servers, and cloud storage.',
-      'Maintained 15 Proxmox VE hypervisors along with supporting virtual machines and storage clusters for core production workloads.',
-      'Designed and maintained container platforms powering multiple internal and production-grade applications.',
-      'Configured High Availability (HA), seamless failover, storage replication, and disaster recovery mechanisms across shared hosting setups, hypervisors, and storage architecture.',
-      'Built full-stack observability and monitoring platforms using Grafana, Prometheus, Loki, Promtail, Node Exporter, SNMP Exporter, and custom telemetry exporters.',
-      'Managed Ceph storage clusters, handling end-to-end deployment, health monitoring, capacity planning, and maintenance.',
-      'Automated server provisioning and configuration management leveraging Ansible, Bash scripting, and Git repository controls.',
-      'Delivered L3 technical support to diagnose and resolve complex issues across Linux OS, networking, DNS, mail services, databases, web servers, and virtualization environments.',
-    ],
-    focusLabel: 'Key Projects',
-    focusAreas:
-      'Ceph Object Storage (S3), Automated Backup Infrastructure, Centralized Monitoring & Logging Platform, ASN Lookup Plugin for CoreDNS, Internal Email Marketing Platform, Telegram Bot for Printer Automation, Technical Documentation Platform',
-    proofLabel: 'Related Docs',
-    proofTo: '/docs/category/cpanel-mail-exporter',
-  },
-  {
-    role: 'Freelance Network Engineer',
-    company: 'Bima Satria',
-    period: 'Feb 2021 - Mar 2021',
-    summary:
-      'Mobilized from Jakarta to upgrade multi-site network infrastructure across 6 operational sites (Papua New Guinea, Maluku, Surabaya), deploying Palo Alto NGFWs, Extreme Networks switches, enterprise WAPs, and site-to-site VPNs back to HQ.',
-    highlights: 'Added: Palo Alto NGFW, Extreme Networks, enterprise Wi-Fi, multi-site VPN',
-    responsibilities: [
-      'Engineered multi-site network infrastructure across 6 operational sites (Papua New Guinea, Maluku, Surabaya) and established secure site-to-site connectivity to HQ.',
-      'Deployed and configured Palo Alto Next-Generation Firewalls, Extreme Networks switches, and enterprise Wireless Access Points (WAPs).',
-    ],
-    proofLabel: 'Read Field Post',
-    proofTo: '/blog/multi-site-network-infrastructure',
-  },
-  {
-    role: 'Freelance Web Developer',
-    company: 'Al Qalam Foundation',
-    period: 'Sep 2020 - Dec 2020',
-    summary:
-      'Transitioned into full-stack web development during the 2020 market slowdown, building custom landing pages, a digital library, and a news portal using WordPress, Laravel, PHP, HTML, CSS, and MySQL.',
-    highlights: 'Added: Web development, Laravel/PHP, WordPress, MySQL, application-layer troubleshooting',
-    responsibilities: [
-      'Developed custom landing pages, a digital library, and a news portal utilizing WordPress, Laravel, PHP, HTML, CSS, and MySQL.',
-    ],
-    externalLinks: [
-      {label: 'perpustakaanlppi.com', href: 'https://perpustakaanlppi.com'},
-      {label: 'alqalamfoundation.org', href: 'https://alqalamfoundation.org'},
-      {label: 'alqalamtravel.com', href: 'https://alqalamtravel.com'},
-      {label: 'alqalam.sch.id', href: 'https://alqalam.sch.id'},
-      {label: 'archcentrum.com', href: 'https://archcentrum.com'},
-    ],
-  },
-  {
-    role: 'Network Engineer',
-    company: 'PT Ganesha Systems',
-    period: 'Aug 2017 - Sep 2020',
-    summary:
-      'Started out in infrastructure deploying network setups for 80+ enterprise servers and 15+ branch rollouts, covering rack installations, structured cabling, VLAN routing/switching, and hardware troubleshooting.',
-    highlights: 'Foundation: Data center cabling, VLAN routing & switching, enterprise network rollouts',
-    responsibilities: [
-      'Deployed and configured network infrastructure for 80+ enterprise servers and facilitated network rollouts across 15+ branch locations.',
-      'Executed rack server installations, data center structured cabling, VLAN routing/switching, and network troubleshooting.',
-    ],
-  },
-];
+function isHomepageLang(value: string | null): value is HomepageLang {
+  return value === 'en' || value === 'id';
+}
 
-function HomepageHeader({onDownloadProfile}: {onDownloadProfile: () => void}) {
+function HomepageHeader({
+  copy,
+  onDownloadProfile,
+}: {
+  copy: HomepageCopy;
+  onDownloadProfile: () => void;
+}) {
   return (
     <header className={clsx('hero bg-tech', styles.heroBanner)}>
       <div className="container">
@@ -261,11 +92,9 @@ function HomepageHeader({onDownloadProfile}: {onDownloadProfile: () => void}) {
         />
 
         <Heading as="h1" className="hero__title">
-          Hello, I’m Pandu Hakam
+          {copy.hero.greeting}
         </Heading>
-        <p className="hero__subtitle">
-          Site Reliability Engineer (SRE) | DevSecOps
-        </p>
+        <p className="hero__subtitle">{copy.hero.subtitle}</p>
 
         <div className={styles.iconButtons}>
           <a
@@ -302,7 +131,7 @@ function HomepageHeader({onDownloadProfile}: {onDownloadProfile: () => void}) {
             onClick={onDownloadProfile}
           >
             <FaDownload size={16} aria-hidden="true" />
-            <span>Export CV (PDF)</span>
+            <span>{copy.hero.exportCv}</span>
           </button>
         </div>
       </div>
@@ -311,17 +140,56 @@ function HomepageHeader({onDownloadProfile}: {onDownloadProfile: () => void}) {
 }
 
 export default function Home(): ReactNode {
-  const [activeStep, setActiveStep] = useState<CareerStep | null>(null);
+  const [lang, setLang] = useState<HomepageLang>('en');
+  const [activeStepId, setActiveStepId] = useState<string | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
+  const copy = HOMEPAGE_COPY[lang];
+  const topStackGroups = copy.stackGroups.filter((group) => TOP_STACK_IDS.has(group.id));
+  const sideStackGroups = copy.stackGroups.filter((group) => !TOP_STACK_IDS.has(group.id));
+  const activeStep: CareerStep | null =
+    activeStepId ? copy.careerSteps.find((step) => step.id === activeStepId) ?? null : null;
+
+  useEffect(() => {
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (isHomepageLang(queryLang)) {
+      setLang(queryLang);
+      return;
+    }
+    try {
+      const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (isHomepageLang(savedLang)) {
+        setLang(savedLang);
+      }
+    } catch {
+      // Ignore storage access restrictions and keep default locale.
+    }
+  }, []);
+
+  const handleSelectLang = (nextLang: HomepageLang) => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    } catch {
+      // Ignore storage access restrictions.
+    }
+    const url = new URL(window.location.href);
+    if (nextLang === 'en') {
+      url.searchParams.delete('lang');
+    } else {
+      url.searchParams.set('lang', nextLang);
+    }
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  };
+
   const openModal = (step: CareerStep, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
-    setActiveStep(step);
+    setActiveStepId(step.id);
   };
 
   const closeModal = () => {
-    setActiveStep(null);
+    setActiveStepId(null);
     triggerRef.current?.focus();
     triggerRef.current = null;
   };
@@ -341,7 +209,7 @@ export default function Home(): ReactNode {
   };
 
   useEffect(() => {
-    if (!activeStep || !modalRef.current) return;
+    if (!activeStepId || !modalRef.current) return;
 
     const modal = modalRef.current;
     const focusable = modal.querySelectorAll<HTMLElement>(
@@ -373,48 +241,39 @@ export default function Home(): ReactNode {
       document.body.style.overflow = previousOverflow;
       modal.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeStep]);
+  }, [activeStepId]);
 
   return (
-    <Layout
-      title="Site Reliability Engineer (SRE) - DevSecOps"
-      description="Pandu Hakam - Site Reliability Engineer (SRE) & DevSecOps with 9+ years of experience in Linux, Kubernetes, GitOps, observability, and networking.">
-      <HomepageHeader onDownloadProfile={handleDownloadProfile} />
-      <main>
+    <Layout title={copy.layoutTitle} description={copy.layoutDescription}>
+      <HomepageHeader copy={copy} onDownloadProfile={handleDownloadProfile} />
+      <main lang={lang}>
         <div className={styles.mainContainer}>
           <section className={styles.matrixSection} aria-labelledby="about-heading">
             <div className={styles.matrixHeader}>
               <Heading as="h2" className={styles.matrixTitle}>
-                Profile &amp; Technical Stack
+                {copy.profileSection.title}
               </Heading>
-              <p className={styles.matrixHint}>Core engineering domains surrounding day-to-day operations</p>
+              <p className={styles.matrixHint}>{copy.profileSection.hint}</p>
             </div>
 
             <div className={styles.orbitGrid}>
               <article className={styles.aboutCenter}>
                 <Heading as="h3" id="about-heading" className={styles.aboutTitle}>
-                  About
+                  {copy.profileSection.aboutTitle}
                 </Heading>
-                <p className={styles.aboutMeta}>SRE · DevSecOps · 9+ Years Experience</p>
-                <p className={styles.aboutText}>
-                  Site Reliability Engineer (SRE) and DevSecOps specialist with 9+ years of IT
-                  experience across enterprise networking, Linux systems administration,
-                  virtualization, and container platforms.
-                </p>
-                <p className={styles.aboutText}>
-                  Currently focused on high-availability Kubernetes clusters, HA databases, Ceph
-                  S3-compatible object storage, GitOps release workflows, CI/CD security gates, and
-                  centralized observability.
-                </p>
-
-
+                <p className={styles.aboutMeta}>{copy.profileSection.aboutMeta}</p>
+                {copy.profileSection.aboutParagraphs.map((paragraph) => (
+                  <p key={paragraph} className={styles.aboutText}>
+                    {paragraph}
+                  </p>
+                ))}
               </article>
 
               <div className={styles.topRow}>
-                {TOP_STACK_GROUPS.map((group) => (
-                  <div key={group.label} className={styles.stackNode}>
+                {topStackGroups.map((group) => (
+                  <div key={group.id} className={styles.stackNode}>
                     <div className={styles.stackHeader}>
-                      {group.icon}
+                      {STACK_META[group.id].icon}
                       <Heading as="h3" className={styles.stackLabel}>
                         {group.label}
                       </Heading>
@@ -424,10 +283,13 @@ export default function Home(): ReactNode {
                 ))}
               </div>
 
-              {SIDE_STACK_GROUPS.map((group) => (
-                <div key={group.label} className={clsx(styles.stackNode, group.slotClass)}>
+              {sideStackGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className={clsx(styles.stackNode, STACK_META[group.id].slotClass)}
+                >
                   <div className={styles.stackHeader}>
-                    {group.icon}
+                    {STACK_META[group.id].icon}
                     <Heading as="h3" className={styles.stackLabel}>
                       {group.label}
                     </Heading>
@@ -442,31 +304,15 @@ export default function Home(): ReactNode {
             <div className={styles.careerHeader}>
               <div>
                 <Heading as="h2" id="career-heading" className={styles.sectionTitle}>
-                  Career Progression
+                  {copy.careerSection.title}
                 </Heading>
-                <p className={styles.careerLead}>
-                  Started in enterprise networking in 2017, moved into web development during the
-                  2020 market slowdown, spent five years operating Linux, virtualization, storage,
-                  hosting, and monitoring in production, and transitioned into DevOps coordination
-                  and SRE DevSecOps.
-                </p>
+                <p className={styles.careerLead}>{copy.careerSection.lead}</p>
               </div>
-              <nav className={styles.workNav} aria-label="Documentation shortcuts">
-                <Link className={styles.inlineLink} to="/projects">
-                  Projects
-                </Link>
-                <Link className={styles.inlineLink} to="/docs/intro">
-                  Tutorials
-                </Link>
-                <Link className={styles.inlineLink} to="/blog">
-                  Blog
-                </Link>
-              </nav>
             </div>
 
             <ol className={styles.timeline}>
-              {CAREER_STEPS.map((step) => (
-                <li key={`${step.role}-${step.period}`} className={styles.timelineItem}>
+              {copy.careerSteps.map((step) => (
+                <li key={step.id} className={styles.timelineItem}>
                   <div className={styles.timelineCard}>
                     <div className={styles.timelineTop}>
                       <div>
@@ -491,7 +337,7 @@ export default function Home(): ReactNode {
                           className={clsx('button button--secondary button--sm', styles.respBtn)}
                           onClick={(event) => openModal(step, event.currentTarget)}
                         >
-                          Responsibilities
+                          {copy.careerSection.responsibilitiesButton}
                         </button>
                       </div>
                     </div>
@@ -503,9 +349,30 @@ export default function Home(): ReactNode {
         </div>
       </main>
 
+      <div className={styles.langDock}>
+        <div className={styles.langSwitch} role="group" aria-label={copy.langSwitchAriaLabel}>
+          {(['en', 'id'] as const).map((code) => {
+            const isActive = lang === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                className={clsx(styles.langBtn, isActive && styles.langBtnActive)}
+                aria-pressed={isActive}
+                aria-label={copy.langOptions[code].label}
+                onClick={() => handleSelectLang(code)}
+              >
+                {copy.langOptions[code].short}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {activeStep && (
         <div
           className={styles.modalBackdrop}
+          lang={lang}
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeModal();
@@ -531,14 +398,14 @@ export default function Home(): ReactNode {
               <button
                 type="button"
                 className={styles.modalCloseBtn}
-                aria-label="Close responsibilities modal"
+                aria-label={copy.modal.closeAriaLabel}
                 onClick={closeModal}
               >
                 <span aria-hidden="true">×</span>
               </button>
             </div>
 
-            <p className={styles.modalSubheading}>Responsibilities</p>
+            <p className={styles.modalSubheading}>{copy.modal.responsibilitiesHeading}</p>
             <ul className={styles.modalList}>
               {activeStep.responsibilities.map((item) => (
                 <li key={item} className={styles.modalListItem}>
@@ -549,7 +416,7 @@ export default function Home(): ReactNode {
 
             {activeStep.externalLinks && activeStep.externalLinks.length > 0 && (
               <div className={styles.modalLinksSection}>
-                <p className={styles.modalSubheading}>Websites</p>
+                <p className={styles.modalSubheading}>{copy.modal.websitesHeading}</p>
                 <div className={styles.externalLinksRow}>
                   {activeStep.externalLinks.map((item) => (
                     <a
@@ -569,7 +436,7 @@ export default function Home(): ReactNode {
             {activeStep.focusAreas && (
               <div className={styles.modalFocusBox}>
                 <span className={styles.modalFocusLabel}>
-                  {activeStep.focusLabel ?? 'Key Focus Areas'}
+                  {activeStep.focusLabel ?? copy.careerSection.defaultFocusLabel}
                 </span>
                 <p className={styles.modalFocusText}>{activeStep.focusAreas}</p>
               </div>
@@ -581,14 +448,14 @@ export default function Home(): ReactNode {
                 className={clsx('button button--primary button--md', styles.modalFooterBtn)}
                 onClick={closeModal}
               >
-                Close
+                {copy.modal.closeButton}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <section className={styles.printResume} aria-hidden="true">
+      <section className={styles.printResume} aria-hidden="true" lang={lang}>
         <table className={styles.printTable}>
           <thead>
             <tr>
@@ -599,79 +466,70 @@ export default function Home(): ReactNode {
             <tr>
               <td className={styles.printBodyCell}>
                 <header className={styles.printHeader}>
-          <p className={styles.printName}>PANDU HAKAM</p>
-          <p className={styles.printRole}>Site Reliability Engineer (SRE) - DevSecOps</p>
-          <p className={styles.printContact}>
-            panduhakam25@gmail.com | github.com/pndhkm | linkedin.com/in/pandu-hakam |
-            pndhkm.github.io
-          </p>
-        </header>
+                  <p className={styles.printName}>PANDU HAKAM</p>
+                  <p className={styles.printRole}>{copy.printCv.role}</p>
+                  <p className={styles.printContact}>
+                    panduhakam25@gmail.com | github.com/pndhkm | linkedin.com/in/pandu-hakam |
+                    pndhkm.github.io
+                  </p>
+                </header>
 
-        <div className={styles.printSection}>
-          <h2 className={styles.printSectionTitle}>Summary</h2>
-          <p className={styles.printText}>
-            Site Reliability Engineer (SRE) and DevSecOps specialist with 9+ years of IT experience
-            bridging networking, web development, Linux systems administration, and DevOps
-            orchestration. Experienced in low-level network debugging, application build pipelines,
-            database optimization, Ansible workflow automation, technical SOPs, and incident
-            management.
-          </p>
-          <p className={styles.printText}>
-            Currently focused on architecting and managing high-availability (HA) Kubernetes
-            clusters, HA database clusters, S3-compatible object storage, GitOps deployment
-            workflows, secure CI/CD pipelines with integrated security gates, automated failover,
-            disaster recovery, centralized observability, and Root Cause Analysis (RCA).
-          </p>
-        </div>
+                <div className={styles.printSection}>
+                  <h2 className={styles.printSectionTitle}>{copy.printCv.summaryTitle}</h2>
+                  {copy.printCv.summaryParagraphs.map((paragraph) => (
+                    <p key={paragraph} className={styles.printText}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
 
-        <div className={styles.printSection}>
-          <h2 className={styles.printSectionTitle}>Experience</h2>
-          {CAREER_STEPS.map((step) => (
-            <div key={`print-${step.role}-${step.period}`} className={styles.printExpItem}>
-              <div className={styles.printExpTop}>
-                <span>{step.role}</span>
-                <span>{step.period}</span>
-              </div>
-              <div className={styles.printExpSub}>{step.company}</div>
-              <ul className={styles.printList}>
-                {step.responsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {step.externalLinks && step.externalLinks.length > 0 && (
-                <p className={styles.printMetaLine}>
-                  <strong>Websites:</strong>{' '}
-                  {step.externalLinks.map((link) => link.label).join(', ')}
-                </p>
-              )}
-              {step.focusAreas && (
-                <p className={styles.printMetaLine}>
-                  <strong>{step.focusLabel ?? 'Key Focus Areas'}:</strong> {step.focusAreas}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
+                <div className={styles.printSection}>
+                  <h2 className={styles.printSectionTitle}>{copy.printCv.experienceTitle}</h2>
+                  {copy.careerSteps.map((step) => (
+                    <div key={`print-${step.id}`} className={styles.printExpItem}>
+                      <div className={styles.printExpTop}>
+                        <span>{step.role}</span>
+                        <span>{step.period}</span>
+                      </div>
+                      <div className={styles.printExpSub}>{step.company}</div>
+                      <ul className={styles.printList}>
+                        {step.responsibilities.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      {step.externalLinks && step.externalLinks.length > 0 && (
+                        <p className={styles.printMetaLine}>
+                          <strong>{copy.printCv.websitesLabel}:</strong>{' '}
+                          {step.externalLinks.map((link) => link.label).join(', ')}
+                        </p>
+                      )}
+                      {step.focusAreas && (
+                        <p className={styles.printMetaLine}>
+                          <strong>{step.focusLabel ?? copy.careerSection.defaultFocusLabel}:</strong>{' '}
+                          {step.focusAreas}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-        <div className={styles.printSection}>
-          <h2 className={styles.printSectionTitle}>Education</h2>
-          <div className={styles.printExpTop}>
-            <span>Indraprasta University, Jakarta</span>
-            <span>Aug 2020 - Sep 2024</span>
-          </div>
-          <p className={styles.printText}>
-            Bachelor of Science in Informatics Engineering - GPA: 3.61 / 4.00
-          </p>
-        </div>
+                <div className={styles.printSection}>
+                  <h2 className={styles.printSectionTitle}>{copy.printCv.educationTitle}</h2>
+                  <div className={styles.printExpTop}>
+                    <span>{copy.printCv.university}</span>
+                    <span>{copy.printCv.educationPeriod}</span>
+                  </div>
+                  <p className={styles.printText}>{copy.printCv.degree}</p>
+                </div>
 
-        <div className={styles.printSection}>
-          <h2 className={styles.printSectionTitle}>Technical Skills</h2>
-          {[...TOP_STACK_GROUPS, ...SIDE_STACK_GROUPS].map((group) => (
-            <p key={`print-${group.label}`} className={styles.printSkillRow}>
-              <strong>{group.label}:</strong> {group.items.join(', ')}
-            </p>
-          ))}
-        </div>
+                <div className={styles.printSection}>
+                  <h2 className={styles.printSectionTitle}>{copy.printCv.skillsTitle}</h2>
+                  {copy.stackGroups.map((group) => (
+                    <p key={`print-${group.id}`} className={styles.printSkillRow}>
+                      <strong>{group.label}:</strong> {group.items.join(', ')}
+                    </p>
+                  ))}
+                </div>
               </td>
             </tr>
           </tbody>

@@ -5,6 +5,88 @@
   overflow: hidden;
 }
 
+.langDock {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+}
+
+.langSwitch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px 0 0 8px;
+  background: #ffffff;
+  border: 1px solid #4C566A;
+  border-right: none;
+  box-shadow: -4px 6px 20px rgba(46, 52, 64, 0.14);
+}
+
+.langBtn,
+:global(html[data-theme='light']) .langBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #2E3440 !important;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.langBtn:hover {
+  background: #ECEFF4;
+}
+
+.langBtnActive,
+:global(html[data-theme='light']) .langBtnActive {
+  background: #007190;
+  border-color: #005F78;
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.langBtnActive:hover,
+:global(html[data-theme='light']) .langBtnActive:hover {
+  background: #005F78;
+}
+
+:global(html[data-theme='dark']) .langSwitch {
+  background: #111111;
+  border-color: #737373;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+:global(html[data-theme='dark']) .langBtn {
+  color: #E5E5E5 !important;
+}
+
+:global(html[data-theme='dark']) .langBtn:hover {
+  background: #1C1C1C;
+}
+
+:global(html[data-theme='dark']) .langBtnActive {
+  background: #0A6E7A;
+  border-color: #4CD7D0;
+  color: #FFFFFF !important;
+}
+
+:global(html[data-theme='dark']) .langBtnActive:hover {
+  background: #085E68;
+}
+
 .avatar {
   width: 120px;
   height: 120px;
@@ -69,8 +151,8 @@
 }
 
 .iconLink:focus-visible,
+.langBtn:focus-visible,
 .downloadProfileBtn:focus-visible,
-.inlineLink:focus-visible,
 .proofLink:focus-visible,
 .externalLink:focus-visible,
 .respBtn:focus-visible,
@@ -306,26 +388,6 @@
   font-size: 0.94rem;
   line-height: 1.68;
   color: #4C566A;
-}
-
-.workNav {
-  display: flex;
-  gap: 1rem;
-  flex-shrink: 0;
-}
-
-.inlineLink {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #007190;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.inlineLink:hover {
-  text-decoration: underline;
 }
 
 .timeline {
@@ -620,7 +682,6 @@
 :global(html[data-theme='dark']) .aboutMeta,
 :global(html[data-theme='dark']) .stackHeader,
 :global(html[data-theme='dark']) .stackLabel,
-:global(html[data-theme='dark']) .inlineLink,
 :global(html[data-theme='dark']) .timelineCompany,
 :global(html[data-theme='dark']) .proofLink {
   color: #4CD7D0;
@@ -650,8 +711,8 @@
 }
 
 :global(html[data-theme='dark']) .iconLink:focus-visible,
+:global(html[data-theme='dark']) .langBtn:focus-visible,
 :global(html[data-theme='dark']) .downloadProfileBtn:focus-visible,
-:global(html[data-theme='dark']) .inlineLink:focus-visible,
 :global(html[data-theme='dark']) .proofLink:focus-visible,
 :global(html[data-theme='dark']) .externalLink:focus-visible,
 :global(html[data-theme='dark']) .respBtn:focus-visible,
@@ -696,6 +757,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .iconLink,
+  .langBtn,
   .downloadProfileBtn,
   .stackNode {
     transition: none;
@@ -751,13 +813,34 @@
   }
 }
 
+@media screen and (max-width: 1240px) {
+  .mainContainer {
+    padding-right: 3.75rem;
+  }
+}
+
 @media screen and (max-width: 640px) {
   .heroBanner {
     padding: 2.25rem 1rem;
   }
 
+  .langSwitch {
+    padding: 2px;
+    gap: 2px;
+    border-radius: 6px 0 0 6px;
+  }
+
+  .langBtn,
+  :global(html[data-theme='light']) .langBtn {
+    min-width: 32px;
+    min-height: 36px;
+    padding: 0 0.35rem;
+    border-radius: 4px;
+    font-size: 0.74rem;
+  }
+
   .mainContainer {
-    padding: 1.75rem 1rem 2.5rem;
+    padding: 1.75rem 2.65rem 2.5rem 1rem;
   }
 
   .orbitGrid,
@@ -802,6 +885,7 @@
   :global(footer.footer),
   :global([class*='skipToContent']),
   .heroBanner,
+  .langDock,
   .mainContainer,
   .modalBackdrop {
     display: none !important;

@@ -42,6 +42,53 @@ VAULT_HARBOR_PASSWORD=<CHANGE_ME>
 
 ---
 
+## Why Separate Infisical Projects per App?
+
+Keeping infrastructure secrets (`devsecops-lab`) separate from application secrets (`demo-app`, plus one project per app) enforces least-privilege blast-radius isolation:
+
+- **Credential Scoping**: An `InfisicalSecret` in namespace `demo-app-dev` uses its own `infisical-auth-credentials` secret (`Viewer` role) bound only to the `demo-app` project (`e9b4c5ad-26a9-4051-9b52-afd0fe5cdbce`). Even if an application pod or namespace is compromised, that identity cannot read Harbor admin passwords, GitOps deploy tokens, or another app's secrets.
+- **Independent Lifecycle**: App teams manage `dev`, `staging`, and `prod` secret rotations without needing access to infrastructure environments (`iac`, `helm`).
+- **Auditability**: Secret reads and rotations remain isolated in per-project audit logs.
+
+---
+
+## Create Project-Scoped Machine Identity (`demo-app`)
+
+1. Upload application environment variables (`dev`, `staging`, `prod`) into the dedicated `demo-app` Infisical project (`APP_ENV`, `APP_GREETING`, `BACKEND_URL`, `PORT`, `VAULT_HARBOR_USERNAME`, `VAULT_HARBOR_PASSWORD`).
+
+![Review and upload secrets into demo-app Infisical project](/img/labs/devsecops/infisical-demo-app-upload-secrets.png)
+
+2. Open **Project Access Control -> Machine Identities** inside the `demo-app` project and click **+ Add Machine Identity to Project**.
+
+![Project Access Control Machine Identities tab](/img/labs/devsecops/infisical-demo-app-access-control.jpg)
+
+3. Select **Create New**, set **Name** to `demo-app`, set **Role** to `Viewer` (read-only), and click **Create**.
+
+![Create new Viewer Machine Identity for demo-app](/img/labs/devsecops/infisical-demo-app-create-identity.jpg)
+
+4. Under **Universal Auth**, copy the generated **Client ID**, then click **+ Add Client Secret**.
+
+![Universal Auth Client ID for demo-app](/img/labs/devsecops/infisical-demo-app-universal-auth.png)
+
+5. Enter a **Description** (`demo-app`) and optional TTL/use limits, then click **Create**.
+
+![Create Client Secret dialog](/img/labs/devsecops/infisical-demo-app-create-secret-modal.png)
+
+6. Copy the generated **Client Secret** immediately (shown only once) and store it inside local encrypted `vault.yml` mapped to `infisical_operator_project_identities`.
+
+![Client Secret generated once dialog](/img/labs/devsecops/infisical-demo-app-client-secret-once.png)
+
+Input (`iac/ansible/inventory/shared/group_vars/all/vars.yml`):
+
+```yaml
+infisical_operator_project_identities:
+  - project_id: "e9b4c5ad-26a9-4051-9b52-afd0fe5cdbce"
+    client_id: "{{ vault_infisical_demo_app_client_id }}"
+    client_secret: "{{ vault_infisical_demo_app_client_secret }}"
+```
+
+---
+
 ## Encrypt Local Bootstrap Secrets (`vault.yml`)
 
 Create `iac/ansible/inventory/nonprod/group_vars/all/vault.yml` (gitignored) with only the Infisical connection info and SSH public key.

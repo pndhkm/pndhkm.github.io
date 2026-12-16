@@ -37,6 +37,19 @@ PLAY RECAP *********************************************************************
 harbor-01                  : ok=17   changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
 ```
 
+### `robot$demo-ci` Permissions per Project
+
+`bootstrap_projects.sh` creates a least-privilege system robot account (`robot$demo-ci`, secret synced from Infisical `VAULT_HARBOR_PASSWORD`, duration `365` days) so CI pipelines and K3s nodes never pull or push as `admin`:
+
+| Project | Visibility | Permissions | Scope |
+| --- | --- | --- | --- |
+| `demo-app` | `private` | `repository`: `pull`, `push`; `artifact`: `read`, `delete`; `tag`: `create`, `delete` | CI build push/cleanup + K3s pull |
+| `dockerhub` | `public` | `repository`: `pull`; `artifact`: `read` | Read-only mirrored base/CI images |
+| `dso-tools` | `public` | `repository`: `pull`; `artifact`: `read` | Read-only ArgoCD & Image Updater images |
+| `golden-images` | `public` | `repository`: `pull`; `artifact`: `read` | Read-only MetalLB, Redis, and `ci-helper` images |
+
+![Harbor robot$demo-ci project permissions](/img/labs/devsecops/harbor-robot-demo-ci.png)
+
 ---
 
 ## 2. Mirror Cluster & CI Images (`mirror_harbor_images.yml`)

@@ -4,11 +4,11 @@ sidebar_position: 1
 
 # Topology & Stack
 
-End-to-end DevSecOps GitOps platform across **8 Ubuntu 24.04 nodes**, **Ansible IaC**, **Infisical** (secret SSOT), **Harbor**, **GitLab Runner**, **K3s HA**, **ArgoCD**, and **Longhorn**.
+End-to-end DevSecOps GitOps platform across 8 Ubuntu 24.04 nodes, Ansible IaC, Infisical (secret SSOT), Harbor, GitLab Runner, K3s HA, ArgoCD, and Longhorn.
 
 :::info Environment Agnostic
 
-All infrastructure playbooks (`iac/ansible`) operate purely over SSH against **8 Ubuntu 24.04 nodes**. Multipass is used in this guide only as a lightweight local VM driver (`multipass/scripts/up.sh`); the same topology works on **bare-metal on-prem servers, Proxmox, VMware vSphere, VirtualBox, KVM, or cloud VMs**.
+All infrastructure playbooks (`iac/ansible`) operate purely over SSH against 8 Ubuntu 24.04 nodes. Multipass is used in this guide only as a lightweight local VM driver (`multipass/scripts/up.sh`); the same topology works on bare-metal on-prem servers, Proxmox, VMware vSphere, VirtualBox, KVM, or cloud VMs.
 
 :::
 

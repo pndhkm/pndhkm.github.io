@@ -222,7 +222,7 @@ metadata:
 
 ### Condition
 
-The `build-image` job fails on `docker login $HARBOR_HOST -u "$HARBOR_USERNAME" --password-stdin` with `unauthorized:`, even when `HARBOR_USERNAME` (`robot$demo-ci`) has **Expand variable reference** unchecked.
+The `build-image` job fails on `docker login $HARBOR_HOST -u "$HARBOR_USERNAME" --password-stdin` with `unauthorized:`, even when `HARBOR_USERNAME` (`robot$demo-ci`) has `Expand variable reference` unchecked.
 
 ![GitLab build-image job failing on Harbor docker login](/img/labs/devsecops/harbor-robot-build-unauthorized.jpg)
 
@@ -247,18 +247,18 @@ Testing `docker login` inside `harbor.lab.local/dockerhub/docker:29.10.0-cli` on
 
 ### Solve
 
-1. In Harbor UI (**Administration -> Robot Accounts**), select `robot$demo-ci`, click **ACTION -> REFRESH SECRET**, and copy the new secret.
+1. In Harbor UI (`Administration -> Robot Accounts`), select `robot$demo-ci`, click `ACTION -> REFRESH SECRET`, and copy the new secret.
 
 ![Refresh Harbor robot$demo-ci secret in Harbor UI](/img/labs/devsecops/harbor-robot-refresh-secret.png)
 
 2. Update the new secret in all three stores so CI builds and K3s `imagePullSecrets` stay aligned:
-   - **GitLab Group `Settings -> CI/CD -> Variables`**: update `HARBOR_PASSWORD` (keep **Masked**; uncheck **Protect variable** and **Expand variable reference**), and ensure `HARBOR_USERNAME` (`robot$demo-ci`) also has **Expand variable reference** unchecked.
-   - **Infisical project `devsecops-lab`** (`env: iac`): update `VAULT_HARBOR_PASSWORD`.
-   - **Infisical project `demo-app`** (`env: dev`, `staging`, `prod`): update `VAULT_HARBOR_PASSWORD` so `infisical-operator` re-syncs `harbor-registry-secret` into K3s namespaces.
+   - GitLab Group `Settings -> CI/CD -> Variables`: update `HARBOR_PASSWORD` (keep `Masked`; uncheck `Protect variable` and `Expand variable reference`), and ensure `HARBOR_USERNAME` (`robot$demo-ci`) also has `Expand variable reference` unchecked.
+   - Infisical project `devsecops-lab` (`env: iac`): update `VAULT_HARBOR_PASSWORD`.
+   - Infisical project `demo-app` (`env: dev`, `staging`, `prod`): update `VAULT_HARBOR_PASSWORD` so `infisical-operator` re-syncs `harbor-registry-secret` into K3s namespaces.
 
 :::warning Keep GitLab and Infisical Synchronized After Refresh
 
-Clicking **REFRESH SECRET** invalidates the previous robot secret immediately. Existing K3s namespaces (`argocd`, `demo-app-dev`, `demo-app-main`) fail private pulls until `VAULT_HARBOR_PASSWORD` is updated in both `devsecops-lab` and `demo-app` Infisical projects so `infisical-operator` re-syncs `harbor-registry-secret`.
+Clicking `REFRESH SECRET` invalidates the previous robot secret immediately. Existing K3s namespaces (`argocd`, `demo-app-dev`, `demo-app-main`) fail private pulls until `VAULT_HARBOR_PASSWORD` is updated in both `devsecops-lab` and `demo-app` Infisical projects so `infisical-operator` re-syncs `harbor-registry-secret`.
 
 :::
 

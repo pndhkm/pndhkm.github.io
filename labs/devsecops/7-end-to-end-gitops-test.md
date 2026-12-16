@@ -4,7 +4,7 @@ sidebar_position: 7
 
 # End-to-End GitOps & CI/CD Validation
 
-Validate the full pipeline flow from developer push on `dev` through **GitLab Runner (`deploy-lab`) → Harbor (`robot$demo-ci`) → ArgoCD Image Updater → ArgoCD → K3s HA → Infisical**.
+Validate the full pipeline flow from developer push on `dev` through GitLab Runner (`deploy-lab`) -> Harbor (`robot$demo-ci`) -> ArgoCD Image Updater -> ArgoCD -> K3s HA -> Infisical.
 
 ---
 

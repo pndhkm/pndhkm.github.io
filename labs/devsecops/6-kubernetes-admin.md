@@ -2,7 +2,7 @@
 sidebar_position: 6
 ---
 
-# Kubernetes Admin: Validation & Config Correlation
+# Kubernetes Administration
 
 Day-2 Kubernetes commands for validating K3s HA (`v1.36.4+k3s1`), tracing how Ansible, Infisical, Harbor, and Helm configs map to live cluster objects, and diagnosing pod scheduling or sync failures.
 

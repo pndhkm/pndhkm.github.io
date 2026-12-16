@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Node Provisioning, Lab PKI & Baseline Hardening
 
-Provision **8 Ubuntu 24.04 nodes** (on-prem bare-metal, Proxmox, VirtualBox, VMware, KVM, cloud VMs, or Multipass), generate a local Root CA + SAN certificate for `harbor.lab.local`, map the Ansible SSH inventory, and run baseline hardening + MTU `1300`.
+Provision 8 Ubuntu 24.04 nodes (on-prem bare-metal, Proxmox, VirtualBox, VMware, KVM, cloud VMs, or Multipass), generate a local Root CA + SAN certificate for `harbor.lab.local`, map the Ansible SSH inventory, and run baseline hardening + MTU `1300`.
 
 ---
 
@@ -12,8 +12,8 @@ Provision **8 Ubuntu 24.04 nodes** (on-prem bare-metal, Proxmox, VirtualBox, VMw
 
 Any virtualization platform or bare-metal setup works as long as all 8 hosts run Ubuntu 24.04 with SSH key access and sudo privileges (and at least `2G` swap when fitting into constrained RAM).
 
-- **On-prem / Proxmox / VirtualBox / KVM**: install Ubuntu 24.04 on 8 VMs or physical hosts, configure static IPs (`10.200.50.*` or your LAN subnet), and populate `iac/ansible/inventory/nonprod/hosts` directly with those IPs and your SSH key.
-- **Local Multipass option (used in this walkthrough)**: `multipass/scripts/up.sh` automates creating SSH keys, `2G` swapfiles, and the 8 local instances sequentially. (Stop other idle local VMs first if host RAM is under 18 GiB.)
+- On-prem / Proxmox / VirtualBox / KVM: install Ubuntu 24.04 on 8 VMs or physical hosts, configure static IPs (`10.200.50.*` or your LAN subnet), and populate `iac/ansible/inventory/nonprod/hosts` directly with those IPs and your SSH key.
+- Local Multipass option (used in this walkthrough): `multipass/scripts/up.sh` automates creating SSH keys, `2G` swapfiles, and the 8 local instances sequentially. (Stop other idle local VMs first if host RAM is under 18 GiB.)
 
 Input (Multipass local helper example):
 

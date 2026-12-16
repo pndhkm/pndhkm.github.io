@@ -147,21 +147,21 @@ runner-01                  : ok=20   changed=11   unreachable=0    failed=0    s
 
 Keep infrastructure automation (`devsecops-paha`) isolated from application developer repositories (`demo-backend`, `demo-frontend` in a separate GitLab group):
 
-1. Invite the app group as `Reporter` on `devsecops-paha/ci-templates` and configure **Settings -> CI/CD -> General pipelines -> CI/CD configuration file** on each app repo (`demo-backend`, `demo-frontend`) to `project/example-tribe/demo-app/demo-app.yml@devsecops-paha/ci-templates` (no `.gitlab-ci.yml` needed inside app repos).
+1. Invite the app group as `Reporter` on `devsecops-paha/ci-templates` and configure `Settings -> CI/CD -> General pipelines -> CI/CD configuration file` on each app repo (`demo-backend`, `demo-frontend`) to `project/example-tribe/demo-app/demo-app.yml@devsecops-paha/ci-templates` (no `.gitlab-ci.yml` needed inside app repos).
 
 ![External CI/CD configuration file in demo-backend](/img/labs/devsecops/gitlab-demo-app-ci-config.jpg)
 
-2. Under the app group's **Build -> Runners -> Create group runner** (available on GitLab Free — unlike *Group Access Tokens* under *Settings -> Access tokens*, which requires Premium), create a runner tagged `deploy-lab` (leave *Protected* unchecked) and save its `glrt-...` token as `VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN` in Infisical env `iac`; `deploy_runner.yml` registers a second `[[runners]]` entry (`multipass-runner-demo-app`) inside `gitlab-runner-lab`.
+2. Under the app group's `Build -> Runners -> Create group runner` (available on GitLab Free, unlike Group Access Tokens under `Settings -> Access tokens` which requires Premium), create a runner tagged `deploy-lab` (leave `Protected` unchecked) and save its `glrt-...` token as `VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN` in Infisical env `iac`; `deploy_runner.yml` registers a second `[[runners]]` entry (`multipass-runner-demo-app`) inside `gitlab-runner-lab`.
 
 ![Create GitLab Free group runner with deploy-lab tag](/img/labs/devsecops/gitlab-demo-app-create-runner.png)
 
 ![Store VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN in Infisical iac env](/img/labs/devsecops/infisical-demo-app-runner-token.jpg)
-3. Configure **Group CI/CD Variables** on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags).
+3. Configure Group CI/CD Variables on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags).
 
 :::warning Group CI/CD Variable Flags
 
-- Uncheck **Protect variable** if feature/dev branches (`dev`) or Merge Request pipelines need access to push dev images (`v*-dev`).
-- Uncheck **Expand variable reference** on `HARBOR_USERNAME` (`robot$demo-ci`) and `HARBOR_PASSWORD` so literal `$` characters are not expanded into empty strings (for example `$demo` turning `robot$demo-ci` into `robot-ci`).
+- Uncheck `Protect variable` if feature/dev branches (`dev`) or Merge Request pipelines need access to push dev images (`v*-dev`).
+- Uncheck `Expand variable reference` on `HARBOR_USERNAME` (`robot$demo-ci`) and `HARBOR_PASSWORD` so literal `$` characters are not expanded into empty strings (for example `$demo` turning `robot$demo-ci` into `robot-ci`).
 
 If `build-image` still fails with `unauthorized:`, follow [Troubleshoot #7](./99-troubleshoot.md#7-harbor-robot-unauthorized-in-docker-login-and-k3s-pull).
 

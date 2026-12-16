@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # K3s HA, ArgoCD & Longhorn
 
-Install the **3-master + 3-worker K3s HA** cluster (`v1.36.4+k3s1`), configure `registries.yaml` + CoreDNS custom hosts for `harbor.lab.local`, deploy **ArgoCD + Image Updater**, then install **Longhorn** distributed storage.
+Install the 3-master + 3-worker K3s HA cluster (`v1.36.4+k3s1`), configure `registries.yaml` + CoreDNS custom hosts for `harbor.lab.local`, deploy ArgoCD + Image Updater, then install Longhorn distributed storage.
 
 ---
 
@@ -130,4 +130,4 @@ traefik                 kube-system     2         2026-12-12 16:08:21.134482268 
 traefik-crd             kube-system     1         2026-12-12 16:06:06.207527955 +0000 UTC   deployed  traefik-crd-40.1.4+up40.1.0  v3.7.1
 ```
 
-Next: run day-2 validation and trace how configs correlate to live objects in [Kubernetes Admin: Validation & Config Correlation](./6-kubernetes-admin.md).
+Next: run day-2 validation and trace how configs correlate to live objects in [Kubernetes Administration](./6-kubernetes-admin.md).

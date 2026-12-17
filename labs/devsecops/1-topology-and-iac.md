@@ -2,6 +2,9 @@
 sidebar_position: 1
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Topology & Stack
 
 End-to-end DevSecOps GitOps platform across 8 Ubuntu 24.04 nodes, Ansible IaC, Infisical (secret SSOT), Harbor, GitLab Runner, K3s HA, ArgoCD, and Longhorn.
@@ -14,28 +17,13 @@ All infrastructure playbooks (`iac/ansible`) operate purely over SSH against 8 U
 
 ## Topology
 
-```mermaid
-flowchart TB
-    subgraph L1 ["1. Secret SSOT & Git"]
-        direction LR
-        INF["Infisical (Existing)<br />env: iac, helm"]
-        GL["GitLab Group<br />ci-templates, helm, iac"]
-    end
-
-    subgraph L2 ["2. Platform Nodes"]
-        direction LR
-        HAR["harbor-01 (10.200.50.105)<br />Harbor v2.16.0 + Trivy + Nginx TLS"]
-        RUN["runner-01 (10.200.50.241)<br />GitLab Runner (Docker)"]
-    end
-
-    subgraph L3 ["3. K3s HA Cluster (v1.36.4+k3s1)"]
-        direction LR
-        M["3x Masters<br />10.200.50.111, .25, .168"]
-        W["3x Workers<br />10.200.50.133, .198, .103"]
-    end
-
-    L1 --> L2 --> L3
-```
+<ThemedImage
+  alt="DevSecOps platform topology across Infisical, GitLab, Harbor, GitLab Runner, and K3s HA"
+  sources={{
+    light: useBaseUrl('/img/labs/devsecops/topology-flow-light.svg'),
+    dark: useBaseUrl('/img/labs/devsecops/topology-flow-dark.svg'),
+  }}
+/>
 
 ---
 

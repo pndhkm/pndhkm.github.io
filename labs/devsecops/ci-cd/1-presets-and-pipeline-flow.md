@@ -2,17 +2,28 @@
 sidebar_position: 1
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Presets & Pipeline Architecture
 
-Application repositories (`demo-backend`, `demo-frontend`) store zero `.gitlab-ci.yml` files locally. GitLab loads a centralized project entry file (`project/example-tribe/demo-app/demo-app.yml`) from `devsecops-paha/ci-templates`, which includes the standard pipeline preset (`templates/presets/devsecops.yml`) across 10 stages.
+Application repositories (`demo-backend`, `demo-frontend`) store no `.gitlab-ci.yml` files locally. GitLab loads a centralized project entry file (`project/example-tribe/demo-app/demo-app.yml`) from `devsecops-paha/ci-templates`, which includes the standard `templates/presets/devsecops.yml` pipeline across 10 stages.
+
+<ThemedImage
+  alt="End-to-end DevSecOps CI/CD and GitOps flow"
+  sources={{
+    light: useBaseUrl('/img/labs/devsecops/cicd-flow-light.svg'),
+    dark: useBaseUrl('/img/labs/devsecops/cicd-flow-dark.svg'),
+  }}
+/>
 
 ---
 
-## 1. Entry Point (`project/example-tribe/demo-app/demo-app.yml`)
+## 1. Project Entry Point (`project/example-tribe/demo-app/demo-app.yml`)
 
-### Maksud File
+### Purpose
 
-Menjadi titik masuk tunggal (single entry point) untuk seluruh service dalam grup aplikasi `demo-app` (`demo-backend`, `demo-frontend`). Developer cukup mengarahkan `Settings -> CI/CD -> General pipelines -> CI/CD configuration file` ke file ini tanpa menyalin YAML pipeline ke masing-masing repo aplikasi:
+Acts as the shared entry point for all services under the `demo-app` group (`demo-backend`, `demo-frontend`). Each repository points `Settings -> CI/CD -> General pipelines -> CI/CD configuration file` to this remote path without duplicating pipeline YAML per repository:
 
 ```yaml
 # Application : demo-app (Tribe: example-tribe)
@@ -23,19 +34,19 @@ include:
 
 ### Output
 
-GitLab menggabungkan seluruh `stages`, `include` modular, dan `rules` dari `templates/presets/devsecops.yml` ke setiap push atau Merge Request pada `demo-backend` dan `demo-frontend`.
+GitLab injects all `stages`, modular `include` definitions, and `rules` from `templates/presets/devsecops.yml` into every branch push or Merge Request in `demo-backend` and `demo-frontend`.
 
-### Kenapa Dilakukan
+### Why It Exists
 
-Memisahkan kode aplikasi dari logika CI/CD mencegah developer memodifikasi atau mematikan security gate (`sast-secretleak`, `trivy-dependency`, `trivy-image`) melalui commit di repo aplikasi sendiri. Setiap pembaruan versi scanner atau hardening CI cukup diubah satu kali di repo `ci-templates`.
+Keeping pipeline definitions outside application repositories prevents developers from editing or disabling mandatory gates (`sast-secretleak`, `dependency_check`, `image_scan`) through app commits. Security scanner version bumps and hardening updates propagate to every service from a single change in `ci-templates`.
 
 ---
 
-## 2. Preset Utama (`templates/presets/devsecops.yml`)
+## 2. Standard DevSecOps Preset (`templates/presets/devsecops.yml`)
 
-### Maksud File
+### Purpose
 
-Mendefinisikan urutan eksekusi 10 stage standar pipeline DevSecOps serta meng-include seluruh template modular per kategori (`code-lint`, `sast`, `sca`, `build`, `push`, `dast`, `perf`, `va`, `notify`):
+Defines the 10-stage pipeline execution order and imports modular templates per domain (`code-lint`, `sast`, `sca`, `build`, `push`, `dast`, `perf`, `va`, `notify`):
 
 ```yaml
 stages:
@@ -68,15 +79,15 @@ include:
   - local: '/templates/notify/wiki-sbom.yml'
 ```
 
-:::info Switch Job Melalui CI/CD Variables (`ENABLE_*`)
+:::info Toggling Stages with `ENABLE_*` Variables
 
-Setiap job opsional memiliki rule `ENABLE_* == "false"` (misalnya `ENABLE_DAST`, `ENABLE_SONARQUBE`, `ENABLE_OPENVAS`, `ENABLE_PERF`, `ENABLE_JIRA_NOTIFY`, `ENABLE_PLANNER_NOTIFY`). Jika bernilai `"false"`, GitLab tidak sekadar me-skip job, melainkan tidak membuat job tersebut pada pipeline. Job `build-image`, `push-image`, dan `promote-image` tidak memiliki switch karena merupakan alur inti pengiriman artefak.
+Optional jobs check `ENABLE_* == "false"` (such as `ENABLE_DAST`, `ENABLE_SONARQUBE`, `ENABLE_OPENVAS`, `ENABLE_PERF`, `ENABLE_JIRA_NOTIFY`, `ENABLE_PLANNER_NOTIFY`). Setting `"false"` removes those jobs from the generated pipeline instead of leaving skipped placeholders. Core delivery jobs (`build-image`, `push-image`, `promote-image`) have no opt-out switch.
 
 :::
 
 ### Output
 
-Saat `demo-backend` di-push ke branch `dev` (dengan `ENABLE_DAST`, `ENABLE_SONARQUBE`, `ENABLE_OPENVAS`, `ENABLE_PERF` = `"false"`), pipeline otomatis merangkai 6 stage aktif:
+Pushing `demo-backend` to `dev` (with `ENABLE_DAST`, `ENABLE_SONARQUBE`, `ENABLE_OPENVAS`, `ENABLE_PERF` set to `"false"`) executes 6 active stages:
 
 ```text
 sast (sast-secretleak) -> sca (dependency_check) -> build (build-image) -> sca-image (image_scan) -> notify (wiki-*-notify) -> push (push-image)
@@ -84,17 +95,17 @@ sast (sast-secretleak) -> sca (dependency_check) -> build (build-image) -> sca-i
 
 ![Passed 6-stage pipeline on demo-backend dev branch](/img/labs/devsecops/ci-pipeline-stages-dev.png)
 
-### Kenapa Dilakukan
+### Why It Exists
 
-Urutan stage menegakkan prinsip shift-left dan defense in depth: kebocoran kredensial (`sast`) dan CVE library (`sca`) diperiksa sebelum Docker image dibangun (`build`), lalu tarball image dipindai (`sca-image`) sebelum di-push ke Harbor (`push`). Stage pasca-deploy (`dast-scan`, `performance`, `va`) baru berjalan sesudah image rilis.
+Stage ordering enforces shift-left security: leaked credentials (`sast`) and source dependency CVEs (`sca`) are caught before `docker build` (`build`), and the compiled container tarball is scanned (`sca-image`) before publishing to Harbor (`push`). Runtime scans (`dast-scan`, `performance`, `va`) run only after the image pushes.
 
 ---
 
-## 3. Preset Spesifik & Builder Golden Images
+## 3. Additional Presets & Golden Image Matrix
 
-| File Template | Target Penggunaan | Job yang Aktif | Kenapa Dipisahkan |
+| File | Target Scope | Active Jobs | Why It Exists |
 | --- | --- | --- | --- |
-| `templates/presets/secretleak.yml` | Repo non-aplikasi (`iac`, config) | Hanya `sast-secretleak` (`sast`) | Mencegah commit token/private key di repo IaC tanpa butuh stage Docker build |
-| `templates/presets/sonarqube.yml` | Repo legacy sebelum full pipeline | Hanya `sonarqube-check` (`dev`, `develop`, `dev-9.x`) | Mengukur utang teknis kode lebih awal tanpa memblokir deploy existing |
-| `templates/presets/devsecops-fortify.yml` | Aplikasi enterprise dengan Fortify SSC + Nexus IQ | `verify`, `appsec`, `code-lint`, `build`, `sca-image`, `push`, `perf`, `va` | Mengintegrasikan AppSec gate terpusat tanpa menyentuh repo standar |
-| `.gitlab-ci.yml` (`ci-templates`) | Repo `ci-templates` sendiri | `sast-secretleak` + `build-golden-images` (`parallel:matrix`) | Membangun 16 golden base image hardened ke `harbor.lab.local/golden-images/*` |
+| `templates/presets/secretleak.yml` | Non-application repos (`iac`, config) | `sast-secretleak` only | Blocks leaked tokens or SSH keys without running Docker build/SCA stages |
+| `templates/presets/sonarqube.yml` | Legacy repos before full CI onboarding | `sonarqube-check` (`dev`, `develop`, `dev-9.x`) | Tracks code quality and hotspots without blocking existing deployments |
+| `templates/presets/devsecops-fortify.yml` | Apps wired to Fortify SSC + Nexus IQ | `verify`, `appsec`, `code-lint`, `build`, `sca-image`, `push`, `perf`, `va` | Plugs enterprise AppSec gates into standard delivery pipelines |
+| `.gitlab-ci.yml` (`ci-templates`) | `ci-templates` repository itself | `sast-secretleak` + `build-golden-images` (`parallel:matrix`) | Builds 16 hardened base images to `harbor.lab.local/golden-images/*` |

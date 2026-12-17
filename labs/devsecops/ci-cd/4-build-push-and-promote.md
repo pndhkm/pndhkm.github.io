@@ -4,23 +4,23 @@ sidebar_position: 4
 
 # Build, Push & Immutable Promote
 
-Penjelasan file `build.yml` dan `push.yml` yang menangani kompilasi image container, penyimpanan sementara sebagai artifact `image.tar.gz`, distribusi tag per environment (`dev`, `main`, commit SHA), serta promosi immutable ke tag produksi (`vX.Y.Z`).
+File-by-file breakdown of `build.yml` and `push.yml` covering container image compilation, temporary `image.tar.gz` export, branch tag distribution (`dev`, `main`, commit SHA), and immutable digest promotion (`vX.Y.Z`).
 
 ---
 
 ## 1. Build Image & Export Tarball (`templates/build/build.yml`)
 
-### Maksud File
+### Purpose
 
-Menjalankan job `build-image` di stage `build` dengan image `harbor.lab.local/dockerhub/docker:29.10.0-cli` (`DOCKER_BUILDKIT=1`, socket Docker host dari runner). Job ini mensyaratkan (`needs:`) `sast-secretleak` dan `dependency_check` selesai terlebih dahulu.
+Runs `build-image` in stage `build` with `harbor.lab.local/dockerhub/docker:29.10.0-cli` (`DOCKER_BUILDKIT=1` backed by the runner Docker socket). It declares `needs:` on `sast-secretleak` and `dependency_check`.
 
-Sebelum `docker build`, skrip melakukan:
+Before running `docker build`, the job executes:
 
-1. `unset DOCKER_AUTH_CONFIG` lalu `echo "$HARBOR_PASSWORD" | docker login ... --password-stdin` (karena Docker CLI >= 29 menolak format nested `DOCKER_AUTH_CONFIG` yang dipakai runner saat pull image job).
-2. Ekstrak versi `major.minor` dari `package.json` atau `composer.json` (default `0.1` bila tidak ada).
-3. Memberi tag dan mengekspor tarball `image.tar.gz` (`expire_in: 2 hours`) dengan pembagian branch:
-   - `main` / `master`: build tag `v<base>.<IID>-rc`, `:master`, `:main`, dan `:<short_sha>`.
-   - `dev`: build tag `v<base>.<IID>-dev` dan `:dev`.
+1. `unset DOCKER_AUTH_CONFIG` followed by `echo "$HARBOR_PASSWORD" | docker login $HARBOR_HOST -u "$HARBOR_USERNAME" --password-stdin` (Docker CLI >= 29 rejects runner-injected `username`/`password` auth JSON directly).
+2. Reads `major.minor` from `package.json` or `composer.json` (defaults to `0.1`).
+3. Tags and compresses the built image into `image.tar.gz` (`expire_in: 2 hours`):
+   - `main` / `master`: tags `v<base>.<IID>-rc`, `:master`, `:main`, and `:<short_sha>`.
+   - `dev`: tags `v<base>.<IID>-dev` and `:dev`.
 
 ```bash
 VERSION="v${BASE_VERSION}.${CI_PIPELINE_IID}-dev"
@@ -28,11 +28,11 @@ docker build --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from $IMAGE_NAME:dev --
 docker save $IMAGE_NAME:$VERSION $IMAGE_NAME:dev | gzip -1 > image.tar.gz
 ```
 
-Job `build-image` tidak berjalan pada Git Tag.
+`build-image` is skipped on Git Tag pipelines.
 
 ### Output
 
-1. Console BuildKit tagging image dan ekspor tarball terkompresi `image.tar.gz` (`expire_in: 2 hours`) ke job `image_scan` dan `push-image`:
+Observed BuildKit output on `demo-backend` (`dev`):
 
 ```text
 #13 naming to [MASKED]/[MASKED]/demo-backend:v0.1.1-dev done
@@ -44,25 +44,25 @@ image.tar.gz: found 1 matching artifact files and directories
 
 ![GitLab build-image job tagging v0.1.1-dev and dev with BuildKit and exporting image.tar.gz](/img/labs/devsecops/ci-job-build-image.png)
 
-### Kenapa Stage Ini Dilakukan
+### Why It Runs
 
-Menahan image dalam bentuk artifact `image.tar.gz` terlebih dahulu memungkinkan `image_scan` memeriksa layer image sebelum tag terpublikasi ke Harbor. Jika `sast-secretleak` gagal menemukan token bocor, `needs:` langsung membatalkan `build-image`. Penggunaan `set -o pipefail` memastikan pipeline langsung gagal bila `docker save` putus di tengah pipa ke `gzip`.
+Exporting `image.tar.gz` holds the compiled image inside GitLab CI until `image_scan` inspects its OS and package layers. Because `sast-secretleak` (`allow_failure: false`) sits in `needs:`, leaked credentials abort the pipeline before any image build executes. `set -o pipefail` guarantees build failure if `docker save` errors before `gzip` finishes.
 
 ---
 
 ## 2. Push & Production Promote (`templates/build/push.yml`)
 
-File ini mendefinisikan dua job terpisah di stage `push`:
+Defines two separate jobs in stage `push`:
 
-### 2a. Job `push-image` (Branch `dev`, `master`, `main`)
+### 2a. `push-image` (Branches `dev`, `master`, `main`)
 
-#### Maksud File
+#### Purpose
 
-Mengunduh artifact `image.tar.gz` dari `build-image` (serta menunggu `image_scan` selesai lewat `needs`), memuatnya ke Docker daemon runner (`docker load -i image.tar.gz`), lalu melakukan `docker push` seluruh tag yang dibuat pada tahap build ke `harbor.lab.local/$HARBOR_IMAGE_PROJECT/<app>`.
+Downloads `image.tar.gz` from `build-image` (waiting for `image_scan` via `needs:`), loads the tarball with `docker load -i image.tar.gz`, and pushes all branch tags to `harbor.lab.local/$HARBOR_IMAGE_PROJECT/<app>`.
 
 #### Output
 
-Pada `dev`, dua tag (`v0.1.1-dev` dan `dev`) mengarah ke digest yang sama di Harbor dan siap dideteksi ArgoCD Image Updater (`v[0-9]+\.[0-9]+\.[0-9]+-dev`):
+On `dev`, Harbor receives both `v0.1.1-dev` and `dev` pointing to the same manifest digest (picked up automatically by ArgoCD Image Updater `^v.*-dev`):
 
 ```text
 v0.1.1-dev: digest: sha256:84c37f0f06f2ebe611ed33672aa880754e7323ab40cc25b56e67474a3e1cd461 size: 856
@@ -74,19 +74,19 @@ Job succeeded
 
 ![Harbor demo-backend repository showing v0.1.1-dev and dev tags sharing sha256:84c37f0f](/img/labs/devsecops/harbor-demo-backend-tags.png)
 
-Pada `main`/`master`, empat tag (`v<base>.<IID>-rc`, `master`, `main`, `<short_sha>`) terdorong ke Harbor.
+On `main`/`master`, `push-image` publishes four tags: `v<base>.<IID>-rc`, `master`, `main`, and `<short_sha>`.
 
-#### Kenapa Dilakukan
+#### Why It Runs
 
-Memisahkan `build` dan `push` dengan `sca-image` di antara keduanya menjamin pipeline telah menghasilkan laporan Trivy dan SBOM CycloneDX sebelum artefak tersedia di Harbor untuk ditarik oleh cluster K3s.
+Placing `sca-image` between `build-image` and `push-image` guarantees vulnerability reports and CycloneDX SBOM artifacts exist before any K3s workload can pull the tag from Harbor.
 
 ---
 
-### 2b. Job `promote-image` (Git Tag `vX.Y.Z`)
+### 2b. `promote-image` (Git Tags `vX.Y.Z`)
 
-#### Maksud File
+#### Purpose
 
-Berjalan khusus ketika developer membuat Git Tag semantik (`v1.0.0` atau `1.0.0`). Alih-alih membangun ulang (`docker build`), `promote-image` menarik `$IMAGE_NAME:main` (atau `:master`) yang sudah teruji di staging, mencetak SHA digest image sumber, lalu memberi tag versi rilis dan mendorongnya ke Harbor:
+Runs only on semantic version Git Tags (`v1.0.0` or `1.0.0`). Instead of rebuilding the `Dockerfile`, `promote-image` pulls `$IMAGE_NAME:main` (falling back to `:master`), logs its SHA-256 repo digest, re-tags it as `$IMAGE_NAME:$VERSION`, and pushes to Harbor:
 
 ```bash
 docker image inspect "$SOURCE" --format 'Promoting digest: {{index .RepoDigests 0}}'
@@ -101,6 +101,6 @@ Promoting latest main/master image harbor.lab.local/demo-app/demo-backend:main -
 Promoting digest: harbor.lab.local/demo-app/demo-backend@sha256:...
 ```
 
-#### Kenapa Dilakukan
+#### Why It Runs
 
-Menjamin prinsip immutable artifact ("build once, promote many"). Jika release candidate telah diuji DAST/k6/QA di `staging`, mem-build ulang saat membuat Git Tag bisa menarik versi dependency npm/apk baru yang berbeda bit-nya. Dengan retag `:main -> vX.Y.Z`, image yang jalan di production dijamin memiliki SHA-256 digest yang persis sama dengan artefak yang lulus pengujian.
+Enforces immutable artifact promotion ("build once, promote many"). Re-running `docker build` during release tagging risks pulling newer upstream npm or Alpine packages that were never tested in staging. Retagging `:main` guarantees production runs the bit-identical digest already verified on staging.

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 # End-to-End GitOps & CI/CD Validation
@@ -76,7 +76,7 @@ infisical-auth-credentials   Opaque                           2      80s
 
 ## 3. Trigger CI Pipeline (`demo-backend` & `demo-frontend`)
 
-Push stateless application sources to the `dev` branch. `multipass-runner-demo-app` (`deploy-lab`) picks up `sast-secretleak`, `dependency_check`, `sast-semgrep-scan`, `build-image`, `image_scan`, and `push-image`.
+Push stateless application sources to the `dev` branch. `multipass-runner-demo-app` (`deploy-lab`) picks up `sast-secretleak`, `dependency_check`, `build-image`, `image_scan`, `wiki-*-notify`, and `push-image` (see [CI/CD Template Breakdown](./ci-cd/1-presets-and-pipeline-flow.md) for per-file behavior and branch rules).
 
 ![GitLab demo-app runner executing CI jobs on demo-backend](/img/labs/devsecops/gitlab-demo-app-runner-online-jobs.png)
 

@@ -167,3 +167,5 @@ If `build-image` still fails with `unauthorized:`, follow [Troubleshoot #7](./99
 :::
 
 ![GitLab demo-app group CI/CD variables](/img/labs/devsecops/gitlab-demo-app-cicd-vars.png)
+
+For a file-by-file breakdown of every pipeline stage, scanner rule, and output artifact referenced by `demo-app.yml`, continue to [CI/CD](./ci-cd/1-presets-and-pipeline-flow.md).

@@ -155,7 +155,20 @@ Keep infrastructure automation (`devsecops-paha`) isolated from application deve
 ![Create GitLab Free group runner with deploy-lab tag](/img/labs/devsecops/gitlab-demo-app-create-runner.png)
 
 ![Store VAULT_GITLAB_DEMO_APP_RUNNER_TOKEN in Infisical iac env](/img/labs/devsecops/infisical-demo-app-runner-token.jpg)
-3. Configure Group CI/CD Variables on the app group (`HARBOR_HOST`, `HARBOR_IMAGE_PROJECT`, `HARBOR_USERNAME`, `HARBOR_PASSWORD`, and `ENABLE_*` flags).
+3. Configure Group CI/CD Variables on the app group (`Settings -> CI/CD -> Variables`):
+
+| Key | Value | Masked | Protect | Expand |
+| --- | --- | --- | --- | --- |
+| `HARBOR_HOST` | `harbor.lab.local` | Yes | Uncheck | Uncheck |
+| `HARBOR_IMAGE_PROJECT` | `demo-app` | Yes | Uncheck | Uncheck |
+| `HARBOR_USERNAME` | `robot$demo-ci` | Yes | Uncheck | Uncheck |
+| `HARBOR_PASSWORD` | `<ROBOT_SECRET>` | Yes | Uncheck | Uncheck |
+| `ENABLE_DAST` | `false` | Optional | Uncheck | Check |
+| `ENABLE_JIRA_NOTIFY` | `false` | Optional | Uncheck | Check |
+| `ENABLE_OPENVAS` | `false` | Optional | Uncheck | Check |
+| `ENABLE_PERF` | `false` | Optional | Uncheck | Check |
+| `ENABLE_PLANNER_NOTIFY` | `false` | Optional | Uncheck | Check |
+| `ENABLE_SONARQUBE` | `false` | Optional | Uncheck | Check |
 
 :::warning Group CI/CD Variable Flags
 

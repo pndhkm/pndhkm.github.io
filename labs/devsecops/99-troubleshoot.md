@@ -508,7 +508,7 @@ node/k3s-worker-03 uncordoned
 
 ### Condition
 
-`kubectl get sc` shows both `local-path (default)` and `longhorn (default)`, and Prometheus PVC (`pvc-fb29a42e-...`) remains `ROBUSTNESS: degraded` with only one running replica.
+`kubectl get sc` shows both `local-path (default)` and `longhorn (default)` after control-plane restarts, or Prometheus PVC (`pvc-fb29a42e-...`) remains `ROBUSTNESS: degraded` with only one running replica and `precheck new replica failed: insufficient storage`.
 
 ### Debug
 
@@ -523,58 +523,97 @@ kubectl get sc
 Output:
 
 ```text
-storageclass.storage.k8s.io/local-path (default)   rancher.io/local-path
-storageclass.storage.k8s.io/longhorn (default)     driver.longhorn.io
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  7d13h
+longhorn (default)     driver.longhorn.io      Delete          Immediate              true                   7d13h
+longhorn-static        driver.longhorn.io      Delete          Immediate              true                   7d13h
 ```
 
-Check Longhorn replica states:
+Check Longhorn volume scheduling conditions (`Scheduled: False / ReplicaSchedulingFailure`) and `Actual Size`:
 
 Input:
 
 ```bash
-kubectl get replicas.longhorn.io -n longhorn-system
+kubectl describe volume.longhorn.io pvc-fb29a42e-6588-472a-b906-4208e0231173 -n longhorn-system | grep -E "Reason:|Message:|Actual Size:"
 ```
 
 Output:
 
 ```text
-pvc-fb29a42e-6588-472a-b906-4208e0231173-r-b37997e2   v1   running   k3s-worker-03
+  Actual Size:  2287828992
+    Message:                  precheck new replica failed: insufficient storage
+    Reason:                   ReplicaSchedulingFailure
 ```
 
-Check Longhorn node disk scheduling conditions:
+Check Longhorn over-provisioning and minimal-available settings:
 
 Input:
 
 ```bash
-kubectl get nodes.longhorn.io -n longhorn-system -o jsonpath='{range .items[*]}{.metadata.name}: {.status.diskStatus.*.conditions[?(@.type=="Schedulable")].message}{"\n"}{end}'
+kubectl get setting.longhorn.io storage-over-provisioning-percentage storage-minimal-available-percentage -n longhorn-system
 ```
 
 Output:
 
 ```text
-k3s-worker-01: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2516582400 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
-k3s-worker-02: Disk ... is not schedulable for more replica; Actual space usage condition failed: CurrentAvailable = 2306867200 is less than or equal to MinimalAvailable = 3620750336 (25% of Storage Max).
+NAME                                   VALUE   APPLIED   AGE
+storage-over-provisioning-percentage   100     true      7d13h
+storage-minimal-available-percentage   10      true      7d13h
+```
+
+Check worker disk availability reported to Longhorn (`avail`, `max`, `Schedulable`):
+
+Input:
+
+```bash
+kubectl get nodes.longhorn.io -n longhorn-system -o jsonpath='{range .items[*]}{.metadata.name}: avail={.status.diskStatus.*.storageAvailable} max={.status.diskStatus.*.storageMaximum} cond={.status.diskStatus.*.conditions[?(@.type=="Schedulable")].status}{"\n"}{end}'
+```
+
+Output:
+
+```text
+k3s-worker-01: avail=2516582400 max=14483001344 cond=True
+k3s-worker-02: avail=2202009600 max=14483001344 cond=True
+k3s-worker-03: avail=524288000 max=14483001344 cond=False
 ```
 
 ### Solve
 
-1. Unset K3s `local-path` as default so only `longhorn` stays `(default)` (persisted in `iac/ansible/roles/longhorn/tasks/main.yml`):
+1. Unset K3s `local-path` as default immediately:
+
+Input:
 
 ```bash
-kubectl patch storageclass local-path \
-  -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
+kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
 ```
 
-2. On production/on-prem nodes, mount dedicated storage disks or expand worker disks so free space stays above 25%. For constrained 15 GiB lab disks, set `storage-minimal-available-percentage` to `10` (persisted via `defaultSettings.storageMinimalAvailablePercentage: '10'` in `helm/argocd/base/infrastructure/longhorn.yaml`):
+Output:
+
+```text
+storageclass.storage.k8s.io/local-path patched
+```
+
+2. Persist `local-storage` under `k3s_server.disable` in `iac/ansible/inventory/*/group_vars/k3s_cluster.yml` (and `/etc/rancher/k3s/config.yaml` on control-plane nodes) so K3s's built-in `local-storage` Addon does not restore `is-default-class: "true"` on control-plane restarts.
+
+3. Enable `storageOverProvisioningPercentage: '200'` alongside `storageMinimalAvailablePercentage: '10'` in `helm/argocd/base/infrastructure/longhorn.yaml` so thin-provisioned 5Gi volumes pass Longhorn's Scheduling Space Condition.
+
+4. Reclaim containerd space on constrained worker root disks (or mount a dedicated `/var/lib/longhorn` disk >= `20G`) so `(StorageAvailable - ActualSize) > StorageMaximum * 10%` holds on every target worker:
+
+Input:
 
 ```bash
-kubectl patch settings.longhorn.io storage-minimal-available-percentage -n longhorn-system \
-  --type=merge -p '{"value":"10"}'
+sudo k3s crictl rmi --prune
+```
+
+Output:
+
+```text
+Deleted: docker.io/rancher/mirrored-pause:3.10.2
 ```
 
 :::tip Verify Rebuild Completion
 
-Monitor `kubectl get engines.longhorn.io -n longhorn-system` and `kubectl get volumes.longhorn.io -n longhorn-system` until all 3 worker replicas finish syncing and `ROBUSTNESS` changes from `degraded` to `healthy`.
+Monitor `kubectl get volumes.longhorn.io -n longhorn-system` and `kubectl get replicas.longhorn.io -n longhorn-system` until all 3 worker replicas show `state=running` and `ROBUSTNESS` transitions from `degraded` to `healthy`.
 
 :::
 

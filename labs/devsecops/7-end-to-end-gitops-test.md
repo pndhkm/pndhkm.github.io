@@ -27,7 +27,7 @@ Output:
 1 chart(s) linted, 0 chart(s) failed
 ```
 
-Once pushed to `helm` `main`, `apps-root` automatically creates `demo-app-dev` and `demo-app-main` namespaces plus their `InfisicalSecret` objects.
+Once pushed to `helm` `main`, `apps-root` creates the target application namespaces and `InfisicalSecret` objects matched by `helm/argocd/clusters/nonprod/patches/apps-root.yaml` (`*/application-dev.yaml` when constraining RAM to `dev`, or `{*/application-dev.yaml,*/application-main.yaml}` when `staging` is also active).
 
 ---
 
@@ -162,6 +162,54 @@ ingress.networking.k8s.io/demo-frontend   traefik   dev.demo.lab.local       10.
 
 ![ArgoCD live manifest view of Infisical-synced demo-backend-secret](/img/labs/devsecops/argocd-demo-backend-secret.jpg)
 
+Verify HPA metrics resolve from `metrics-server` (`ValidMetricFound`):
+
+Input:
+
+```bash
+kubectl get hpa -n demo-app-dev
+```
+
+Output:
+
+```text
+NAME            REFERENCE                  TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo-backend    Deployment/demo-backend    cpu: 2%/80%   1         2         1          3d19h
+demo-frontend   Deployment/demo-frontend   cpu: 2%/80%   1         2         1          3d19h
+```
+
+Input:
+
+```bash
+kubectl describe hpa demo-frontend -n demo-app-dev | grep -A4 "Conditions:"
+```
+
+Output:
+
+```text
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+```
+
+Confirm your workstation `/etc/hosts` resolves `dev.demo.lab.local` to Traefik VIP `10.200.50.220` before browser checks:
+
+Input:
+
+```bash
+grep -E "devsecops\.local|demo\.lab\.local|harbor\.lab\.local" /etc/hosts
+```
+
+Output:
+
+```text
+10.200.50.105 harbor.lab.local
+10.200.50.220 dev.demo.lab.local
+10.200.50.220 argocd.devsecops.local
+```
+
 Verify the frontend Nginx runtime config (`/env.json`) through Traefik VIP `10.200.50.220`:
 
 Input:
@@ -195,3 +243,12 @@ Output:
 ```
 
 ![Live browser verification of dev.demo.lab.local rendering frontend and backend JSON](/img/labs/devsecops/dev-demo-app-browser.png)
+
+---
+
+## 6. Staging (`main`) & Release Promotion (`vX.Y.Z`) Reference
+
+Once host RAM permits enabling `demo-app-main` alongside `demo-app-dev`:
+
+- Update `helm/argocd/clusters/nonprod/patches/apps-root.yaml` `include` to `{*/application-dev.yaml,*/application-main.yaml}` so `demo-app-main` deploys `staging.demo.lab.local` and watches `^v.*-rc` Harbor tags pushed from `main`/`master`.
+- Tagging a release (`git tag v1.0.0 && git push origin v1.0.0`) runs `promote-image` in `templates/build/push.yml` (re-tagging `:main` to `:v1.0.0` without rebuilding), ready for manual production selection in `demo-app/.argocd-source-demo-app-prod.yaml`. See [Build, Push & Immutable Promote](./ci-cd/4-build-push-and-promote.md).

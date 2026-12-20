@@ -46,11 +46,6 @@ Input:
 chmod +x iac/ansible/files/k3s
 ```
 
-Output:
-
-```text
-```
-
 ---
 
 ## 3. Install K3s HA Cluster & ArgoCD (`k3s_install.yml`)

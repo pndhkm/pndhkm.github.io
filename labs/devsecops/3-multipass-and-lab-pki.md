@@ -18,8 +18,7 @@ Any virtualization platform or bare-metal setup works as long as all 8 hosts run
 Input (Multipass local helper example):
 
 ```bash
-cd multipass
-./scripts/up.sh
+./multipass/scripts/up.sh
 ```
 
 Output:
@@ -51,7 +50,7 @@ Generate `lab-ca.crt` and `harbor.crt` (`SAN: harbor.lab.local, 10.200.50.105`) 
 Input:
 
 ```bash
-./scripts/pki.sh
+./multipass/scripts/pki.sh
 ```
 
 Output:
@@ -65,7 +64,7 @@ Generate `iac/ansible/inventory/nonprod/hosts` and update persistent `/etc/hosts
 Input:
 
 ```bash
-./scripts/inventory.sh
+./multipass/scripts/inventory.sh
 ```
 
 Output:
@@ -112,4 +111,20 @@ k3s-worker-01              : ok=24   changed=5    unreachable=0    failed=0
 k3s-worker-02              : ok=24   changed=5    unreachable=0    failed=0
 k3s-worker-03              : ok=24   changed=5    unreachable=0    failed=0
 runner-01                  : ok=24   changed=5    unreachable=0    failed=0
+```
+
+Verify interface MTU (`1300`) is applied before proceeding to Harbor and K3s deployment:
+
+Input:
+
+```bash
+ssh devsecops@10.200.50.111 'ip link show eth0'
+```
+
+Output:
+
+```text
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1300 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 52:54:00:87:83:1c brd ff:ff:ff:ff:ff:ff
+    altname enp0s3
 ```

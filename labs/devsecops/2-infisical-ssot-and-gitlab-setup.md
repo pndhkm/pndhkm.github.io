@@ -48,11 +48,26 @@ VAULT_HARBOR_PASSWORD=<CHANGE_ME>
 
 ## Why Separate Infisical Projects per App?
 
-Keeping infrastructure secrets (`devsecops-lab`) separate from application secrets (`demo-app`, plus one project per app) enforces least-privilege blast-radius isolation:
+Keeping infrastructure secrets (`devsecops-lab`) separate from application secrets (`demo-app`, plus one project per app) limits credential scope between infrastructure and workloads:
 
 - Credential Scoping: An `InfisicalSecret` in namespace `demo-app-dev` uses its own `infisical-auth-credentials` secret (`Viewer` role) bound only to the `demo-app` project (`e9b4c5ad-26a9-4051-9b52-afd0fe5cdbce`). Even if an application pod or namespace is compromised, that identity cannot read Harbor admin passwords, GitOps deploy tokens, or another app's secrets.
 - Independent Lifecycle: App teams manage `dev`, `staging`, and `prod` secret rotations without needing access to infrastructure environments (`iac`, `helm`).
 - Auditability: Secret reads and rotations remain isolated in per-project audit logs.
+
+---
+
+## Create Infrastructure Credentials & GitLab Tokens
+
+Before running `test_infisical_fetch.yml`, generate the infrastructure Machine Identity and GitLab tokens referenced in the `iac` environment:
+
+1. `devsecops-lab` Infisical Machine Identity (`VAULT_INFISICAL_OPERATOR_CLIENT_ID`, `VAULT_INFISICAL_OPERATOR_CLIENT_SECRET`):
+   - Open the `devsecops-lab` project -> `Project Access Control -> Machine Identities -> + Add Machine Identity to Project`.
+   - Select `Create New`, choose role `Viewer`, copy the Universal Auth `Client ID` and generated `Client Secret`, and store both in `devsecops-lab` env `iac`.
+2. GitLab `helm` Deploy Token (`VAULT_ARGOCD_GITOPS_REPO_USERNAME`, `VAULT_ARGOCD_GITOPS_REPO_PASSWORD`):
+   - Open `devsecops-paha/helm` -> `Settings -> Repository -> Deploy tokens -> Add token`.
+   - Enable scopes `read_repository` and `write_repository` (needed by ArgoCD and ArgoCD Image Updater git write-back), then store the username and `gldt-...` token in `devsecops-lab` env `iac`.
+3. Infrastructure Group Runner (`VAULT_GITLAB_RUNNER_TOKEN`):
+   - Open `devsecops-paha` group -> `Build -> Runners -> Create group runner`, set tag `deploy-lab` (leave `Protected` unchecked), and save the `glrt-...` token in `devsecops-lab` env `iac`.
 
 ---
 
@@ -112,7 +127,7 @@ If you ever commit `vault.yml`, encrypt it with `ansible-vault encrypt`. Keep ru
 Input:
 
 ```yaml
-vault_infisical_host: "http://10.8.0.1:8080"
+vault_infisical_host: "<INFISICAL_URL>"
 vault_infisical_client_id: "<CLIENT_ID>"
 vault_infisical_client_secret: "<CLIENT_SECRET>"
 vault_common_admin_ssh_pubkey: "ssh-ed25519 AAAA... devsecops@lab"
@@ -147,3 +162,9 @@ ok: [k3s-master-01] => {
     ]
 }
 ```
+
+:::note Key Name Aliases
+
+`vars.yml` reads the canonical `VAULT_*` keys first and falls back to older non-prefixed keys (`HARBOR_USERNAME`, `ARGOCD_GITOPS_REPO_USERNAME`) if your Infisical workspace still carries legacy aliases from earlier runs.
+
+:::

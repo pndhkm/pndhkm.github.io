@@ -142,6 +142,7 @@ function HomepageHeader({
 export default function Home(): ReactNode {
   const [lang, setLang] = useState<HomepageLang>('en');
   const [activeStepId, setActiveStepId] = useState<string | null>(null);
+  const [hideLangDock, setHideLangDock] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -165,6 +166,30 @@ export default function Home(): ReactNode {
     } catch {
       // Ignore storage access restrictions and keep default locale.
     }
+  }, []);
+
+  useEffect(() => {
+    const footer = document.querySelector('footer.footer');
+    if (!footer) return;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setHideLangDock(entry.isIntersecting);
+        },
+        {threshold: 0.05}
+      );
+      observer.observe(footer);
+      return () => observer.disconnect();
+    }
+
+    const handleScroll = () => {
+      const rect = footer.getBoundingClientRect();
+      setHideLangDock(rect.top < window.innerHeight);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, {passive: true});
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleSelectLang = (nextLang: HomepageLang) => {
@@ -349,7 +374,10 @@ export default function Home(): ReactNode {
         </div>
       </main>
 
-      <div className={styles.langDock}>
+      <div
+        className={clsx(styles.langDock, hideLangDock && styles.langDockHidden)}
+        aria-hidden={hideLangDock || undefined}
+      >
         <div className={styles.langSwitch} role="group" aria-label={copy.langSwitchAriaLabel}>
           {(['en', 'id'] as const).map((code) => {
             const isActive = lang === code;
@@ -360,6 +388,7 @@ export default function Home(): ReactNode {
                 className={clsx(styles.langBtn, isActive && styles.langBtnActive)}
                 aria-pressed={isActive}
                 aria-label={copy.langOptions[code].label}
+                tabIndex={hideLangDock ? -1 : undefined}
                 onClick={() => handleSelectLang(code)}
               >
                 {copy.langOptions[code].short}

@@ -11,6 +11,13 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 900;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.langDockHidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .langSwitch {
@@ -756,6 +763,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .langDock,
   .iconLink,
   .langBtn,
   .downloadProfileBtn,
@@ -770,11 +778,22 @@
 }
 
 @media screen and (max-width: 996px) {
-  .orbitGrid {
+  .matrixSection {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
     gap: 1.15rem;
     align-items: stretch;
+  }
+
+  .matrixHeader {
+    grid-column: 1 / -1;
+    order: 2;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .orbitGrid {
+    display: contents;
   }
 
   .orbitGrid::before,
@@ -784,7 +803,8 @@
 
   .aboutCenter {
     grid-column: 1 / -1;
-    grid-row: 1;
+    grid-row: auto;
+    order: 1;
     text-align: left;
     padding: 1.5rem;
   }
@@ -796,6 +816,7 @@
   .topRow {
     grid-column: 1 / -1;
     grid-row: auto;
+    order: 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
   }
@@ -810,12 +831,7 @@
   .stackMidRightBottom {
     grid-column: auto;
     grid-row: auto;
-  }
-}
-
-@media screen and (max-width: 1240px) {
-  .mainContainer {
-    padding-right: 3.75rem;
+    order: 4;
   }
 }
 
@@ -840,13 +856,18 @@
   }
 
   .mainContainer {
-    padding: 1.75rem 2.65rem 2.5rem 1rem;
+    padding: 1.75rem 1rem 2.5rem;
   }
 
-  .orbitGrid,
+  .matrixSection,
   .topRow {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .matrixHeader {
+    margin-top: 0.85rem;
+    margin-bottom: 0.25rem;
   }
 
   .timeline {

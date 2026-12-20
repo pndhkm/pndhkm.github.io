@@ -130,7 +130,7 @@ export const HOMEPAGE_COPY: Record<HomepageLang, HomepageCopy> = {
         label: 'Networking & DNS',
         items: [
           'Palo Alto Firewall',
-          'pfSense',
+          'OPNsense',
           'Extreme Networks',
           'MikroTik',
           'CoreDNS',
@@ -379,7 +379,7 @@ export const HOMEPAGE_COPY: Record<HomepageLang, HomepageCopy> = {
         label: 'Jaringan & DNS',
         items: [
           'Palo Alto Firewall',
-          'pfSense',
+          'OPNsense',
           'Extreme Networks',
           'MikroTik',
           'CoreDNS',

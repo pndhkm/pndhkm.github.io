@@ -177,6 +177,37 @@ footer a:focus-visible {
   content: 'LinkedIn';
 }
 
+@media screen and (max-width: 996px) {
+  .navbar__inner .header-github-link,
+  .navbar__inner .header-linkedin-link {
+    display: none;
+  }
+
+  .navbar__items--right {
+    flex: 0 0 auto;
+    gap: 0.4rem;
+  }
+
+  .navbar__items--right > [class*='colorModeToggle'] {
+    display: flex !important;
+    align-items: center;
+    margin-right: 0;
+  }
+
+  .navbar__items--right > [class*='navbarSearchContainer'] {
+    position: relative;
+    right: auto;
+  }
+
+  .navbar__items--right [class*='searchBarContainer'] {
+    margin-left: 0;
+  }
+
+  .navbar-sidebar__brand > [class*='toggle'] {
+    display: none;
+  }
+}
+
 .hero__title {
   font-size: 2rem !important;
   line-height: 1.2;

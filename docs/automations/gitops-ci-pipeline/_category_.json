@@ -1,0 +1,7 @@
+{
+  "label": "GitOps CI Pipeline",
+  "link": {
+    "type": "generated-index",
+    "description": "Tutorial on centralized GitLab CI/CD DevSecOps pipelines and immutable GitOps release workflows to Harbor and Kubernetes (Argo CD)."
+  }
+}

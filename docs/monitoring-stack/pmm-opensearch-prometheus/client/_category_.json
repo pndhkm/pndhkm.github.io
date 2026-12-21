@@ -1,0 +1,8 @@
+{
+  "label": "Client",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Target host collectors and log controls: PMM Client (node and PostgreSQL metrics), auditd (CLI execve logging), Fluent Bit (OpenSearch shipping), and Logrotate with systemd-journald caps."
+  }
+}

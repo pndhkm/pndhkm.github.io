@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 560" width="1480" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>PMM to Prometheus Federation Mechanics</title><defs><style>
+.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style><marker id="aD9480F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9480F"/></marker><marker id="a7048E8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7048E8"/></marker><marker id="aC92A2A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C92A2A"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.08"/></filter></defs><g transform="translate(28,18) scale(1.1666666666666667)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="66" y="40" font-size="22" font-weight="800" fill="#2E3440" text-anchor="start">PMM to Prometheus Federation Mechanics (Per-Service)</text>
+<text x="66" y="62" font-size="13.5" font-weight="normal" fill="#4C566A" text-anchor="start">vmagent Push -&gt; PMM Storage (:8443) -&gt; PMM Auth Proxy -&gt; Prometheus match[] Pull -&gt; Relabel -&gt; Alertmanager</text>
+<rect x="28" y="82" width="1424" height="188" rx="16" fill="#FBF7F3" stroke="#D9480F" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,94) scale(0.9166666666666666)" fill="none" stroke="#D9480F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" /></g>
+<text x="76" y="111" font-size="15.5" font-weight="800" fill="#D9480F" text-anchor="start">1. PMM Server: Push Storage &amp; Authenticated Federate Proxy</text>
+<text x="617.8" y="111" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Stores raw vmagent metrics and serves filtered series over TLS</text>
+<g class="node"><rect x="55" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,147) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></g>
+<text x="99" y="164" font-size="14.5" font-weight="700" fill="#2B8A3E" text-anchor="start">1. Client vmagent Push</text>
+<text x="69" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Scrapes node_exporter &amp; postgres_exporter</text>
+<text x="69" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Writes remote samples to PMM Server :443</text>
+</g>
+<g class="node"><rect x="542" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(556,147) scale(0.9166666666666666)" fill="none" stroke="#D9480F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" /></g>
+<text x="586" y="164" font-size="14.5" font-weight="700" fill="#D9480F" text-anchor="start">2. PMM Time-Series Storage</text>
+<text x="556" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Holds series tagged with UUID agent_id</text>
+<text x="556" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Labels: node_name, agent_type, device</text>
+</g>
+<g class="node"><rect x="1030" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#7048E8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1044,147) scale(0.9166666666666666)" fill="none" stroke="#7048E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g>
+<text x="1074" y="164" font-size="14.5" font-weight="700" fill="#7048E8" text-anchor="start">3. PMM Nginx &amp; /auth_request</text>
+<text x="1044" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Checks Bearer token on /prometheus/federate</text>
+<text x="1044" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Requires Admin role (Viewer returns HTTP 403)</text>
+</g>
+<rect x="28" y="306" width="1424" height="198" rx="16" fill="#F3F6FB" stroke="#C92A2A" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,318) scale(0.9166666666666666)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="76" y="335" font-size="15.5" font-weight="800" fill="#C92A2A" text-anchor="start">2. Standalone Prometheus: Pull, Relabel &amp; Alerting</text>
+<text x="545.0" y="335" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Pulls alert metrics only, swaps UUID to hostname, and evaluates rules</text>
+<g class="node"><rect x="1030" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#C92A2A" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1044,375) scale(0.9166666666666666)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="1074" y="392" font-size="14.5" font-weight="700" fill="#C92A2A" text-anchor="start">4. Prometheus match[] Scrape</text>
+<text x="1044" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Polls /prometheus/federate every 30s</text>
+<text x="1044" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Filters metrics with match[] selectors only</text>
+</g>
+<g class="node"><rect x="542" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(556,375) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></g>
+<text x="586" y="392" font-size="14.5" font-weight="700" fill="#007190" text-anchor="start">5. honor_labels &amp; Relabel</text>
+<text x="556" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">honor_labels: true keeps upstream job</text>
+<text x="556" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Copies node_name -&gt; instance (e.g. client)</text>
+</g>
+<g class="node"><rect x="55" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,375) scale(0.9166666666666666)" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></g>
+<text x="99" y="392" font-size="14.5" font-weight="700" fill="#D97706" text-anchor="start">6. Alert Rule &amp; Alertmanager</text>
+<text x="69" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Evaluates rules against named instances</text>
+<text x="69" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Dispatches alerts to :9093 -&gt; Telegram</text>
+</g>
+<g fill="none" stroke-width="2.2">
+<path id="e0" class="flow" d="M450,191 H536" stroke="#D9480F" marker-end="url(#aD9480F)"/>
+<path id="e1" class="flow" d="M937,191 H1024" stroke="#7048E8" marker-end="url(#a7048E8)"/>
+<path id="e2" class="flow" d="M1227,248 V356" stroke="#C92A2A" marker-end="url(#aC92A2A)"/>
+<path id="e3" class="flow" d="M1030,419 H943" stroke="#C92A2A" marker-end="url(#aC92A2A)"/>
+<path id="e4" class="flow" d="M542,419 H456" stroke="#C92A2A" marker-end="url(#aC92A2A)"/>
+</g>
+<circle r="4.8" fill="#D9480F" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e0" xlink:href="#e0"/></animateMotion></circle>
+<text x="496" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">push :443</text>
+<circle r="4.8" fill="#7048E8" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.44s" repeatCount="indefinite" rotate="auto"><mpath href="#e1" xlink:href="#e1"/></animateMotion></circle>
+<text x="983" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">export match[]</text>
+<circle r="4.8" fill="#C92A2A" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.08s" repeatCount="indefinite" rotate="auto"><mpath href="#e2" xlink:href="#e2"/></animateMotion></circle>
+<text x="1239" y="294" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="start" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">200 /federate</text>
+<circle r="4.8" fill="#C92A2A" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.72s" repeatCount="indefinite" rotate="auto"><mpath href="#e3" xlink:href="#e3"/></animateMotion></circle>
+<text x="984" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">raw series</text>
+<circle r="4.8" fill="#C92A2A" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.36s" repeatCount="indefinite" rotate="auto"><mpath href="#e4" xlink:href="#e4"/></animateMotion></circle>
+<text x="496" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">TSDB + rules</text>
+<line class="flow" x1="36" y1="532" x2="78" y2="532" stroke="#D9480F" stroke-width="2.2"/>
+<text x="88" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Client vmagent pushes all metrics to PMM Server</text>
+<line class="flow" x1="501" y1="532" x2="543" y2="532" stroke="#7048E8" stroke-width="2.2"/>
+<text x="553" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">PMM /auth_request validates Admin Bearer token</text>
+<line class="flow" x1="966" y1="532" x2="1008" y2="532" stroke="#C92A2A" stroke-width="2.2"/>
+<text x="1018" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Prometheus scrapes filtered series, relabels instance, fires alerts</text></svg>

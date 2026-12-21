@@ -1,0 +1,7 @@
+{
+  "label": "PMM, OpenSearch & Prometheus",
+  "link": {
+    "type": "generated-index",
+    "description": "Manual Linux setup for PMM v3, OpenSearch, Prometheus, Alertmanager, Blackbox Exporter, PMM Client, Auditd, Fluent Bit, and Logrotate."
+  }
+}

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 705" width="1480" height="705" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>PMM, OpenSearch &amp; Prometheus Architecture</title><defs><style>
+.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style><marker id="a51CF66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#51CF66"/></marker><marker id="aFF922B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF922B"/></marker><marker id="aFF6B6B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF6B6B"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(28,18) scale(1.1666666666666667)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#FF6B6B"/></g>
+<text x="66" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">PMM, OpenSearch &amp; Prometheus Architecture</text>
+<text x="66" y="62" font-size="13.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Target Linux Nodes (auditd + fluent-bit + pmm-agent + logrotate) -&gt; Central Docker Compose Stack -&gt; Telegram</text>
+<rect x="28" y="82" width="1424" height="188" rx="16" fill="#0C1610" stroke="#51CF66" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,94) scale(0.9166666666666666)" fill="none" stroke="#51CF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></g>
+<text x="76" y="111" font-size="15.5" font-weight="800" fill="#51CF66" text-anchor="start">1. Target Linux Nodes</text>
+<text x="281.1" y="111" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Ubuntu / Debian system agents</text>
+<g class="node"><rect x="55" y="138" width="405" height="106" rx="12" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,150) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="3" />
+  <path d="m16 16-1.9-1.9" /></g>
+<text x="99" y="167" font-size="14.5" font-weight="700" fill="#4CD7D0" text-anchor="start">Auditd &amp; Fluent Bit</text>
+<text x="70" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">auditd (/var/log/audit/audit.log)</text>
+<text x="70" y="210" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">fluent-bit tails syslog + auth + audit</text>
+</g>
+<g class="node"><rect x="537" y="138" width="405" height="106" rx="12" fill="#141414" stroke="#51CF66" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(551,150) scale(0.9166666666666666)" fill="none" stroke="#51CF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" /></g>
+<text x="581" y="167" font-size="14.5" font-weight="700" fill="#51CF66" text-anchor="start">PMM 3 Client (pmm-agent)</text>
+<text x="552" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">pmm-admin config -&gt; :443</text>
+<text x="552" y="210" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">node_exporter + optional PostgreSQL</text>
+</g>
+<g class="node"><rect x="1019" y="138" width="405" height="106" rx="12" fill="#141414" stroke="#4DABF7" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1033,150) scale(0.9166666666666666)" fill="none" stroke="#4DABF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
+  <path d="M15 8h-5" />
+  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></g>
+<text x="1063" y="167" font-size="14.5" font-weight="700" fill="#4DABF7" text-anchor="start">Logrotate &amp; Journald Caps</text>
+<text x="1034" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">/etc/logrotate.d/base-logs</text>
+<text x="1034" y="210" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">SystemMaxUse=200M prevents full disk</text>
+</g>
+<rect x="28" y="326" width="1424" height="330" rx="16" fill="#14100D" stroke="#FF922B" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,338) scale(0.9166666666666666)"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z" fill="#38BDF8"/></g>
+<text x="76" y="355" font-size="15.5" font-weight="800" fill="#FF922B" text-anchor="start">2. Central Monitoring Server</text>
+<text x="344.79999999999995" y="355" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Docker Compose + Host Kernel Tuning</text>
+<g class="node"><rect x="55" y="382" width="405" height="106" rx="12" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,394) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="3" />
+  <path d="m16 16-1.9-1.9" /></g>
+<text x="99" y="411" font-size="14.5" font-weight="700" fill="#4CD7D0" text-anchor="start">OpenSearch 2.8 (:9200)</text>
+<text x="70" y="436" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Stores audit-log-* &amp; host logs</text>
+<text x="70" y="454" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">14d ISM auto-delete + host iptables fw</text>
+</g>
+<g class="node"><rect x="537" y="382" width="405" height="106" rx="12" fill="#141414" stroke="#FF922B" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(551,394) scale(0.9166666666666666)" fill="none" stroke="#FF922B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" /></g>
+<text x="581" y="411" font-size="14.5" font-weight="700" fill="#FF922B" text-anchor="start">PMM Server v3 (:443 / :80)</text>
+<text x="552" y="436" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">VictoriaMetrics + Grafana UI</text>
+<text x="552" y="454" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">scrapes connected pmm-agent nodes</text>
+</g>
+<g class="node"><rect x="1019" y="382" width="405" height="106" rx="12" fill="#141414" stroke="#FF6B6B" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1033,394) scale(0.9166666666666666)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#FF6B6B"/></g>
+<text x="1063" y="411" font-size="14.5" font-weight="700" fill="#FF6B6B" text-anchor="start">Prometheus v3 (:9090)</text>
+<text x="1034" y="436" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Federates PMM + scrapes Patroni/targets</text>
+<text x="1034" y="454" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">evaluates alert rule files</text>
+</g>
+<g class="node"><rect x="55" y="528" width="405" height="106" rx="12" fill="#141414" stroke="#94A3B8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,540) scale(0.9166666666666666)" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+  <path d="M4 6h.01" />
+  <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" />
+  <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" />
+  <path d="M12 18h.01" />
+  <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="m13.41 10.59 5.66-5.66" /></g>
+<text x="99" y="557" font-size="14.5" font-weight="700" fill="#94A3B8" text-anchor="start">Blackbox Exporter (:9115)</text>
+<text x="70" y="582" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">ICMP ping + HTTP/HTTPS probes</text>
+<text x="70" y="600" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">configured in /opt/monstack/blackbox.yml</text>
+</g>
+<g class="node"><rect x="537" y="528" width="405" height="106" rx="12" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(551,540) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></g>
+<text x="581" y="557" font-size="14.5" font-weight="700" fill="#A78BFA" text-anchor="start">Telegram Bot Alerts</text>
+<text x="552" y="582" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Firing &amp; resolved notifications</text>
+<text x="552" y="600" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">delivered via api.telegram.org</text>
+</g>
+<g class="node"><rect x="1019" y="528" width="405" height="106" rx="12" fill="#141414" stroke="#F59F00" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1033,540) scale(0.9166666666666666)" fill="none" stroke="#F59F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></g>
+<text x="1063" y="557" font-size="14.5" font-weight="700" fill="#F59F00" text-anchor="start">Alertmanager (:9093)</text>
+<text x="1034" y="582" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Deduplicates &amp; groups alerts</text>
+<text x="1034" y="600" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">configured in alertmanager.yml</text>
+</g>
+<g fill="none" stroke-width="2.2">
+<path id="e0" class="flow" d="M257,244 V376" stroke="#FF922B" marker-end="url(#aFF922B)"/>
+<path id="e1" class="flow" d="M740,244 V376" stroke="#51CF66" marker-end="url(#a51CF66)"/>
+<path id="e2" class="flow" d="M537,435 H466" stroke="#FF922B" marker-end="url(#aFF922B)"/>
+<path id="e3" class="flow" d="M942,435 H1013" stroke="#51CF66" marker-end="url(#a51CF66)"/>
+<path id="e4" class="flow" d="M460,568 H495 V508 H1120 V494" stroke="#51CF66" marker-end="url(#a51CF66)"/>
+<path id="e5" class="flow" d="M1280,488 V522" stroke="#FF6B6B" marker-end="url(#aFF6B6B)"/>
+<path id="e6" class="flow" d="M1019,581 H948" stroke="#FF6B6B" marker-end="url(#aFF6B6B)"/>
+</g>
+<circle r="4.8" fill="#FF922B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-2.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e0" xlink:href="#e0"/></animateMotion></circle>
+<text x="269" y="306" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="start" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ship logs :9200</text>
+<circle r="4.8" fill="#51CF66" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-2.40s" repeatCount="indefinite" rotate="auto"><mpath href="#e1" xlink:href="#e1"/></animateMotion></circle>
+<text x="752" y="306" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="start" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">metrics :443</text>
+<circle r="4.8" fill="#FF922B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-2.00s" repeatCount="indefinite" rotate="auto"><mpath href="#e2" xlink:href="#e2"/></animateMotion></circle>
+<text x="500" y="427" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Grafana query</text>
+<circle r="4.8" fill="#51CF66" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.60s" repeatCount="indefinite" rotate="auto"><mpath href="#e3" xlink:href="#e3"/></animateMotion></circle>
+<text x="977" y="427" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">federate</text>
+<circle r="4.8" fill="#51CF66" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.20s" repeatCount="indefinite" rotate="auto"><mpath href="#e4" xlink:href="#e4"/></animateMotion></circle>
+<text x="790" y="502" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">probe metrics</text>
+<circle r="4.8" fill="#FF6B6B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e5" xlink:href="#e5"/></animateMotion></circle>
+<text x="1292" y="509" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="start" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">fire alerts</text>
+<circle r="4.8" fill="#FF6B6B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.40s" repeatCount="indefinite" rotate="auto"><mpath href="#e6" xlink:href="#e6"/></animateMotion></circle>
+<text x="983" y="573" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">notify</text>
+<line class="flow" x1="36" y1="680" x2="78" y2="680" stroke="#51CF66" stroke-width="2.2"/>
+<text x="88" y="684" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Metrics, PMM Federation &amp; Blackbox Probes</text>
+<line class="flow" x1="496" y1="680" x2="538" y2="680" stroke="#FF922B" stroke-width="2.2"/>
+<text x="548" y="684" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Fluent Bit Log Shipping (:9200) &amp; Grafana Queries</text>
+<line class="flow" x1="956" y1="680" x2="998" y2="680" stroke="#FF6B6B" stroke-width="2.2"/>
+<text x="1008" y="684" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Prometheus Alert Evaluation &amp; Telegram Delivery</text></svg>

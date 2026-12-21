@@ -1,0 +1,8 @@
+{
+  "label": "Server",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Central monitoring server setup: Docker Engine, kernel tuning, OpenSearch, PMM Server, Prometheus, Alertmanager, Blackbox Exporter, and DOCKER-USER firewall rules."
+  }
+}

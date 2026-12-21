@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 560" width="1480" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Why Direct Prometheus Scrape Fails vs PMM Federation</title><defs><style>
+.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style><marker id="aC92A2A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C92A2A"/></marker><marker id="a2B8A3E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B8A3E"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.08"/></filter></defs><g transform="translate(28,18) scale(1.1666666666666667)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="66" y="40" font-size="22" font-weight="800" fill="#2E3440" text-anchor="start">Why Direct Prometheus Scrape Fails vs PMM Federation</text>
+<text x="66" y="62" font-size="13.5" font-weight="normal" fill="#4C566A" text-anchor="start">Loopback-only PMM exporters block direct network pulls; federation supplies alert series without duplicate agents</text>
+<rect x="28" y="82" width="1424" height="188" rx="16" fill="#FDF2F2" stroke="#C92A2A" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,94) scale(0.9166666666666666)" fill="none" stroke="#C92A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9" />
+  <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />
+  <path d="M14.12 3.88 16 2" />
+  <path d="M21 21a4 4 0 0 0-3.81-4" />
+  <path d="M21 5a4 4 0 0 1-3.55 3.97" />
+  <path d="M22 13h-4" />
+  <path d="M3 21a4 4 0 0 1 3.81-4" />
+  <path d="M3 5a4 4 0 0 0 3.55 3.97" />
+  <path d="M6 13H2" />
+  <path d="m8 2 1.88 1.88" />
+  <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></g>
+<text x="76" y="111" font-size="15.5" font-weight="800" fill="#C92A2A" text-anchor="start">1. Without Federation: Direct Scrape Fails</text>
+<text x="472.2" y="111" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">node_exporter (:42000) is bound to 127.0.0.1 only</text>
+<g class="node"><rect x="55" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#C92A2A" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,147) scale(0.9166666666666666)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="99" y="164" font-size="14.5" font-weight="700" fill="#C92A2A" text-anchor="start">Prometheus Direct Pull</text>
+<text x="69" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Tries HTTP scrape to &lt;CLIENT_IP&gt;:42000</text>
+<text x="69" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">No :9100 exporter or inbound rule on client</text>
+</g>
+<g class="node"><rect x="542" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#D9480F" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(556,147) scale(0.9166666666666666)" fill="none" stroke="#D9480F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></g>
+<text x="586" y="164" font-size="14.5" font-weight="700" fill="#D9480F" text-anchor="start">Client Loopback Bind</text>
+<text x="556" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">node_exporter binds 127.0.0.1:42000 only</text>
+<text x="556" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Remote SYN rejected (connection refused)</text>
+</g>
+<g class="node"><rect x="1030" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#C92A2A" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1044,147) scale(0.9166666666666666)" fill="none" stroke="#C92A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></g>
+<text x="1074" y="164" font-size="14.5" font-weight="700" fill="#C92A2A" text-anchor="start">Result: Zero Data &amp; Blind Alerts</text>
+<text x="1044" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Prometheus TSDB gets 0 OS/DB samples</text>
+<text x="1044" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">node_rules.yml stays silent on disk/CPU/down</text>
+</g>
+<rect x="28" y="306" width="1424" height="198" rx="16" fill="#F3FAF5" stroke="#2B8A3E" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(46,318) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></g>
+<text x="76" y="335" font-size="15.5" font-weight="800" fill="#2B8A3E" text-anchor="start">2. With Federation: Unified Alert Pipeline</text>
+<text x="472.2" y="335" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Outward push from client + filtered match[] pull into Alertmanager</text>
+<g class="node"><rect x="55" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(69,375) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></g>
+<text x="99" y="392" font-size="14.5" font-weight="700" fill="#2B8A3E" text-anchor="start">Client vmagent Push</text>
+<text x="69" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Scrapes 127.0.0.1:42000 locally on host</text>
+<text x="69" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Pushes outbound via HTTPS :443 to PMM</text>
+</g>
+<g class="node"><rect x="542" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(556,375) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" /></g>
+<text x="586" y="392" font-size="14.5" font-weight="700" fill="#007190" text-anchor="start">PMM Server (:443) + match[]</text>
+<text x="556" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Stores 30d metrics in VictoriaMetrics</text>
+<text x="556" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Exports alert-only series on /federate</text>
+</g>
+<g class="node"><rect x="1030" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1044,375) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></g>
+<text x="1074" y="392" font-size="14.5" font-weight="700" fill="#2B8A3E" text-anchor="start">Prometheus -&gt; Alertmanager</text>
+<text x="1044" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Unifies PMM + Blackbox + Patroni + K8s rules</text>
+<text x="1044" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Sends firing alerts to :9093 -&gt; Telegram</text>
+</g>
+<g fill="none" stroke-width="2.2">
+<path id="e0" class="flow" d="M450,191 H536" stroke="#C92A2A" marker-end="url(#aC92A2A)"/>
+<path id="e1" class="flow" d="M937,191 H1024" stroke="#C92A2A" marker-end="url(#aC92A2A)"/>
+<path id="e2" class="flow" d="M450,419 H536" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
+<path id="e3" class="flow" d="M937,419 H1024" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
+</g>
+<circle r="4.8" fill="#C92A2A" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e0" xlink:href="#e0"/></animateMotion></circle>
+<text x="493" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">SYN :42000</text>
+<circle r="4.8" fill="#C92A2A" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.35s" repeatCount="indefinite" rotate="auto"><mpath href="#e1" xlink:href="#e1"/></animateMotion></circle>
+<text x="980" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0 samples</text>
+<circle r="4.8" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.90s" repeatCount="indefinite" rotate="auto"><mpath href="#e2" xlink:href="#e2"/></animateMotion></circle>
+<text x="493" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">push :443</text>
+<circle r="4.8" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.45s" repeatCount="indefinite" rotate="auto"><mpath href="#e3" xlink:href="#e3"/></animateMotion></circle>
+<text x="980" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">pull match[]</text>
+<line class="flow" x1="36" y1="532" x2="78" y2="532" stroke="#C92A2A" stroke-width="2.2"/>
+<text x="88" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Direct scrape blocked (127.0.0.1 only) or token 401/403 -&gt; OS/DB alerts go blind</text>
+<line class="flow" x1="736" y1="532" x2="778" y2="532" stroke="#2B8A3E" stroke-width="2.2"/>
+<text x="788" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Working path: vmagent push -&gt; PMM match[] export -&gt; unified Prometheus rules -&gt; Telegram</text></svg>

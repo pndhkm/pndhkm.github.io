@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 680" width="1480" height="680" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>MetalLB L2 &amp; Traefik Ingress Flow</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="aA78BFA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/></marker><marker id="a4DABF7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DABF7"/></marker><marker id="a94A3B8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker><marker id="a4CD7D0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CD7D0"/></marker><marker id="aFF922B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF922B"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(36,18) scale(1.25)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">MetalLB L2 &amp; Traefik Ingress Flow</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#B3B3B3" text-anchor="start">IPAddressPool &amp; L2Adv -&gt; MetalLB Speaker Announces ARP VIP -&gt; Clients Reach Traefik -&gt; Services -&gt; Pods</text>
+<rect x="36" y="86" width="1408" height="224" rx="16" fill="#0D121B" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#4DABF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#4DABF7" text-anchor="start">1. L2 VIP Allocation &amp; ARP Advertisement</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">MetalLB Assigns External VIP (Control/L2 Plane, Not Proxy)</text>
+<rect x="58" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#A78BFA" text-anchor="start">IPAddressPool &amp; L2Adv</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Reconciled by ArgoCD</text>
+<g class="node"><rect x="72.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">default-pool</text>
+</g>
+<g class="node"><rect x="266.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Auto-Assign VIP</text>
+</g>
+<g class="node"><rect x="72.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">L2Advertisement</text>
+</g>
+<g class="node"><rect x="266.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">metallb-config</text>
+</g>
+<rect x="535" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#4DABF7" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,156) scale(0.9166666666666666)" fill="none" stroke="#4DABF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="579" y="172" font-size="14" font-weight="700" fill="#4DABF7" text-anchor="start">MetalLB Controller &amp; Speaker</text>
+<text x="579" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">ns: metallb-system</text>
+<g class="node"><rect x="549.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Controller (1x)</text>
+</g>
+<g class="node"><rect x="743.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Speaker (All Nodes)</text>
+</g>
+<g class="node"><rect x="549.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Assigns LB IP</text>
+</g>
+<g class="node"><rect x="743.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Answers ARP L2</text>
+</g>
+<rect x="1012" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#94A3B8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,156) scale(0.9166666666666666)" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="1056" y="172" font-size="14" font-weight="700" fill="#94A3B8" text-anchor="start">Clients / Workstations</text>
+<text x="1056" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">External Traffic Entry</text>
+<g class="node"><rect x="1026.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Browser Requests</text>
+</g>
+<g class="node"><rect x="1220.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">REST API Calls</text>
+</g>
+<g class="node"><rect x="1026.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Hostname Routing</text>
+</g>
+<g class="node"><rect x="1220.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Targets L2 VIP</text>
+</g>
+<rect x="36" y="386" width="1408" height="224" rx="16" fill="#0C1411" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(314,398) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="344" y="414" font-size="15.5" font-weight="800" fill="#4CD7D0" text-anchor="start">2. Traefik Ingress &amp; Target Services</text>
+<text x="1424" y="414" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Traefik Owns External VIP &amp; Routes L7 HTTP/HTTPS</text>
+<rect x="58" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,456) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="102" y="472" font-size="14" font-weight="700" fill="#4CD7D0" text-anchor="start">Traefik LoadBalancer</text>
+<text x="102" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">ns: kube-system</text>
+<g class="node"><rect x="72.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Owns External VIP</text>
+</g>
+<g class="node"><rect x="266.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Ingress Controller</text>
+</g>
+<g class="node"><rect x="72.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Host &amp; Path Rules</text>
+</g>
+<g class="node"><rect x="266.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">TLS Termination</text>
+</g>
+<rect x="535" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#40C057" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,456) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="579" y="472" font-size="14" font-weight="700" fill="#40C057" text-anchor="start">Endpoints / Services</text>
+<text x="579" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">K8s Service Discovery</text>
+<g class="node"><rect x="549.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">argocd-server</text>
+</g>
+<g class="node"><rect x="743.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">prometheus-k3s</text>
+</g>
+<g class="node"><rect x="549.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">demo-frontend</text>
+</g>
+<g class="node"><rect x="743.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">demo-backend</text>
+</g>
+<rect x="1012" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#FF922B" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,456) scale(0.9166666666666666)" fill="none" stroke="#FF922B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
+<text x="1056" y="472" font-size="14" font-weight="700" fill="#FF922B" text-anchor="start">Worker Application Pods</text>
+<text x="1056" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Scheduled on K3s Workers</text>
+<g class="node"><rect x="1026.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">ArgoCD Web UI</text>
+</g>
+<g class="node"><rect x="1220.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Prometheus UI</text>
+</g>
+<g class="node"><rect x="1026.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">App Frontend</text>
+</g>
+<g class="node"><rect x="1220.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">App Backend</text>
+</g>
+<line class="flow" x1="40.0" y1="642" x2="68.0" y2="642" stroke="#A78BFA" stroke-width="2.2"/>
+<text x="75.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">GitOps IPAddressPool &amp; L2Advertisement</text>
+<line class="flow" x1="391.0" y1="642" x2="419.0" y2="642" stroke="#4DABF7" stroke-width="2.2"/>
+<text x="426.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">MetalLB L2 ARP VIP Advertisement</text>
+<line class="flow" x1="742.0" y1="642" x2="770.0" y2="642" stroke="#94A3B8" stroke-width="2.2"/>
+<text x="777.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Direct Client Traffic to Traefik VIP</text>
+<line class="flow" x1="1093.0" y1="642" x2="1121.0" y2="642" stroke="#4CD7D0" stroke-width="2.2"/>
+<text x="1128.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Traefik L7 Routing -&gt; Endpoints -&gt; Pods</text>
+<g fill="none" stroke-width="2.2">
+<path id="t0" class="flow" d="M468,216 H529" stroke="#A78BFA" marker-end="url(#aA78BFA)"/>
+<path id="t1" class="flow" d="M740,288 V344 H263 V438" stroke="#4DABF7" marker-end="url(#a4DABF7)"/>
+<path id="t2" class="flow" d="M1217,288 V364 H325 V438" stroke="#94A3B8" marker-end="url(#a94A3B8)"/>
+<path id="t3" class="flow" d="M468,516 H529" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t4" class="flow" d="M945,516 H1006" stroke="#FF922B" marker-end="url(#aFF922B)"/>
+</g>
+<circle r="4.5" fill="#A78BFA" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.90s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="501" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">pool</text>
+<circle r="4.5" fill="#4DABF7" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="501" y="336" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">announces L2 ARP VIP</text>
+<circle r="4.5" fill="#94A3B8" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="771" y="357" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">VIP HTTP/HTTPS</text>
+<circle r="4.5" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="501" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">L7 route</text>
+<circle r="4.5" fill="#FF922B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t4" xlink:href="#t4"/></animateMotion></circle>
+<text x="978" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">pods</text></svg>

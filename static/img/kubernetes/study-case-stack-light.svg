@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 740" width="1480" height="740" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Kubernetes Study Case · Target Production Stack</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="a1D4ED8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker><marker id="a2B8A3E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B8A3E"/></marker><marker id="a007190" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#007190"/></marker><marker id="aBE123C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BE123C"/></marker><marker id="a6D28D9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.08"/></filter></defs><g transform="translate(36,18) scale(1.25)"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z" fill="#2563EB"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#2E3440" text-anchor="start">Kubernetes Study Case · Target Production Stack</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#4C566A" text-anchor="start">Internet -&gt; MetalLB VIP -&gt; Ingress NGINX -&gt; Laravel PHP-FPM -&gt; Redis (Cache) &amp; MariaDB (SQL + PV)</text>
+<rect x="36" y="86" width="1408" height="250" rx="16" fill="#F3F6FB" stroke="#1D4ED8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#1D4ED8" text-anchor="start">1. North-South Traffic &amp; Application Tier</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="end" font-style="italic">Ingress Front -&gt; Laravel App -&gt; Cache &amp; Database</text>
+<rect x="58" y="144" width="260" height="170" rx="13" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">MetalLB + Ingress</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Bare-Metal LB &amp; L7</text>
+<g class="node"><rect x="72.0" y="198.0" width="232.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="188.0" y="218.0" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">Internet -&gt; MetalLB VIP</text>
+<text x="188.0" y="236.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">L2 External ARP</text>
+</g>
+<g class="node"><rect x="72.0" y="252.0" width="232.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="188.0" y="272.0" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">Ingress NGINX</text>
+<text x="188.0" y="290.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">L7 Host Routing</text>
+</g>
+<rect x="366" y="144" width="340" height="170" rx="13" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(380,156) scale(0.9166666666666666)" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
+<text x="410" y="172" font-size="14" font-weight="700" fill="#C2410C" text-anchor="start">Laravel App (PHP-FPM)</text>
+<text x="410" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Stateless Web Tier</text>
+<g class="node"><rect x="380.0" y="198.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#C2410C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="456.5" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Web Requests</text>
+</g>
+<g class="node"><rect x="539.0" y="198.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#C2410C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="615.5" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Queue Workers</text>
+</g>
+<g class="node"><rect x="380.0" y="252.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#C2410C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="456.5" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">ConfigMap</text>
+</g>
+<g class="node"><rect x="539.0" y="252.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#C2410C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="615.5" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">K8s Secrets</text>
+</g>
+<rect x="754" y="144" width="310" height="170" rx="13" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(768,156) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="798" y="172" font-size="14" font-weight="700" fill="#2B8A3E" text-anchor="start">MariaDB (SQL)</text>
+<text x="798" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">StatefulSet Database</text>
+<g class="node"><rect x="768.0" y="198.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Primary DB</text>
+</g>
+<g class="node"><rect x="912.0" y="198.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="981.0" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">InnoDB Data</text>
+</g>
+<g class="node"><rect x="768.0" y="252.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">ClusterIP Svc</text>
+</g>
+<g class="node"><rect x="912.0" y="252.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="981.0" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">App Schema</text>
+</g>
+<rect x="1112" y="144" width="310" height="170" rx="13" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1126,156) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></g>
+<text x="1156" y="172" font-size="14" font-weight="700" fill="#007190" text-anchor="start">Persistent Volume</text>
+<text x="1156" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">hostPath / NFS Storage</text>
+<g class="node"><rect x="1126.0" y="198.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1195.0" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">PVC Claim</text>
+</g>
+<g class="node"><rect x="1270.0" y="198.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1339.0" y="226.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">StorageClass</text>
+</g>
+<g class="node"><rect x="1126.0" y="252.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1195.0" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">DB Durability</text>
+</g>
+<g class="node"><rect x="1270.0" y="252.0" width="138.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1339.0" y="280.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Pod Reschedule</text>
+</g>
+<rect x="36" y="408" width="1408" height="256" rx="16" fill="#F6F4FB" stroke="#6D28D9" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(304,420) scale(0.9166666666666666)"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" fill="#FC6D26"/></g>
+<text x="334" y="436" font-size="15.5" font-weight="800" fill="#6D28D9" text-anchor="start">2. Cache, GitOps &amp; Telemetry</text>
+<text x="1424" y="436" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="end" font-style="italic">Redis · ArgoCD · Prometheus</text>
+<rect x="58" y="468" width="340" height="172" rx="13" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,480) scale(0.9166666666666666)" fill="none" stroke="#BE123C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="102" y="496" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">Redis Cache &amp; Session</text>
+<text x="102" y="512" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">In-Memory Store</text>
+<g class="node"><rect x="72.0" y="522.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#BE123C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="148.5" y="550.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Session Store</text>
+</g>
+<g class="node"><rect x="231.0" y="522.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#BE123C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="307.5" y="550.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">App Cache</text>
+</g>
+<g class="node"><rect x="72.0" y="576.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#BE123C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="148.5" y="604.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Queue Broker</text>
+</g>
+<g class="node"><rect x="231.0" y="576.0" width="153.0" height="48.0" rx="8" fill="#F8FAFC" stroke="#BE123C" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="307.5" y="604.5" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">ClusterIP Svc</text>
+</g>
+<rect x="446" y="468" width="470" height="172" rx="13" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(460,480) scale(0.9166666666666666)"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" fill="#FC6D26"/></g>
+<text x="490" y="496" font-size="14" font-weight="700" fill="#6D28D9" text-anchor="start">GitOps Delivery (ArgoCD)</text>
+<text x="490" y="512" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Single Source of Truth</text>
+<g class="node"><rect x="460.0" y="522.0" width="142.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#6D28D9" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="531.0" y="542.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">Git Repo</text>
+<text x="531.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Manifests SSOT</text>
+</g>
+<g class="node"><rect x="610.0" y="522.0" width="142.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#6D28D9" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="681.0" y="542.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">ArgoCD</text>
+<text x="681.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Sync &amp; Drift</text>
+</g>
+<g class="node"><rect x="760.0" y="522.0" width="142.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#6D28D9" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="831.0" y="542.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">Auto-Apply</text>
+<text x="831.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Updates App</text>
+</g>
+<rect x="964" y="468" width="458" height="172" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(978,480) scale(0.9166666666666666)"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/></g>
+<text x="1008" y="496" font-size="14" font-weight="700" fill="#D97706" text-anchor="start">Monitoring Stack</text>
+<text x="1008" y="512" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Metrics &amp; Dashboards</text>
+<g class="node"><rect x="978.0" y="522.0" width="138.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1047.0" y="542.0" font-size="12" font-weight="700" fill="#D97706" text-anchor="middle">Prometheus</text>
+<text x="1047.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Scrapes Targets</text>
+</g>
+<g class="node"><rect x="1124.0" y="522.0" width="138.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1193.0" y="542.0" font-size="12" font-weight="700" fill="#D97706" text-anchor="middle">ServiceMonitor</text>
+<text x="1193.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Laravel &amp; DB</text>
+</g>
+<g class="node"><rect x="1270.0" y="522.0" width="138.0" height="102.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1339.0" y="542.0" font-size="12" font-weight="700" fill="#D97706" text-anchor="middle">Grafana</text>
+<text x="1339.0" y="560.0" font-size="10.8" font-weight="normal" fill="#4C566A" text-anchor="middle">Dashboards</text>
+</g>
+<line class="flow" x1="40.0" y1="700" x2="68.0" y2="700" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="75.0" y="704" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">MetalLB &amp; Ingress Routing</text>
+<line class="flow" x1="391.0" y1="700" x2="419.0" y2="700" stroke="#2B8A3E" stroke-width="2.2"/>
+<text x="426.0" y="704" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">Laravel -&gt; MariaDB -&gt; Persistent Volume</text>
+<line class="flow" x1="742.0" y1="700" x2="770.0" y2="700" stroke="#BE123C" stroke-width="2.2"/>
+<text x="777.0" y="704" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">Laravel -&gt; Redis Cache &amp; Session</text>
+<line class="flow" x1="1093.0" y1="700" x2="1121.0" y2="700" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1128.0" y="704" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">GitOps (ArgoCD) &amp; Prometheus Monitoring</text>
+<g fill="none" stroke-width="2.2">
+<path id="t0" class="flow" d="M318,229 H360" stroke="#1D4ED8" marker-end="url(#a1D4ED8)"/>
+<path id="t1" class="flow" d="M706,229 H748" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
+<path id="t2" class="flow" d="M1064,229 H1106" stroke="#007190" marker-end="url(#a007190)"/>
+<path id="t3" class="flow" d="M430,314 V372 H228 V462" stroke="#BE123C" marker-end="url(#aBE123C)"/>
+<path id="t4" class="flow" d="M600,468 V320" stroke="#6D28D9" marker-end="url(#a6D28D9)"/>
+<path id="t5" class="flow" d="M1193,468 V366 H909 V320" stroke="#D97706" marker-end="url(#aD97706)"/>
+</g>
+<circle r="4.5" fill="#1D4ED8" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-2.28s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="342" y="217" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">L7</text>
+<circle r="4.5" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.90s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="730" y="217" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">SQL</text>
+<circle r="4.5" fill="#007190" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="1088" y="217" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">PVC</text>
+<circle r="4.5" fill="#BE123C" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="329" y="364" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">cache / session</text>
+<circle r="4.5" fill="#6D28D9" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t4" xlink:href="#t4"/></animateMotion></circle>
+<text x="608" y="376" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="start" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ArgoCD apply</text>
+<circle r="4.5" fill="#D97706" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t5" xlink:href="#t5"/></animateMotion></circle>
+<text x="1051" y="358" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">scrape metrics</text></svg>

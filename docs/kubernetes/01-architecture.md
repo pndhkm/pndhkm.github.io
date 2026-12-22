@@ -1,3 +1,6 @@
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Kubernetes Architecture 
 
 Kubernetes is a **distributed control system** where a central control plane maintains desired state and worker nodes execute workloads.
@@ -92,16 +95,13 @@ Docker is no longer required.
 
 All communication flows through the API Server.
 
-```mermaid
-graph TD
-    kubectl --> APIServer
-    Scheduler --> APIServer
-    Controllers --> APIServer
-    APIServer --> etcd
-    kubelet --> APIServer
-    kube-proxy --> APIServer
-    kubelet --> ContainerRuntime
-```
+<ThemedImage
+  alt="Kubernetes Control Plane and Worker Architecture"
+  sources={{
+    light: useBaseUrl('/img/kubernetes/architecture-light.svg'),
+    dark: useBaseUrl('/img/kubernetes/architecture-dark.svg'),
+  }}
+/>
 
 Key rules:
 

@@ -1,103 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 560" width="1480" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Fluent Bit Log Parsing &amp; OpenSearch Shipping Flow</title><defs><style>
-.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-13}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}
-</style><marker id="a51CF66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#51CF66"/></marker><marker id="aF59F00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59F00"/></marker><marker id="a4CD7D0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CD7D0"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(28,18) scale(1.1666666666666667)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
-  <path d="M15 8h-5" />
-  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></g>
-<text x="66" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">Fluent Bit Log Parsing &amp; OpenSearch Shipping Flow</text>
-<text x="66" y="62" font-size="13.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Host Logs -&gt; tail Input -&gt; ISO-8601 Parser -&gt; OpenSearch Output -&gt; Host Firewall (iptables) -&gt; OpenSearch (:9200)</text>
-<rect x="28" y="82" width="1424" height="188" rx="16" fill="#0C1610" stroke="#51CF66" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
-<g transform="translate(46,94) scale(0.9166666666666666)" fill="none" stroke="#51CF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></g>
-<text x="76" y="111" font-size="15.5" font-weight="800" fill="#51CF66" text-anchor="start">1. Client Host: Tail &amp; Parse</text>
-<text x="344.79999999999995" y="111" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Reads local files, tracks SQLite offsets, and parses fields</text>
-<g class="node"><rect x="55" y="134" width="395" height="114" rx="12" fill="#141414" stroke="#94A3B8" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(69,147) scale(0.9166666666666666)" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M10 9H8" />
-  <path d="M16 13H8" />
-  <path d="M16 17H8" /></g>
-<text x="99" y="164" font-size="14.5" font-weight="700" fill="#94A3B8" text-anchor="start">1. Host Log Files</text>
-<text x="69" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">/var/log/audit/audit.log, auth.log, syslog</text>
-<text x="69" y="213" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Written by auditd, PAM/SSH, and rsyslog</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 660" width="1480" height="660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Fluent Bit Log Parsing &amp; OpenSearch Shipping Flow</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="a4CD7D0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CD7D0"/></marker><marker id="a40C057" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#40C057"/></marker><marker id="aF59F00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59F00"/></marker><marker id="a4DABF7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DABF7"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(36,18) scale(1.25)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">Fluent Bit Log Parsing &amp; OpenSearch Shipping Flow</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#B3B3B3" text-anchor="start">Host Logs -&gt; tail Input -&gt; ISO-8601 Parser -&gt; OpenSearch Output -&gt; Host Firewall -&gt; OpenSearch</text>
+<rect x="36" y="86" width="1408" height="224" rx="16" fill="#0D121B" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#4CD7D0" text-anchor="start">1. Client Host: Tail &amp; Parse</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Reads Local Files, Tracks SQLite Offsets &amp; Parses Fields</text>
+<rect x="58" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#94A3B8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#94A3B8" text-anchor="start">1. Host Log Files</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">System &amp; Auth Sources</text>
+<g class="node"><rect x="72.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">audit.log</text>
 </g>
-<g class="node"><rect x="542" y="134" width="395" height="114" rx="12" fill="#141414" stroke="#51CF66" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(556,147) scale(0.9166666666666666)" fill="none" stroke="#51CF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
-  <path d="M15 8h-5" />
-  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></g>
-<text x="586" y="164" font-size="14.5" font-weight="700" fill="#51CF66" text-anchor="start">2. Fluent Bit tail Input</text>
-<text x="556" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Tags host.audit, host.auth, host.syslog</text>
-<text x="556" y="213" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Tracks offsets in /var/lib/fluent-bit/*.db</text>
+<g class="node"><rect x="266.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">auth.log</text>
 </g>
-<g class="node"><rect x="1030" y="134" width="395" height="114" rx="12" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(1044,147) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="m5 16-3 3 3 3" />
-  <path d="m9 22 3-3-3-3" /></g>
-<text x="1074" y="164" font-size="14.5" font-weight="700" fill="#4CD7D0" text-anchor="start">3. ISO-8601 Syslog Parser</text>
-<text x="1044" y="192" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Applies parsers.conf Ubuntu 24.04 regex</text>
-<text x="1044" y="213" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Extracts time, hostname, process, message</text>
+<g class="node"><rect x="72.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">syslog</text>
 </g>
-<rect x="28" y="306" width="1424" height="198" rx="16" fill="#0C1418" stroke="#4CD7D0" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
-<g transform="translate(46,318) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
-  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-  <circle cx="12" cy="12" r="3" />
-  <path d="m16 16-1.9-1.9" /></g>
-<text x="76" y="335" font-size="15.5" font-weight="800" fill="#4CD7D0" text-anchor="start">2. Batch Shipping, Firewall &amp; Storage</text>
-<text x="426.7" y="335" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Sends batches to central OpenSearch through host iptables</text>
-<g class="node"><rect x="1030" y="362" width="395" height="114" rx="12" fill="#141414" stroke="#F59F00" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(1044,375) scale(0.9166666666666666)" fill="none" stroke="#F59F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
-  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></g>
-<text x="1074" y="392" font-size="14.5" font-weight="700" fill="#F59F00" text-anchor="start">4. OpenSearch Output Plugin</text>
-<text x="1044" y="420" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Flushes every 5s (Retry_Limit 3, Mem 5MB)</text>
-<text x="1044" y="441" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Splits index into audit-log-* &amp; logs-host-*</text>
+<g class="node"><rect x="266.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">auditd / PAM / rsyslog</text>
 </g>
-<g class="node"><rect x="542" y="362" width="395" height="114" rx="12" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(556,375) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-  <path d="m9 12 2 2 4-4" /></g>
-<text x="586" y="392" font-size="14.5" font-weight="700" fill="#A78BFA" text-anchor="start">5. Host Firewall (iptables)</text>
-<text x="556" y="420" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Filters TCP :9200 via MONITORING-FW</text>
-<text x="556" y="441" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Permits registered client IP; drops others</text>
+<rect x="535" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,156) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
+<text x="579" y="172" font-size="14" font-weight="700" fill="#4CD7D0" text-anchor="start">2. Fluent Bit tail Input</text>
+<text x="579" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Offset Tracking</text>
+<g class="node"><rect x="549.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">host.audit</text>
 </g>
-<g class="node"><rect x="55" y="362" width="395" height="114" rx="12" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(69,375) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
-  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-  <circle cx="12" cy="12" r="3" />
-  <path d="m16 16-1.9-1.9" /></g>
-<text x="99" y="392" font-size="14.5" font-weight="700" fill="#4CD7D0" text-anchor="start">6. OpenSearch (:9200)</text>
-<text x="69" y="420" font-size="12.5" font-weight="normal" fill="#E5E5E5" text-anchor="start">Stores audit-log-* &amp; logs-host-* daily</text>
-<text x="69" y="441" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">ISM logs-retention-14d deletes logs-* at 14d</text>
+<g class="node"><rect x="743.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">host.auth</text>
 </g>
+<g class="node"><rect x="549.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">host.syslog</text>
+</g>
+<g class="node"><rect x="743.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">SQLite Offset DB</text>
+</g>
+<rect x="1012" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,156) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></g>
+<text x="1056" y="172" font-size="14" font-weight="700" fill="#4CD7D0" text-anchor="start">3. ISO-8601 Syslog Parser</text>
+<text x="1056" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Structured Extraction</text>
+<g class="node"><rect x="1026.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">parsers.conf</text>
+</g>
+<g class="node"><rect x="1220.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Time &amp; Host</text>
+</g>
+<g class="node"><rect x="1026.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Process Field</text>
+</g>
+<g class="node"><rect x="1220.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Message Extract</text>
+</g>
+<rect x="36" y="376" width="1408" height="224" rx="16" fill="#0C1411" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(314,388) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="344" y="404" font-size="15.5" font-weight="800" fill="#40C057" text-anchor="start">2. Batch Shipping, Firewall &amp; Storage</text>
+<text x="1424" y="404" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Ships Structured Batches Through Host Firewall</text>
+<rect x="58" y="434" width="410" height="144" rx="13" fill="#141414" stroke="#40C057" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,446) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></g>
+<text x="102" y="462" font-size="14" font-weight="700" fill="#40C057" text-anchor="start">4. OpenSearch Output</text>
+<text x="102" y="478" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Batch &amp; Retry</text>
+<g class="node"><rect x="72.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">5s Flush Interval</text>
+</g>
+<g class="node"><rect x="266.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Retry Limit</text>
+</g>
+<g class="node"><rect x="72.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Mem Buffer</text>
+</g>
+<g class="node"><rect x="266.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Index Split</text>
+</g>
+<rect x="535" y="434" width="410" height="144" rx="13" fill="#141414" stroke="#F59F00" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,446) scale(0.9166666666666666)" fill="none" stroke="#F59F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="579" y="462" font-size="14" font-weight="700" fill="#F59F00" text-anchor="start">5. Host Firewall (iptables)</text>
+<text x="579" y="478" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Client Allowlist</text>
+<g class="node"><rect x="549.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">MONITORING-FW</text>
+</g>
+<g class="node"><rect x="743.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Ingress Filter</text>
+</g>
+<g class="node"><rect x="549.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Allow Client</text>
+</g>
+<g class="node"><rect x="743.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Drop Unknown</text>
+</g>
+<rect x="1012" y="434" width="410" height="144" rx="13" fill="#141414" stroke="#4DABF7" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,446) scale(0.9166666666666666)" fill="none" stroke="#4DABF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="1056" y="462" font-size="14" font-weight="700" fill="#4DABF7" text-anchor="start">6. OpenSearch</text>
+<text x="1056" y="478" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Index &amp; Retention</text>
+<g class="node"><rect x="1026.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">audit-log-*</text>
+</g>
+<g class="node"><rect x="1220.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="510.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">logs-host-*</text>
+</g>
+<g class="node"><rect x="1026.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">14d ISM Policy</text>
+</g>
+<g class="node"><rect x="1220.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="551.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Auto-Delete</text>
+</g>
+<line class="flow" x1="40.0" y1="628" x2="68.0" y2="628" stroke="#4CD7D0" stroke-width="2.2"/>
+<text x="75.0" y="632" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Tail Files via SQLite DB &amp; Extract Fields</text>
+<line class="flow" x1="508.0" y1="628" x2="536.0" y2="628" stroke="#40C057" stroke-width="2.2"/>
+<text x="543.0" y="632" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Flush Structured Record Batches</text>
+<line class="flow" x1="976.0" y1="628" x2="1004.0" y2="628" stroke="#4DABF7" stroke-width="2.2"/>
+<text x="1011.0" y="632" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Firewall Filter &amp; OpenSearch Indexing</text>
 <g fill="none" stroke-width="2.2">
-<path id="e0" class="flow" d="M450,191 H536" stroke="#51CF66" marker-end="url(#a51CF66)"/>
-<path id="e1" class="flow" d="M937,191 H1024" stroke="#51CF66" marker-end="url(#a51CF66)"/>
-<path id="e2" class="flow" d="M1227,248 V356" stroke="#F59F00" marker-end="url(#aF59F00)"/>
-<path id="e3" class="flow" d="M1030,419 H943" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
-<path id="e4" class="flow" d="M542,419 H456" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t0" class="flow" d="M468,216 H529" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t1" class="flow" d="M945,216 H1006" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t2" class="flow" d="M1217,288 V342 H263 V428" stroke="#40C057" marker-end="url(#a40C057)"/>
+<path id="t3" class="flow" d="M468,506 H529" stroke="#F59F00" marker-end="url(#aF59F00)"/>
+<path id="t4" class="flow" d="M945,506 H1006" stroke="#4DABF7" marker-end="url(#a4DABF7)"/>
 </g>
-<circle r="4.8" fill="#51CF66" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e0" xlink:href="#e0"/></animateMotion></circle>
-<text x="496" y="181" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">inotify</text>
-<circle r="4.8" fill="#51CF66" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.44s" repeatCount="indefinite" rotate="auto"><mpath href="#e1" xlink:href="#e1"/></animateMotion></circle>
-<text x="983" y="181" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">parse syslog</text>
-<circle r="4.8" fill="#F59F00" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.08s" repeatCount="indefinite" rotate="auto"><mpath href="#e2" xlink:href="#e2"/></animateMotion></circle>
-<text x="1239" y="294" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="start" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">flush 5s</text>
-<circle r="4.8" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.72s" repeatCount="indefinite" rotate="auto"><mpath href="#e3" xlink:href="#e3"/></animateMotion></circle>
-<text x="984" y="409" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">HTTP :9200</text>
-<circle r="4.8" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.36s" repeatCount="indefinite" rotate="auto"><mpath href="#e4" xlink:href="#e4"/></animateMotion></circle>
-<text x="496" y="409" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">RETURN</text>
-<line class="flow" x1="36" y1="532" x2="78" y2="532" stroke="#51CF66" stroke-width="2.2"/>
-<text x="88" y="536" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Tail files via SQLite DB and extract syslog fields</text>
-<line class="flow" x1="501" y1="532" x2="543" y2="532" stroke="#F59F00" stroke-width="2.2"/>
-<text x="553" y="536" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Flush structured record batches every 5s</text>
-<line class="flow" x1="966" y1="532" x2="1008" y2="532" stroke="#4CD7D0" stroke-width="2.2"/>
-<text x="1018" y="536" font-size="12.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Filter port :9200 in host iptables and index in OpenSearch</text></svg>
+<circle r="4.5" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.90s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="501" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">inotify</text>
+<circle r="4.5" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="978" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">parse</text>
+<circle r="4.5" fill="#40C057" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="740" y="334" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">flush 5s</text>
+<circle r="4.5" fill="#F59F00" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="501" y="494" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ship</text>
+<circle r="4.5" fill="#4DABF7" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t4" xlink:href="#t4"/></animateMotion></circle>
+<text x="978" y="494" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">index</text></svg>

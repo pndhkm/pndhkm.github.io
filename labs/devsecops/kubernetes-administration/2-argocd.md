@@ -2,9 +2,21 @@
 sidebar_position: 2
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
 # ArgoCD & Image Updater
 
 Manage ArgoCD App-of-Apps reconciliation (`infrastructure-root`, `apps-root`), access the Web UI at `argocd.devsecops.local`, inspect Application sync status, trigger hard Git refreshes, and verify ArgoCD Image Updater write-back commits.
+
+<ThemedImage
+  alt="ArgoCD App-of-Apps and Image Updater Architecture"
+  sources={{
+    light: useBaseUrl('/img/labs/devsecops/argocd-app-of-apps-light.svg'),
+    dark: useBaseUrl('/img/labs/devsecops/argocd-app-of-apps-dark.svg'),
+  }}
+/>
 
 ---
 

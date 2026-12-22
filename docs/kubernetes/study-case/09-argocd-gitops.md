@@ -1,3 +1,6 @@
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # GitOps with ArgoCD
 
 > **Production Purpose:** GitOps means Git is the single source of truth for your cluster state. You never `kubectl apply` directly in production — instead, you push to Git, and ArgoCD automatically detects and syncs the changes. This gives you full audit trail, rollback history, and drift detection for free.
@@ -6,28 +9,13 @@
 
 ## GitOps Principles
 
-```mermaid
-graph LR
-    subgraph Developer
-        Code["Code Change"] --> PR["Pull Request"]
-        PR --> Merge["Merge to main"]
-    end
-
-    subgraph CI["CI Pipeline (GitHub Actions)"]
-        Merge --> Build["Bui
-ld Docker Image"]
-        Build --> Push["Push to Registry"]
-        Push --> UpdateManifest["Update image tag<br/>in Git manifests"]
-    end
-
-    subgraph GitOps["GitOps (ArgoCD)"]
-        UpdateManifest --> ArgoDet["ArgoCD detects<br/>Git change"]
-        ArgoDet --> Sync["ArgoCD syncs<br/>to cluster"]
-        Sync --> Deploy["Kubernetes applies<br/>new Deployment"]
-    end
-
-    Cluster["Kubernetes Cluster"] -.->|drift detection| ArgoDet
-```
+<ThemedImage
+  alt="GitOps with ArgoCD CI/CD and Sync Flow"
+  sources={{
+    light: useBaseUrl('/img/kubernetes/argocd-gitops-flow-light.svg'),
+    dark: useBaseUrl('/img/kubernetes/argocd-gitops-flow-dark.svg'),
+  }}
+/>
 
 ### GitOps vs Traditional Deployment
 

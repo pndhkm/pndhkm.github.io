@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 680" width="1480" height="680" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>GitOps with ArgoCD · CI/CD &amp; Continuous Reconciliation</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="a4CD7D0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CD7D0"/></marker><marker id="a40C057" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#40C057"/></marker><marker id="aA78BFA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/></marker><marker id="a4DABF7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DABF7"/></marker><marker id="aF59F00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59F00"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(36,18) scale(1.25)"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" fill="#FC6D26"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">GitOps with ArgoCD · CI/CD &amp; Continuous Reconciliation</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#B3B3B3" text-anchor="start">Developer Push -&gt; CI Pipeline (Build &amp; Update Tag) -&gt; Git Manifests -&gt; ArgoCD Sync -&gt; Kubernetes</text>
+<rect x="36" y="86" width="1408" height="224" rx="16" fill="#0D121B" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#4CD7D0" text-anchor="start">1. Developer &amp; CI Pipeline</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Builds Image, Pushes Registry &amp; Updates Git Manifests</text>
+<rect x="58" y="144" width="300" height="144" rx="13" fill="#141414" stroke="#94A3B8" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#94A3B8" text-anchor="start">1. Developer</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Code &amp; PR Workflow</text>
+<g class="node"><rect x="72.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="138.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Code Change</text>
+</g>
+<g class="node"><rect x="211.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="277.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Pull Request</text>
+</g>
+<g class="node"><rect x="72.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="138.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Merge to main</text>
+</g>
+<g class="node"><rect x="211.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="277.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Git Audit Trail</text>
+</g>
+<rect x="416" y="144" width="300" height="144" rx="13" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(430,156) scale(0.9166666666666666)"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z" fill="#38BDF8"/></g>
+<text x="460" y="172" font-size="14" font-weight="700" fill="#4CD7D0" text-anchor="start">2. CI Pipeline</text>
+<text x="460" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Build &amp; Push Artifact</text>
+<g class="node"><rect x="430.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="496.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Docker Build</text>
+</g>
+<g class="node"><rect x="569.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="635.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Push Registry</text>
+</g>
+<g class="node"><rect x="430.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="496.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Immutable Tag</text>
+</g>
+<g class="node"><rect x="569.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="635.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Automated Test</text>
+</g>
+<rect x="774" y="144" width="300" height="144" rx="13" fill="#141414" stroke="#40C057" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(788,156) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="818" y="172" font-size="14" font-weight="700" fill="#40C057" text-anchor="start">3. Update Manifests</text>
+<text x="818" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Git Tag Write-Back</text>
+<g class="node"><rect x="788.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="854.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">kustomization.yaml</text>
+</g>
+<g class="node"><rect x="927.0" y="198.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="993.5" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Update newTag</text>
+</g>
+<g class="node"><rect x="788.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="854.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Commit &amp; Push</text>
+</g>
+<g class="node"><rect x="927.0" y="239.0" width="133.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="993.5" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Zero kubectl</text>
+</g>
+<rect x="1132" y="144" width="290" height="144" rx="13" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1146,156) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></g>
+<text x="1176" y="172" font-size="14" font-weight="700" fill="#A78BFA" text-anchor="start">4. Git Manifest Repo</text>
+<text x="1176" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Cluster SSOT</text>
+<g class="node"><rect x="1146.0" y="198.0" width="128.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1210.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">base/ Manifests</text>
+</g>
+<g class="node"><rect x="1280.0" y="198.0" width="128.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1344.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">overlays/ Env</text>
+</g>
+<g class="node"><rect x="1146.0" y="239.0" width="128.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1210.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Version History</text>
+</g>
+<g class="node"><rect x="1280.0" y="239.0" width="128.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1344.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">git revert Ready</text>
+</g>
+<rect x="36" y="386" width="1408" height="224" rx="16" fill="#110E18" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(264,398) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="294" y="414" font-size="15.5" font-weight="800" fill="#A78BFA" text-anchor="start">2. GitOps Reconciliation (ArgoCD)</text>
+<text x="1424" y="414" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Polls Git, Detects Drift &amp; Syncs Kubernetes</text>
+<rect x="58" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,456) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="102" y="472" font-size="14" font-weight="700" fill="#A78BFA" text-anchor="start">5. ArgoCD Controller</text>
+<text x="102" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Git Poll &amp; Drift Check</text>
+<g class="node"><rect x="72.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Detects Git Change</text>
+</g>
+<g class="node"><rect x="266.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Compares Live State</text>
+</g>
+<g class="node"><rect x="72.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Drift Detection</text>
+</g>
+<g class="node"><rect x="266.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Sync History</text>
+</g>
+<rect x="535" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#4DABF7" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,456) scale(0.9166666666666666)"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z" fill="#60A5FA"/></g>
+<text x="579" y="472" font-size="14" font-weight="700" fill="#4DABF7" text-anchor="start">6. Kubernetes Cluster</text>
+<text x="579" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Rolling Update Apply</text>
+<g class="node"><rect x="549.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Applies Deployment</text>
+</g>
+<g class="node"><rect x="743.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Pulls New Image</text>
+</g>
+<g class="node"><rect x="549.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Rolling Update</text>
+</g>
+<g class="node"><rect x="743.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Zero Downtime</text>
+</g>
+<rect x="1012" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#F59F00" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,456) scale(0.9166666666666666)" fill="none" stroke="#F59F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g>
+<text x="1056" y="472" font-size="14" font-weight="700" fill="#F59F00" text-anchor="start">7. Status &amp; Rollback</text>
+<text x="1056" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Observability &amp; Recovery</text>
+<g class="node"><rect x="1026.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Synced &amp; Healthy</text>
+</g>
+<g class="node"><rect x="1220.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Notify Team</text>
+</g>
+<g class="node"><rect x="1026.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">UI History Tab</text>
+</g>
+<g class="node"><rect x="1220.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#F59F00" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">1-Click Rollback</text>
+</g>
+<line class="flow" x1="40.0" y1="642" x2="68.0" y2="642" stroke="#4CD7D0" stroke-width="2.2"/>
+<text x="75.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">CI Build &amp; Push</text>
+<line class="flow" x1="391.0" y1="642" x2="419.0" y2="642" stroke="#40C057" stroke-width="2.2"/>
+<text x="426.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Git Manifest Update</text>
+<line class="flow" x1="742.0" y1="642" x2="770.0" y2="642" stroke="#A78BFA" stroke-width="2.2"/>
+<text x="777.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">ArgoCD Poll &amp; Sync</text>
+<line class="flow" x1="1093.0" y1="642" x2="1121.0" y2="642" stroke="#4DABF7" stroke-width="2.2"/>
+<text x="1128.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Kubernetes Rolling Update</text>
+<g fill="none" stroke-width="2.2">
+<path id="t0" class="flow" d="M358,216 H410" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t1" class="flow" d="M716,216 H768" stroke="#40C057" marker-end="url(#a40C057)"/>
+<path id="t2" class="flow" d="M1074,216 H1126" stroke="#A78BFA" marker-end="url(#aA78BFA)"/>
+<path id="t3" class="flow" d="M1277,288 V344 H263 V438" stroke="#A78BFA" marker-end="url(#aA78BFA)"/>
+<path id="t4" class="flow" d="M468,516 H529" stroke="#4DABF7" marker-end="url(#a4DABF7)"/>
+<path id="t5" class="flow" d="M945,516 H1006" stroke="#F59F00" marker-end="url(#aF59F00)"/>
+</g>
+<circle r="4.5" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-2.28s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="387" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">CI</text>
+<circle r="4.5" fill="#40C057" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.90s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="745" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">tag</text>
+<circle r="4.5" fill="#A78BFA" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="1103" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">push</text>
+<circle r="4.5" fill="#A78BFA" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="770" y="336" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">poll &amp; detect change</text>
+<circle r="4.5" fill="#4DABF7" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t4" xlink:href="#t4"/></animateMotion></circle>
+<text x="501" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">sync</text>
+<circle r="4.5" fill="#F59F00" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t5" xlink:href="#t5"/></animateMotion></circle>
+<text x="978" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">status</text></svg>

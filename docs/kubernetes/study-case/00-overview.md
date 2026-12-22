@@ -1,3 +1,6 @@
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Study Case Overview
 
 > **Act as:** Senior DevOps / Platform Engineer mentoring a junior engineer.  
@@ -23,62 +26,25 @@ You are here to understand how Kubernetes is **actually used in modern productio
 
 ## Cluster Topology
 
-```mermaid
-graph TD
-    subgraph Proxmox["Proxmox Hypervisor"]
-        subgraph CP["VM 1 — k8s-control (192.168.90.26)"]
-            APIServer["API Server"]
-            Scheduler["Scheduler"]
-            ControllerMgr["Controller Manager"]
-            etcd["etcd"]
-        end
-
-        subgraph W1["VM 2 — k8s-worker1 (192.168.90.27)"]
-            kubelet1["kubelet"]
-            containerd1["containerd"]
-            Pods1["Pods (Laravel, Redis)"]
-        end
-
-        subgraph W2["VM 3 — k8s-worker2 (192.168.90.28)"]
-            kubelet2["kubelet"]
-            containerd2["containerd"]
-            Pods2["Pods (Laravel, MariaDB)"]
-        end
-    end
-
-    kubectl["kubectl (your laptop)"] -->|kubeconfig| APIServer
-    APIServer --> kubelet1
-    APIServer --> kubelet2
-    kubelet1 --> containerd1
-    kubelet2 --> containerd2
-    containerd1 --> Pods1
-    containerd2 --> Pods2
-```
+<ThemedImage
+  alt="Kubernetes Study Case Bare-Metal Cluster Topology"
+  sources={{
+    light: useBaseUrl('/img/kubernetes/study-case-topology-light.svg'),
+    dark: useBaseUrl('/img/kubernetes/study-case-topology-dark.svg'),
+  }}
+/>
 
 ---
 
 ## Target Stack
 
-```mermaid
-graph LR
-    Internet -->|HTTPS| MetalLB["MetalLB<br/>Load Balancer"]
-    MetalLB -->|L7 routing| Ingress["Ingress NGINX"]
-    Ingress -->|/| Laravel["Laravel App<br/>(PHP-FPM)"]
-    Laravel --> Redis["Redis<br/>Cache & Session"]
-    Laravel --> MariaDB["MariaDB<br/>Primary Database"]
-    MariaDB --> PV["Persistent Volume<br/>(hostPath / NFS)"]
-
-    subgraph Monitoring
-        Prometheus --> Grafana
-        Prometheus -.->|scrape| Laravel
-        Prometheus -.->|scrape| MariaDB
-    end
-
-    subgraph GitOps
-        Git["Git Repository"] -->|sync| ArgoCD
-        ArgoCD -->|apply| Laravel
-    end
-```
+<ThemedImage
+  alt="Kubernetes Study Case Production Stack"
+  sources={{
+    light: useBaseUrl('/img/kubernetes/study-case-stack-light.svg'),
+    dark: useBaseUrl('/img/kubernetes/study-case-stack-dark.svg'),
+  }}
+/>
 
 ---
 

@@ -2,9 +2,21 @@
 sidebar_position: 3
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
 # MetalLB & Traefik Ingress
 
 Operate L2 LoadBalancer IP allocation (`metallb-system`), verify speaker and controller pods across nodes, inspect `IPAddressPool` and `L2Advertisement` manifests (`helm/argocd`), and confirm Traefik owns external VIP `10.200.50.220`.
+
+<ThemedImage
+  alt="MetalLB L2 LoadBalancer and Traefik Ingress Flow"
+  sources={{
+    light: useBaseUrl('/img/labs/devsecops/metallb-traefik-flow-light.svg'),
+    dark: useBaseUrl('/img/labs/devsecops/metallb-traefik-flow-dark.svg'),
+  }}
+/>
 
 ---
 

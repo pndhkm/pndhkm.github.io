@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 680" width="1480" height="680" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Longhorn Distributed Storage &amp; CSI Snapshotter Flow</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="aA78BFA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/></marker><marker id="a40C057" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#40C057"/></marker><marker id="a4CD7D0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CD7D0"/></marker><marker id="aFF922B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF922B"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="translate(36,18) scale(1.25)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#E5E5E5" text-anchor="start">Longhorn Distributed Storage &amp; CSI Snapshotter Flow</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#B3B3B3" text-anchor="start">Ansible Bootstrap &amp; ArgoCD Config -&gt; StorageClass &amp; PVC -&gt; CSI Controllers -&gt; Worker Daemons -&gt; 3x Replicas</text>
+<rect x="36" y="86" width="1408" height="224" rx="16" fill="#0D121B" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#4CD7D0" text-anchor="start">1. StorageClass, GitOps &amp; Ansible Bootstrap</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Declarative Config + Worker Node Prerequisites</text>
+<rect x="58" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#40C057" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#40C057" text-anchor="start">StorageClass &amp; PVC</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Default Cluster Storage</text>
+<g class="node"><rect x="72.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">longhorn (Default)</text>
+</g>
+<g class="node"><rect x="266.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">RWO / RWX Modes</text>
+</g>
+<g class="node"><rect x="72.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">StatefulSet PVCs</text>
+</g>
+<g class="node"><rect x="266.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Dynamic Provision</text>
+</g>
+<rect x="535" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#A78BFA" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,156) scale(0.9166666666666666)" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></g>
+<text x="579" y="172" font-size="14" font-weight="700" fill="#A78BFA" text-anchor="start">ArgoCD &amp; Snapshotter</text>
+<text x="579" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Declarative Reconciliation</text>
+<g class="node"><rect x="549.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">longhorn App</text>
+</g>
+<g class="node"><rect x="743.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">csi-snapshotter</text>
+</g>
+<g class="node"><rect x="549.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">VolumeSnapshotClass</text>
+</g>
+<g class="node"><rect x="743.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Auto-Sync Config</text>
+</g>
+<rect x="1012" y="144" width="410" height="144" rx="13" fill="#141414" stroke="#4CD7D0" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,156) scale(0.9166666666666666)" fill="none" stroke="#4CD7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="1056" y="172" font-size="14" font-weight="700" fill="#4CD7D0" text-anchor="start">Ansible (deploy_longhorn)</text>
+<text x="1056" y="188" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Bootstrap &amp; Worker Prereqs</text>
+<g class="node"><rect x="1026.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">open-iscsi</text>
+</g>
+<g class="node"><rect x="1220.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="220.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">nfs-common</text>
+</g>
+<g class="node"><rect x="1026.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Helm Bootstrap</text>
+</g>
+<g class="node"><rect x="1220.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4CD7D0" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="261.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Unset local-path</text>
+</g>
+<rect x="36" y="386" width="1408" height="224" rx="16" fill="#0C1411" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(309,398) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="339" y="414" font-size="15.5" font-weight="800" fill="#40C057" text-anchor="start">2. CSI Control &amp; Volumes (longhorn-system)</text>
+<text x="1424" y="414" font-size="12" font-weight="normal" fill="#B3B3B3" text-anchor="end" font-style="italic">Attach, Mount &amp; Cross-Node Replication</text>
+<rect x="58" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#4DABF7" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,456) scale(0.9166666666666666)" fill="none" stroke="#4DABF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="102" y="472" font-size="14" font-weight="700" fill="#4DABF7" text-anchor="start">CSI Controllers</text>
+<text x="102" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Volume Lifecycle</text>
+<g class="node"><rect x="72.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">csi-provisioner</text>
+</g>
+<g class="node"><rect x="266.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">csi-attacher</text>
+</g>
+<g class="node"><rect x="72.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">csi-resizer</text>
+</g>
+<g class="node"><rect x="266.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#4DABF7" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">csi-snapshotter</text>
+</g>
+<rect x="535" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#FF922B" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,456) scale(0.9166666666666666)" fill="none" stroke="#FF922B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="579" y="472" font-size="14" font-weight="700" fill="#FF922B" text-anchor="start">Worker Node Daemons</text>
+<text x="579" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Engine &amp; Block Attach</text>
+<g class="node"><rect x="549.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">longhorn-manager</text>
+</g>
+<g class="node"><rect x="743.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">longhorn-csi-plugin</text>
+</g>
+<g class="node"><rect x="549.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">engine-image</text>
+</g>
+<g class="node"><rect x="743.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#FF922B" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">iSCSI Block Mount</text>
+</g>
+<rect x="1012" y="444" width="410" height="144" rx="13" fill="#141414" stroke="#40C057" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,456) scale(0.9166666666666666)" fill="none" stroke="#40C057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="1056" y="472" font-size="14" font-weight="700" fill="#40C057" text-anchor="start">3x Replicated Volumes</text>
+<text x="1056" y="488" font-size="11" font-weight="normal" fill="#B3B3B3" text-anchor="start" font-style="italic">Cross-Worker Resilience</text>
+<g class="node"><rect x="1026.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Worker 1 Replica</text>
+</g>
+<g class="node"><rect x="1220.0" y="498.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="520.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Worker 2 Replica</text>
+</g>
+<g class="node"><rect x="1026.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Worker 3 Replica</text>
+</g>
+<g class="node"><rect x="1220.0" y="539.0" width="188.0" height="35.0" rx="8" fill="#1A1F26" stroke="#40C057" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="561.0" font-size="11.5" font-weight="600" fill="#E5E5E5" text-anchor="middle">Volume Snapshots</text>
+</g>
+<line class="flow" x1="40.0" y1="642" x2="68.0" y2="642" stroke="#4CD7D0" stroke-width="2.2"/>
+<text x="75.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">Ansible Worker Prereqs &amp; Bootstrap</text>
+<line class="flow" x1="508.0" y1="642" x2="536.0" y2="642" stroke="#A78BFA" stroke-width="2.2"/>
+<text x="543.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">ArgoCD &amp; CSI Snapshotter Config</text>
+<line class="flow" x1="976.0" y1="642" x2="1004.0" y2="642" stroke="#40C057" stroke-width="2.2"/>
+<text x="1011.0" y="646" font-size="11.5" font-weight="normal" fill="#B3B3B3" text-anchor="start">PVC -&gt; CSI Provision -&gt; 3x Replication</text>
+<g fill="none" stroke-width="2.2">
+<path id="t0" class="flow" d="M535,216 H474" stroke="#A78BFA" marker-end="url(#aA78BFA)"/>
+<path id="t1" class="flow" d="M263,288 V438" stroke="#40C057" marker-end="url(#a40C057)"/>
+<path id="t2" class="flow" d="M1217,288 V344 H740 V438" stroke="#4CD7D0" marker-end="url(#a4CD7D0)"/>
+<path id="t3" class="flow" d="M468,516 H529" stroke="#FF922B" marker-end="url(#aFF922B)"/>
+<path id="t4" class="flow" d="M945,516 H1006" stroke="#40C057" marker-end="url(#a40C057)"/>
+</g>
+<circle r="4.5" fill="#A78BFA" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.90s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="501" y="204" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">reconcile</text>
+<circle r="4.5" fill="#40C057" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="271" y="344" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="start" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">PVC -&gt; CSI</text>
+<circle r="4.5" fill="#4CD7D0" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="978" y="336" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">open-iscsi + helm bootstrap</text>
+<circle r="4.5" fill="#FF922B" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="501" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">attach</text>
+<circle r="4.5" fill="#40C057" stroke="#000000" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t4" xlink:href="#t4"/></animateMotion></circle>
+<text x="978" y="504" font-size="11.5" font-weight="normal" fill="#E5E5E5" text-anchor="middle" font-style="italic" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">3x sync</text></svg>

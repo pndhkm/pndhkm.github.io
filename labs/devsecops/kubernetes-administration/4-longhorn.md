@@ -2,11 +2,23 @@
 sidebar_position: 4
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
 # Longhorn & CSI Snapshotter
 
 Install Longhorn distributed block storage (`v1.13.0` initially, upgraded to `v1.13.1` via ArgoCD), validate `csi-snapshotter` and `VolumeSnapshotClass`, confirm only `longhorn` acts as the default `StorageClass`, and inspect volume, replica, and worker disk health.
 
 Ansible (`iac/ansible/plays/deploy_longhorn.yml`) installs `open-iscsi` and `nfs-common` on workers and bootstraps the Helm release, while ArgoCD (`helm/argocd/base/infrastructure/longhorn.yaml`, `csi-snapshotter.yaml`) and `helm/infrastructure-manifests/common/longhorn-snapshotclass.yaml` reconcile declarative settings and snapshot resources continuously.
+
+<ThemedImage
+  alt="Longhorn Distributed Storage and CSI Snapshotter Flow"
+  sources={{
+    light: useBaseUrl('/img/labs/devsecops/longhorn-csi-flow-light.svg'),
+    dark: useBaseUrl('/img/labs/devsecops/longhorn-csi-flow-dark.svg'),
+  }}
+/>
 
 ---
 

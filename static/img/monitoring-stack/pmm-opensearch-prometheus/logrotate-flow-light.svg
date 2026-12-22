@@ -1,91 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 560" width="1480" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Local Log Rotation &amp; Journald Disk Cap Flow</title><defs><style>
-.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-13}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}
-</style><marker id="a1C7ED6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C7ED6"/></marker><marker id="a2B8A3E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B8A3E"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.08"/></filter></defs><g transform="translate(28,18) scale(1.1666666666666667)" fill="none" stroke="#1C7ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1" />
-  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-  <path d="M10 12h4" /></g>
-<text x="66" y="40" font-size="22" font-weight="800" fill="#2E3440" text-anchor="start">Local Log Rotation &amp; Journald Disk Cap Flow</text>
-<text x="66" y="62" font-size="13.5" font-weight="normal" fill="#4C566A" text-anchor="start">Two independent disk guards: Text logs rotated via logrotate + Binary journals capped by systemd-journald</text>
-<rect x="28" y="82" width="1424" height="188" rx="16" fill="#F3F6FB" stroke="#1C7ED6" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
-<g transform="translate(46,94) scale(0.9166666666666666)" fill="none" stroke="#1C7ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-  <path d="M21 3v5h-5" />
-  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-  <path d="M8 16H3v5" /></g>
-<text x="76" y="111" font-size="15.5" font-weight="800" fill="#1C7ED6" text-anchor="start">1. Text Log Rotation (logrotate)</text>
-<text x="381.2" y="111" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Daily / 100M policy in /etc/logrotate.d/base-logs</text>
-<g class="node"><rect x="55" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#4C566A" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(69,147) scale(0.9166666666666666)" fill="none" stroke="#4C566A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4" />
-  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-  <path d="m7 22-4-4 4-4" />
-  <path d="M21 13v1a4 4 0 0 1-4 4H3" /></g>
-<text x="99" y="164" font-size="14.5" font-weight="700" fill="#4C566A" text-anchor="start">1. logrotate.timer</text>
-<text x="69" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Triggers daily /usr/sbin/logrotate run</text>
-<text x="69" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Reads base-logs &amp; /var/lib/logrotate/status</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1480 660" width="1480" height="660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Local Log Rotation &amp; Journald Disk Cap Flow</title><defs><style>.flow{stroke-dasharray:7 6;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="a007190" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#007190"/></marker><marker id="a2B8A3E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B8A3E"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.08"/></filter></defs><g transform="translate(36,18) scale(1.25)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></g>
+<text x="76" y="40" font-size="22" font-weight="800" fill="#2E3440" text-anchor="start">Local Log Rotation &amp; Journald Disk Cap Flow</text>
+<text x="76" y="62" font-size="13" font-weight="normal" fill="#4C566A" text-anchor="start">Two Independent Disk Guards: Text Logs Rotated via logrotate + Binary Journals Capped by systemd-journald</text>
+<rect x="36" y="86" width="1408" height="224" rx="16" fill="#F3F6FB" stroke="#007190" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,98) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></g>
+<text x="84" y="114" font-size="15.5" font-weight="800" fill="#007190" text-anchor="start">1. Text Log Rotation (logrotate)</text>
+<text x="1424" y="114" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="end" font-style="italic">Daily / Size Policy in base-logs</text>
+<rect x="58" y="144" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,156) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g>
+<text x="102" y="172" font-size="14" font-weight="700" fill="#007190" text-anchor="start">1. logrotate.timer</text>
+<text x="102" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Scheduled Execution</text>
+<g class="node"><rect x="72.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Daily Trigger</text>
 </g>
-<g class="node"><rect x="542" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#1C7ED6" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(556,147) scale(0.9166666666666666)" fill="none" stroke="#1C7ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-  <path d="M21 3v5h-5" />
-  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-  <path d="M8 16H3v5" /></g>
-<text x="586" y="164" font-size="14.5" font-weight="700" fill="#1C7ED6" text-anchor="start">2. logrotate (su root syslog)</text>
-<text x="556" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Checks daily age or maxsize 100M trigger</text>
-<text x="556" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Switches egid to syslog on /var/log (0775)</text>
+<g class="node"><rect x="266.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Reads base-logs</text>
 </g>
-<g class="node"><rect x="1030" y="134" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(1044,147) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1" />
-  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-  <path d="M10 12h4" /></g>
-<text x="1074" y="164" font-size="14.5" font-weight="700" fill="#007190" text-anchor="start">3. Archive &amp; Signal Reload</text>
-<text x="1044" y="192" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Compresses rotated logs (.gz, rotate 7, dateext)</text>
-<text x="1044" y="213" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Creates 0640 syslog:adm &amp; reloads rsyslog</text>
+<g class="node"><rect x="72.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Status State</text>
 </g>
-<rect x="28" y="306" width="1424" height="198" rx="16" fill="#F3FAF5" stroke="#2B8A3E" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
-<g transform="translate(46,318) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
-  <path d="M15 8h-5" />
-  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></g>
-<text x="76" y="335" font-size="15.5" font-weight="800" fill="#2B8A3E" text-anchor="start">2. Binary Journal Cap (systemd-journald)</text>
-<text x="454.0" y="335" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Storage cap enforced in /etc/systemd/journald.conf.d/size.conf</text>
-<g class="node"><rect x="55" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#4C566A" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(69,375) scale(0.9166666666666666)" fill="none" stroke="#4C566A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></g>
-<text x="99" y="392" font-size="14.5" font-weight="700" fill="#4C566A" text-anchor="start">4. Kernel &amp; Unit Producers</text>
-<text x="69" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">systemd services, kernel kmsg &amp; stdout logs</text>
-<text x="69" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Streams binary events to journald socket</text>
+<g class="node"><rect x="266.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Timer Unit</text>
 </g>
-<g class="node"><rect x="542" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(556,375) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
-  <path d="M15 8h-5" />
-  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></g>
-<text x="586" y="392" font-size="14.5" font-weight="700" fill="#2B8A3E" text-anchor="start">5. systemd-journald</text>
-<text x="556" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Loads /etc/systemd/journald.conf.d/size.conf</text>
-<text x="556" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Applies SystemMaxUse=200M &amp; MaxRetention=7d</text>
+<rect x="535" y="144" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#007190" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,156) scale(0.9166666666666666)" fill="none" stroke="#007190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="579" y="172" font-size="14" font-weight="700" fill="#007190" text-anchor="start">2. logrotate (su root syslog)</text>
+<text x="579" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Age &amp; Size Check</text>
+<g class="node"><rect x="549.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Daily Age Check</text>
 </g>
-<g class="node"><rect x="1030" y="362" width="395" height="114" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#sh)"/>
-<g transform="translate(1044,375) scale(0.9166666666666666)" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-  <path d="m9 12 2 2 4-4" /></g>
-<text x="1074" y="392" font-size="14.5" font-weight="700" fill="#D97706" text-anchor="start">6. Vacuum &amp; Free-Space Guard</text>
-<text x="1044" y="420" font-size="12.5" font-weight="normal" fill="#2E3440" text-anchor="start">Purges oldest journals past 200M or 7d</text>
-<text x="1044" y="441" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Reserves SystemKeepFree=500M on root FS</text>
+<g class="node"><rect x="743.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Maxsize Cap</text>
 </g>
+<g class="node"><rect x="549.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Safe Ownership</text>
+</g>
+<g class="node"><rect x="743.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#007190" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Log Dir Policy</text>
+</g>
+<rect x="1012" y="144" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,156) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></g>
+<text x="1056" y="172" font-size="14" font-weight="700" fill="#2B8A3E" text-anchor="start">3. Archive &amp; Signal Reload</text>
+<text x="1056" y="188" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Compress &amp; Rotate</text>
+<g class="node"><rect x="1026.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Gzip (.gz)</text>
+</g>
+<g class="node"><rect x="1220.0" y="198.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="220.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Rotate 7 (dateext)</text>
+</g>
+<g class="node"><rect x="1026.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Fresh Log File</text>
+</g>
+<g class="node"><rect x="1220.0" y="239.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="261.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Reload rsyslog</text>
+</g>
+<rect x="36" y="376" width="1408" height="224" rx="16" fill="#FBF7F0" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<g transform="translate(54,388) scale(0.9166666666666666)" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g>
+<text x="84" y="404" font-size="15.5" font-weight="800" fill="#D97706" text-anchor="start">2. Binary Journal Cap (systemd-journald)</text>
+<text x="1424" y="404" font-size="12" font-weight="normal" fill="#4C566A" text-anchor="end" font-style="italic">Storage Cap Enforced in journald size.conf</text>
+<rect x="58" y="434" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#4C566A" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(72,446) scale(0.9166666666666666)" fill="none" stroke="#4C566A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="102" y="462" font-size="14" font-weight="700" fill="#4C566A" text-anchor="start">4. Kernel &amp; Unit Producers</text>
+<text x="102" y="478" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Binary Event Stream</text>
+<g class="node"><rect x="72.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#4C566A" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">systemd Services</text>
+</g>
+<g class="node"><rect x="266.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#4C566A" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Kernel kmsg</text>
+</g>
+<g class="node"><rect x="72.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#4C566A" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="166.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Unit stdout</text>
+</g>
+<g class="node"><rect x="266.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#4C566A" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="360.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Journal Socket</text>
+</g>
+<rect x="535" y="434" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(549,446) scale(0.9166666666666666)" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="579" y="462" font-size="14" font-weight="700" fill="#D97706" text-anchor="start">5. systemd-journald</text>
+<text x="579" y="478" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Policy Enforcement</text>
+<g class="node"><rect x="549.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">size.conf Drop-In</text>
+</g>
+<g class="node"><rect x="743.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">SystemMaxUse Cap</text>
+</g>
+<g class="node"><rect x="549.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="643.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">7d MaxRetention</text>
+</g>
+<g class="node"><rect x="743.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="837.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Rate Guard</text>
+</g>
+<rect x="1012" y="434" width="410" height="144" rx="13" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<g transform="translate(1026,446) scale(0.9166666666666666)" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="1056" y="462" font-size="14" font-weight="700" fill="#2B8A3E" text-anchor="start">6. Vacuum &amp; Free-Space Guard</text>
+<text x="1056" y="478" font-size="11" font-weight="normal" fill="#4C566A" text-anchor="start" font-style="italic">Root FS Protection</text>
+<g class="node"><rect x="1026.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Purge Oldest</text>
+</g>
+<g class="node"><rect x="1220.0" y="488.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="510.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Enforce 200M Cap</text>
+</g>
+<g class="node"><rect x="1026.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1120.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Reserve 500M Free</text>
+</g>
+<g class="node"><rect x="1220.0" y="529.0" width="188.0" height="35.0" rx="8" fill="#F8FAFC" stroke="#2B8A3E" stroke-opacity="0.55" stroke-width="1.15"/>
+<text x="1314.0" y="551.0" font-size="11.5" font-weight="600" fill="#2E3440" text-anchor="middle">Prevent Full Disk</text>
+</g>
+<line class="flow" x1="40.0" y1="628" x2="68.0" y2="628" stroke="#007190" stroke-width="2.2"/>
+<text x="75.0" y="632" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">Daily Text Log Rotation, Compression &amp; rsyslog Signal</text>
+<line class="flow" x1="742.0" y1="628" x2="770.0" y2="628" stroke="#D97706" stroke-width="2.2"/>
+<text x="777.0" y="632" font-size="11.5" font-weight="normal" fill="#4C566A" text-anchor="start">Continuous Binary Journal Cap &amp; Root FS Free Guard</text>
 <g fill="none" stroke-width="2.2">
-<path id="e0" class="flow" d="M450,191 H536" stroke="#1C7ED6" marker-end="url(#a1C7ED6)"/>
-<path id="e1" class="flow" d="M937,191 H1024" stroke="#1C7ED6" marker-end="url(#a1C7ED6)"/>
-<path id="e2" class="flow" d="M450,419 H536" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
-<path id="e3" class="flow" d="M937,419 H1024" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
+<path id="t0" class="flow" d="M468,216 H529" stroke="#007190" marker-end="url(#a007190)"/>
+<path id="t1" class="flow" d="M945,216 H1006" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
+<path id="t2" class="flow" d="M468,506 H529" stroke="#D97706" marker-end="url(#aD97706)"/>
+<path id="t3" class="flow" d="M945,506 H1006" stroke="#2B8A3E" marker-end="url(#a2B8A3E)"/>
 </g>
-<circle r="4.8" fill="#1C7ED6" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.80s" repeatCount="indefinite" rotate="auto"><mpath href="#e0" xlink:href="#e0"/></animateMotion></circle>
-<text x="496" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">daily run</text>
-<circle r="4.8" fill="#1C7ED6" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-1.35s" repeatCount="indefinite" rotate="auto"><mpath href="#e1" xlink:href="#e1"/></animateMotion></circle>
-<text x="983" y="181" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">rotate + gz</text>
-<circle r="4.8" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.90s" repeatCount="indefinite" rotate="auto"><mpath href="#e2" xlink:href="#e2"/></animateMotion></circle>
-<text x="496" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">journal sock</text>
-<circle r="4.8" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.8s" begin="-0.45s" repeatCount="indefinite" rotate="auto"><mpath href="#e3" xlink:href="#e3"/></animateMotion></circle>
-<text x="983" y="409" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">vacuum cap</text>
-<line class="flow" x1="36" y1="532" x2="78" y2="532" stroke="#1C7ED6" stroke-width="2.2"/>
-<text x="88" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Daily text log rotation, compression &amp; rsyslog signal (/var/log/* &amp; fluent-bit)</text>
-<line class="flow" x1="736" y1="532" x2="778" y2="532" stroke="#2B8A3E" stroke-width="2.2"/>
-<text x="788" y="536" font-size="12.5" font-weight="normal" fill="#4C566A" text-anchor="start">Continuous binary journal enforcement (SystemMaxUse=200M, 500M free, 7day)</text></svg>
+<circle r="4.5" fill="#007190" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.52s" repeatCount="indefinite" rotate="auto"><mpath href="#t0" xlink:href="#t0"/></animateMotion></circle>
+<text x="501" y="204" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">daily</text>
+<circle r="4.5" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-1.14s" repeatCount="indefinite" rotate="auto"><mpath href="#t1" xlink:href="#t1"/></animateMotion></circle>
+<text x="978" y="204" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">rotate</text>
+<circle r="4.5" fill="#D97706" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.76s" repeatCount="indefinite" rotate="auto"><mpath href="#t2" xlink:href="#t2"/></animateMotion></circle>
+<text x="501" y="494" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">socket</text>
+<circle r="4.5" fill="#2B8A3E" stroke="#ECEFF4" stroke-width="1.5"><animateMotion dur="1.9s" begin="-0.38s" repeatCount="indefinite" rotate="auto"><mpath href="#t3" xlink:href="#t3"/></animateMotion></circle>
+<text x="978" y="494" font-size="11.5" font-weight="normal" fill="#2E3440" text-anchor="middle" font-style="italic" stroke="#ECEFF4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">vacuum</text></svg>
